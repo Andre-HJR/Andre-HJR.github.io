@@ -1,0 +1,180 @@
+# ===========================================================================
+# NexT 主题配置（8.29.1）
+# 主题源码位于 themes/next，供本站做版式与中文细节定制。
+# ===========================================================================
+
+cache:
+  enable: false
+
+scheme: Gemini
+darkmode: true
+theme_color:
+  light: "#0d9488"
+  dark: "#2dd4bf"
+
+# 站点徽标与头像
+favicon:
+  small: /images/favicon-32x32.png
+  medium: /images/favicon-32x32.png
+  apple_touch_icon: /images/apple-touch-icon.png
+  safari_pinned_tab: /images/logo.svg
+
+avatar:
+  url: /images/avatar.jpg
+  rounded: true
+  rotated: false
+
+# 导航：站内栏目 + GitHub 主页
+menu:
+  home: / || fa fa-home
+  categories: /categories/ || fa fa-layer-group
+  projects: /projects/ || fa fa-code
+  archives: /archives/ || fa fa-archive
+  about: /about/ || fa fa-user
+  GitHub: https://github.com/Andre-HJR || fab fa-github
+
+menu_settings:
+  icons: true
+  badges: false
+
+sidebar:
+  position: left
+  width_expanded: 300
+  width_dual_column: 244
+  display: always
+  padding: 18
+  offset: 16
+
+site_state: true
+
+social:
+  GitHub: https://github.com/Andre-HJR || fab fa-github
+
+social_icons:
+  enable: true
+  icons_only: false
+  transition: false
+
+toc:
+  enable: true
+  number: false
+  wrap: false
+  expand_all: false
+  max_depth: 3
+
+footer:
+  since: 2026
+  icon:
+    name: fa fa-heart
+    animated: false
+    color: "#14b8a6"
+  copyright: HJR
+  powered: true
+  beian:
+    enable: false
+
+post_meta:
+  item_text: true
+  created_at: true
+  updated_at:
+    enable: true
+    another_day: true
+  categories: true
+
+tags:
+  enable: true
+
+reading_progress:
+  enable: true
+  start_at: left
+  position: top
+  reversed: false
+  color: "#14b8a6"
+  height: 3px
+
+bookmark:
+  enable: false
+
+github_banner:
+  enable: false
+
+text_align:
+  desktop: left
+  mobile: left
+
+motion:
+  enable: false
+
+codeblock:
+  theme:
+    light: atom-one-light
+    dark: github-dark
+  prism:
+    light: prism
+    dark: prism-dark
+  copy_button:
+    enable: true
+    style: flat
+  fold:
+    enable: false
+    height: 500
+  language: true
+
+back2top:
+  enable: true
+  sidebar: false
+  scrollpercent: false
+
+open_graph:
+  enable: true
+  options:
+    description: true
+    title: true
+    type: article
+    image: /images/og-cover.png
+    twitter_card: summary_large_image
+
+index_with_subtitle: true
+
+# 数理公式在构建阶段由 hexo-filter-mathjax 输出 SVG，不使用前端渲染器。
+math:
+  every_page: false
+  mathjax:
+    enable: false
+  katex:
+    enable: false
+
+# 站内全文搜索
+local_search:
+  enable: true
+  top_n_per_article: -1
+  unescape: false
+  preload: false
+
+algolia_search:
+  enable: false
+
+# 评论系统保持关闭；后续可按需接入 utterances 等。
+comments:
+  style: tabs
+  active:
+  storage: true
+  lazyload: false
+
+disqus:
+  enable: false
+utterances:
+  enable: false
+livere_uid:
+gitalk:
+  enable: false
+
+# 所有图标、字体都不依赖境外 CDN；随站点一起发布。
+vendors:
+  internal: local
+  plugins: local
+  custom_cdn_url:
+
+# 字体使用系统字体：正文无衬线，标题可选衬线（见自定义样式）。
+font:
+  enable: false

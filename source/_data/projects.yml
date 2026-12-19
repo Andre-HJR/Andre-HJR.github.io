@@ -1,0 +1,83 @@
+# 精选自公开 GitHub 原创仓库。简介据各仓库 README 与 GitHub 元数据整理。
+- name: xtf-core
+  title: XTF-CORE
+  category: 测井软件 · 基础库
+  tagline: 纯 C 编写的 XTF 测井文件解析与生成库
+  description: 从零实现 ECLIPS 5700 XTF 二进制格式的读取、写入及与 LAS 2.0/3.0 的双向转换，仅依赖标准 C 运行库，兼容 VC10。
+  language: C
+  lang_color: "#555555"
+  tags: [C89/C90, 零第三方依赖, LAS 2.0 / 3.0]
+  repo: https://github.com/Andre-HJR/xtf-core
+  doc: /c/11-project-xtf-core.html
+  featured: true
+  home_featured: true
+
+- name: las-core
+  title: LAS-CORE
+  category: 测井软件 · 基础库
+  tagline: 纯 C 编写的 LAS 2.0/3.0 解析与生成库
+  description: 面向 Log ASCII Standard 测井文本格式的容错解析器与生成器，支持 2.0 ↔ 3.0 导出转换，并提供 Fortran、Python、C#、Lua 绑定。
+  language: C
+  lang_color: "#555555"
+  tags: [LAS 2.0 / 3.0, 容错解析, 多语言绑定]
+  repo: https://github.com/Andre-HJR/las-core
+  doc: /c/12-project-las-core.html
+  featured: true
+  home_featured: true
+
+- name: flog
+  title: Flog
+  category: 测井软件 · 解释工具
+  tagline: 内置 Agent 的开源测井解释工具
+  description: 用 Python 构建的轻量、可扩展测井解释软件：PySide6 与 pyqtgraph 负责界面，SQLite 负责存储，Fortran 内核负责数值计算，Agent 通过本地 rpc-x 通道驱动应用。
+  language: Python
+  lang_color: "#3572a5"
+  tags: [Python, PySide6, Fortran 内核, Agent]
+  repo: https://github.com/Andre-HJR/flog
+  featured: true
+  home_featured: true
+
+- name: bt_mcu_controller
+  title: 蓝牙 MCU 控制器
+  category: 嵌入式 · Android 应用
+  tagline: 通过 BLE 与单片机对话的 Android 串口助手
+  description: 使用 Flutter 开发的蓝牙调试工具，支持扫描、连接、文本与 HEX 指令收发；协议帧与 CRC 由 NDK 原生 C 实现，不可用时自动回退纯 Dart。
+  language: Dart
+  lang_color: "#00b4ab"
+  tags: [Flutter, BLE, NDK, Android 9+]
+  repo: https://github.com/Andre-HJR/bt_mcu_controller
+  doc: /flutter/09-project-bt-mcu-controller.html
+  featured: true
+
+- name: fbsd_uring
+  title: fbsd_uring
+  category: 系统软件 · FreeBSD 内核
+  tagline: 在 FreeBSD 上探索类 io_uring 的异步 I/O
+  description: 一个 FreeBSD KLD 内核模块，把共享内存的 SQ/CQ 双环异步 I/O 模型带入 FreeBSD，以 mmap 在用户态与内核态之间共享队列，支持 8 种 I/O 操作。
+  language: C · FreeBSD KLD
+  lang_color: "#168571"
+  tags: [FreeBSD 14.4, 异步 I/O, 内核模块]
+  repo: https://github.com/Andre-HJR/fbsd_uring
+  featured: true
+
+- name: fbsd_avx_math
+  title: fbsd_avx_math
+  category: 系统软件 · FreeBSD 内核
+  tagline: 在内核态用 AVX 指令加速数值计算
+  description: 通过字符设备 /dev/avx_math 与 ioctl 向用户程序提供向量、矩阵运算的 FreeBSD KLD，在 FPU 保护下执行 SIMD 指令，并在不支持 AVX 时回退到标量路径。
+  language: C · FreeBSD KLD
+  lang_color: "#168571"
+  tags: [FreeBSD 14.4, AVX / AVX2 / FMA, 内核模块]
+  repo: https://github.com/Andre-HJR/fbsd_avx_math
+  featured: true
+
+- name: AD9850_AD7606_RF
+  title: AD9850 / AD7606 RF
+  category: 嵌入式 · DSP 与射频
+  tagline: 基于 TMS320F28335 的射频与采集实验工程
+  description: 围绕 AD9850 与 AD7606 的嵌入式实验代码，工程基于 TI TMS320F28335 DSP，使用 Code Composer Studio 6.1.3 打开与编译。
+  language: CCS · TMS320F28335
+  lang_color: "#c74634"
+  tags: [AD9850, AD7606, TMS320F28335]
+  repo: https://github.com/Andre-HJR/AD9850_AD7606_RF
+  featured: false

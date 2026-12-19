@@ -1,13 +1,12 @@
-# Sphinx build output
-_build/
+# Dependencies
+node_modules/
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-.venv/
-venv/
+# Hexo generated files
+public/
+.deploy_git/
+.hexo/
+db.json
+*.log
 
 # OS
 Thumbs.db
@@ -20,5 +19,8 @@ Thumbs.db
 *.user
 *.suo
 
-# Environment
+# Local tooling
 .claude/
+.env
+.env.*
+!.env.example

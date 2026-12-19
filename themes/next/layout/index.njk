@@ -1,0 +1,228 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ title }}{% if theme.index_with_subtitle and subtitle %} - {{ subtitle }}{% endif %}{% endblock %}
+{% block class %}index posts-expand home-page{% endblock %}
+
+{% block content %}
+{%- set sections = site.data.sections %}
+{%- set projects = site.data.projects %}
+{%- set profile = site.data.github.profile %}
+
+<div class="home-wrap">
+  {# ---------------------------------------------------------------- Hero #}
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="hero-eyebrow__dot"></span>HELLO, I'M HJR <span class="hero-eyebrow__sep">/</span> ANDRE-HJR</p>
+      <h1 id="hero-title">在代码与地层之间，<br><span>记录技术的纹理。</span></h1>
+      <p class="hero-lead">我是 HJR，一名喜欢把技术拆开来看的记录者。这里沉淀了编程语言、测井软件、嵌入式与射频工程的学习和实践，也收藏着我正在写的开源项目。</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn--primary" href="#tracks">探索技术专栏 <i class="fa fa-arrow-down"></i></a>
+        <a class="hero-btn hero-btn--ghost" href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> 在 GitHub 找到我</a>
+      </div>
+      <dl class="hero-stats">
+        <div>
+          <dt>{{ site.posts.length }}</dt>
+          <dd>篇技术笔记</dd>
+        </div>
+        <div>
+          <dt>{{ site.categories.length }}</dt>
+          <dd>个技术专栏</dd>
+        </div>
+        <div>
+          <dt>{{ profile.original_repos }}</dt>
+          <dd>个原创仓库</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="signal-card">
+        <div class="signal-card__head">
+          <span class="signal-dots"><i></i><i></i><i></i></span>
+          <span class="signal-path">~/notes/signals.andrew</span>
+          <span class="signal-live"><i></i>FIELD NOTES</span>
+        </div>
+        <div class="signal-card__plot">
+          <div class="signal-track-labels">
+            <span>GR <small>自然伽马</small></span>
+            <span>RES <small>电阻率</small></span>
+            <span>RF <small>射频信号</small></span>
+          </div>
+          <svg class="signal-svg" viewBox="0 0 520 300" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="trace-teal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5eead4"/>
+                <stop offset="1" stop-color="#14b8a6"/>
+              </linearGradient>
+              <linearGradient id="trace-amber" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fcd34d"/>
+                <stop offset="1" stop-color="#fb923c"/>
+              </linearGradient>
+              <linearGradient id="trace-sky" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7dd3fc"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="area-teal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2dd4bf" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            {# subtle grid #}
+            <g stroke="rgba(255,255,255,.075)" stroke-width="1">
+              <path d="M0 30H520M0 90H520M0 150H520M0 210H520M0 270H520"/>
+              <path d="M30 0V300M125 0V300M220 0V300M315 0V300M410 0V300M505 0V300"/>
+            </g>
+            <g fill="rgba(255,255,255,.11)" font-size="9" font-family="Consolas, monospace">
+              <text x="4" y="26">0</text><text x="4" y="86">10</text><text x="4" y="146">20</text><text x="4" y="206">30</text><text x="4" y="266">40</text>
+            </g>
+
+            {# depth highlight band #}
+            <rect x="30" y="150" width="475" height="30" fill="rgba(45,212,191,.07)"/>
+            <path d="M30 150H505M30 180H505" stroke="rgba(94,234,212,.25)" stroke-width="1" stroke-dasharray="3 5"/>
+
+            {# track 1: gamma ray, filled + stroked #}
+            <path d="M92 0 C128 16 76 30 104 48 C140 70 62 80 96 100 C128 120 70 134 108 154 C144 174 70 188 96 210 C124 232 64 246 102 268 C120 278 98 290 88 300 L160 300 L160 0 Z" fill="url(#area-teal)" opacity=".8"/>
+            <path d="M92 0 C128 16 76 30 104 48 C140 70 62 80 96 100 C128 120 70 134 108 154 C144 174 70 188 96 210 C124 232 64 246 102 268 C120 278 98 290 88 300" fill="none" stroke="url(#trace-teal)" stroke-width="2.6" stroke-linecap="round"/>
+
+            {# track 2: resistivity #}
+            <path d="M250 0 C214 18 274 36 240 54 C204 74 296 88 260 108 C222 128 286 142 234 162 C190 180 276 196 246 216 C216 236 290 256 252 274 C236 284 262 294 270 300" fill="none" stroke="url(#trace-amber)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 0"/>
+
+            {# track 3: oscilloscope RF waveform #}
+            <path d="M348 300 C348 274 358 250 368 254 C380 260 372 204 384 196 C396 188 388 234 400 226 C412 218 404 142 416 140 C430 138 420 202 432 188 C444 174 438 112 450 116 C462 120 454 174 466 168 C478 162 472 132 492 136" fill="none" stroke="url(#trace-sky)" stroke-width="2.4" stroke-linecap="round" opacity=".95"/>
+            <path d="M348 300 C348 275 356 252 366 254 C378 257 370 205 382 197 C394 189 386 235 398 227 C410 219 402 143 414 141 C428 139 418 203 430 189 C442 175 436 113 448 117 C460 121 452 175 464 169 C476 163 470 133 490 137" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity=".45" transform="translate(12 0)"/>
+            <circle cx="416" cy="140" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="416" cy="140" r="11" fill="none" stroke="rgba(56,189,248,.4)" stroke-width="1.5"/>
+
+            {# annotations #}
+            <g font-family="Consolas, monospace" font-size="10" letter-spacing=".6">
+              <rect x="364" y="246" width="99" height="25" rx="6" fill="rgba(8,47,52,.92)" stroke="rgba(94,234,212,.2)"/>
+              <text x="374" y="262" fill="#99f6e4">READ · PARSE · BUILD</text>
+              <text x="32" y="166" fill="#5eead4" font-size="9">>>> 深度 1520 m</text>
+            </g>
+            <g fill="#fbbf24">
+              <circle cx="108" cy="154" r="3.2"/><circle cx="108" cy="154" r="7" fill="none" opacity=".35"/>
+              <circle cx="234" cy="162" r="3.2"/><circle cx="234" cy="162" r="7" fill="none" opacity=".35"/>
+            </g>
+          </svg>
+        </div>
+        <div class="signal-card__foot">
+          <img src="{{ url_for('/images/avatar.jpg') }}" alt="">
+          <div>
+            <strong>HJR <span>/ Andre-HJR</span></strong>
+            <small>Well-log software · Embedded · RF · Systems</small>
+          </div>
+          <span class="signal-foot-icon"><i class="fa fa-wave-square"></i></span>
+        </div>
+      </div>
+      <div class="floating-note floating-note--top">
+        <span class="floating-note__icon"><i class="fa fa-code-branch"></i></span>
+        <span><strong>从底层理解</strong><small>Parse · Build · Measure</small></span>
+      </div>
+      <div class="floating-note floating-note--bottom">
+        <span class="floating-note__pulse"></span>
+        <span><strong>持续记录中</strong><small>自 2026 年 7 月</small></span>
+      </div>
+    </div>
+  </section>
+
+  {# -------------------------------------------------------------- Tracks #}
+  <section class="home-section" id="tracks" aria-labelledby="tracks-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>KNOWLEDGE BASE</p>
+        <h2 id="tracks-title">按主题，系统阅读</h2>
+      </div>
+      <p class="section-intro">九个专栏，从语言基础到工程实战。<br>每一篇都来自真实的学习记录。</p>
+    </header>
+    <div class="track-grid">
+      {%- for section in sections %}
+        {%- set cat = site.categories.findOne({name: section.category}) %}
+        {%- set count = cat.posts.length if cat else 0 %}
+        <a class="track-card" href="{{ url_for(section.path) }}" style="--track-accent: {{ section.accent }};">
+          <div class="track-card__top">
+            <span class="track-card__icon">{{ section.monogram }}</span>
+            <span class="track-card__arrow"><i class="fa fa-arrow-up"></i></span>
+          </div>
+          <div class="track-card__body">
+            <span class="track-card__kicker">{{ section.kicker }}</span>
+            <h3>{{ section.title }}</h3>
+            <p>{{ section.description }}</p>
+          </div>
+          <div class="track-card__foot">
+            <span><strong>{{ count }}</strong> 篇笔记</span>
+            <span class="track-card__more">进入专栏 <i class="fa fa-long-arrow-alt-right"></i></span>
+          </div>
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {# ------------------------------------------------------------ Projects #}
+  <section class="home-section home-section--projects" aria-labelledby="projects-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>OPEN SOURCE</p>
+        <h2 id="projects-title">把想法，写成开源项目</h2>
+      </div>
+      <a class="section-link" href="{{ url_for('/projects/') }}">查看全部项目 <i class="fa fa-arrow-right"></i></a>
+    </header>
+    <div class="project-grid project-grid--home">
+      {%- for project in projects %}
+        {%- if project.home_featured %}
+          {{ partial('_partials/site/project-card.njk', {project: project}) }}
+        {%- endif %}
+      {%- endfor %}
+    </div>
+    <p class="snapshot-note"><i class="fab fa-github"></i> 项目信息来自 GitHub 公开仓库，资料快照于 {{ profile.snapshot }}。</p>
+  </section>
+
+  {# -------------------------------------------------------------- Recent #}
+  <section class="home-section home-section--recent" aria-labelledby="recent-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>RECENTLY UPDATED</p>
+        <h2 id="recent-title">最近更新的笔记</h2>
+      </div>
+      <a class="section-link" href="{{ url_for('/archives/') }}">全部归档 <i class="fa fa-arrow-right"></i></a>
+    </header>
+    <div class="recent-grid">
+      {%- for post in site.posts.sort('-updated').limit(4).toArray() %}
+        <a class="recent-card" href="{{ url_for(post.path) }}">
+          <div class="recent-card__meta">
+            <span class="recent-card__category">{{ post.categories.first().name }}</span>
+            <time datetime="{{ post.updated.toISOString() }}">{{ date(post.updated, 'YYYY-MM-DD') }}</time>
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
+          <span class="recent-card__more">阅读笔记 <i class="fa fa-arrow-right"></i></span>
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------- About CTA #}
+  <section class="home-about" aria-labelledby="home-about-title">
+    <div class="home-about__avatar">
+      <img src="{{ url_for('/images/avatar.jpg') }}" alt="HJR 的 GitHub 头像">
+      <span class="home-about__status" title="GitHub: Andre-HJR"><i class="fab fa-github"></i></span>
+    </div>
+    <div class="home-about__copy">
+      <p class="section-eyebrow section-eyebrow--light"><span></span>BEHIND THE NOTES</p>
+      <h2 id="home-about-title">你好，我是 HJR。</h2>
+      <p>在 GitHub 上是 <strong>@Andre-HJR</strong>。我关心测井数据如何被读取，嵌入式设备如何可靠运行，也关心怎样把复杂的原理讲清楚。如果你对我的项目或笔记感兴趣，欢迎来 GitHub 看看。</p>
+      <div class="home-about__actions">
+        <a class="hero-btn hero-btn--light" href="{{ url_for('/about/') }}">更了解我 <i class="fa fa-arrow-right"></i></a>
+        <a class="home-about__text-link" href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/Andre-HJR</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

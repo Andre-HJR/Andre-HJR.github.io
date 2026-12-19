@@ -1,0 +1,38 @@
+{
+  "name": "andre-hjr-blog",
+  "version": "2.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.28.5",
+  "description": "Andre-HJR 的个人技术博客：测井软件、嵌入式、射频与系统技术笔记，基于 Hexo 和 NexT 构建。",
+  "scripts": {
+    "clean": "hexo clean",
+    "build": "hexo generate",
+    "server": "hexo server",
+    "new": "hexo new post",
+    "check": "node tools/verify-site.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "hexo": "8.1.2",
+    "hexo-filter-mathjax": "^0.11.1",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-searchdb": "1.5.0",
+    "hexo-generator-sitemap": "3.0.1",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-marked": "7.0.1",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-server": "^3.0.0"
+  },
+  "devDependencies": {
+    "hexo-cli": "^4.3.2",
+    "playwright-core": "^1.66.1"
+  }
+}

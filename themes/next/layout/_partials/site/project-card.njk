@@ -1,0 +1,28 @@
+{# 项目卡片：首页、项目页、关于页共用。传入 project = site.data.projects 中的一项。 #}
+<article class="project-card">
+  <div class="project-card__top">
+    <span class="project-card__category">{{ project.category }}</span>
+    <a class="project-card__github" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 {{ project.title }}">
+      <i class="fab fa-github"></i>
+    </a>
+  </div>
+  <h3 class="project-card__title">
+    <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+  </h3>
+  <p class="project-card__tagline">{{ project.tagline }}</p>
+  <p class="project-card__description">{{ project.description }}</p>
+  <ul class="project-card__tags" aria-label="技术要点">
+    {%- for tag in project.tags %}
+      <li>{{ tag }}</li>
+    {%- endfor %}
+  </ul>
+  <div class="project-card__footer">
+    <span class="project-card__language"><i style="background: {{ project.lang_color }};"></i>{{ project.language }}</span>
+    <span class="project-card__links">
+      {%- if project.doc %}
+        <a class="project-doc-link" href="{{ url_for(project.doc) }}">阅读项目文档 <i class="fa fa-arrow-right"></i></a>
+      {%- endif %}
+      <a class="project-repo-link" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">源码 <i class="fa fa-external-link-alt"></i></a>
+    </span>
+  </div>
+</article>

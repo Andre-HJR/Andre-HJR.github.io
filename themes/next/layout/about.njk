@@ -1,0 +1,174 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand about-page{% endblock %}
+
+{% block content %}
+{%- set projects = site.data.projects %}
+{%- set profile = site.data.github.profile %}
+
+<div class="about-wrap">
+  {# ---------------------------------------------------------- Profile hero #}
+  <header class="about-hero">
+    <div class="about-hero__glow about-hero__glow--one" aria-hidden="true"></div>
+    <div class="about-hero__glow about-hero__glow--two" aria-hidden="true"></div>
+    <div class="about-hero__top">
+      <div class="about-portrait">
+        <div class="about-portrait__orbit" aria-hidden="true"></div>
+        <img src="{{ url_for('/images/avatar.jpg') }}" alt="HJR 的 GitHub 头像">
+        <span class="about-portrait__badge" title="GitHub 公开头像"><i class="fab fa-github"></i></span>
+      </div>
+      <div class="about-hero__copy">
+        <p class="hero-eyebrow"><span class="hero-eyebrow__dot"></span>ABOUT ME <span class="hero-eyebrow__sep">/</span> 关于</p>
+        <h1>你好，我是 <span>HJR</span>。</h1>
+        <p class="about-handle">GitHub：<a href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer">@Andre-HJR</a> <span>·</span> 公开显示名：Mangyu</p>
+        <p class="about-intro">一名喜欢从底层理解技术的记录者。我的公开仓库里，既有从零写起的测井数据格式解析库，也有 FreeBSD 内核实验、嵌入式射频代码和蓝牙 Android 应用。</p>
+        <div class="about-chips">
+          <span><i class="fa fa-location-dot"></i>{{ profile.location }}<small>（GitHub 公开所在地）</small></span>
+          <span><i class="fa fa-calendar"></i>{{ profile.joined }} 加入 GitHub</span>
+        </div>
+        <div class="about-actions">
+          <a class="hero-btn hero-btn--primary" href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> 访问我的 GitHub</a>
+          <a class="hero-btn hero-btn--ghost" href="#about-projects">看看我的项目 <i class="fa fa-arrow-down"></i></a>
+        </div>
+      </div>
+    </div>
+    <dl class="about-stats" aria-label="GitHub 公开数据概览">
+      <div>
+        <dt>{{ profile.public_repos }}</dt>
+        <dd>公开仓库<small>含 fork</small></dd>
+      </div>
+      <div>
+        <dt>{{ profile.original_repos }}</dt>
+        <dd>原创仓库<small>非 fork</small></dd>
+      </div>
+      <div>
+        <dt>{{ profile.followers }}</dt>
+        <dd>关注者<small>GitHub followers</small></dd>
+      </div>
+      <div>
+        <dt>{{ profile.joined_year }}</dt>
+        <dd>加入 GitHub<small>{{ profile.joined_month_day }} 起</small></dd>
+      </div>
+    </dl>
+    <p class="about-snapshot"><i class="fa fa-circle-info"></i> 以上数据来自 GitHub 公开资料，快照于 {{ profile.snapshot }}，实时数字以 GitHub 主页为准。</p>
+  </header>
+
+  {# --------------------------------------------------------------- My focus #}
+  <section class="about-section" id="about-focus" aria-labelledby="focus-title">
+    <div class="about-heading">
+      <p class="section-eyebrow"><span></span>WHAT I EXPLORE</p>
+      <h2 id="focus-title">我在关注什么</h2>
+      <p class="about-heading__lead">从公开仓库和这份技术笔记里，大概能看出几个反复出现的关键词：<strong>测井数据</strong>、<strong>底层软件</strong>、<strong>嵌入式与射频</strong>，以及<strong>把复杂问题形式化</strong>。</p>
+    </div>
+    <div class="about-prose">
+      <p>我喜欢把一件事拆开来看：一个专有数据格式怎样被整理成规范，再写成零依赖的 C 库；一种异步 I/O 模型怎样跨过操作系统的边界；一段代码又怎样在 DSP 或 MCU 上真正跑起来。这个博客，就是这些过程的公开草稿本。</p>
+      <p>如果只用一句话介绍自己，我会说：<strong>一个在测井软件与系统底层之间来回走动的工程实践者。</strong> 下面的四个方向，是我目前投入最多的地方。</p>
+    </div>
+
+    <div class="focus-grid">
+      <article class="focus-card focus-card--teal">
+        <div class="focus-card__head">
+          <span class="focus-card__icon"><i class="fa fa-wave-square"></i></span>
+          <span class="focus-card__num">01</span>
+        </div>
+        <h3>测井软件与数据格式</h3>
+        <p>我维护 <strong>XTF-CORE</strong> 与 <strong>LAS-CORE</strong> 两个纯 C89/C90 的解析与生成库，覆盖 XTF 二进制格式和 LAS 2.0/3.0 文本格式之间的转换；也在开发带 Agent 的开源测井解释工具 <strong>Flog</strong>，以及 qworker、txtf 等实验性仓库。</p>
+        <div class="focus-card__tags"><span>C89/C90</span><span>XTF</span><span>LAS</span><span>Python</span></div>
+      </article>
+
+      <article class="focus-card focus-card--amber">
+        <div class="focus-card__head">
+          <span class="focus-card__icon"><i class="fa fa-microchip"></i></span>
+          <span class="focus-card__num">02</span>
+        </div>
+        <h3>嵌入式与射频</h3>
+        <p>从基于 TMS320F28335 的 AD9850 / AD7606 实验工程，到通过 BLE 与单片机通信的 Flutter Android 应用，再到站内的 DSP、ESP32 与射频工程笔记，我在意软件如何落到真实硬件上。</p>
+        <div class="focus-card__tags"><span>TMS320F28335</span><span>ESP32</span><span>BLE</span><span>RF</span></div>
+      </article>
+
+      <article class="focus-card focus-card--blue">
+        <div class="focus-card__head">
+          <span class="focus-card__icon"><i class="fa fa-server"></i></span>
+          <span class="focus-card__num">03</span>
+        </div>
+        <h3>系统软件与内核</h3>
+        <p>在 FreeBSD 14.4 上做了两个内核模块实验：通过字符设备与 ioctl 用 AVX 加速数值计算的 <strong>avx_math</strong>，以及把类 io_uring 的共享内存异步 I/O 模型带入 FreeBSD 的 <strong>fbsd_uring</strong>。另有一个仍在规划中的 CorvusOS 构想。</p>
+        <div class="focus-card__tags"><span>FreeBSD KLD</span><span>AVX</span><span>io_uring</span><span>Rust / OS</span></div>
+      </article>
+
+      <article class="focus-card focus-card--violet">
+        <div class="focus-card__head">
+          <span class="focus-card__icon"><i class="fa fa-brain"></i></span>
+          <span class="focus-card__num">04</span>
+        </div>
+        <h3>形式化与机器学习</h3>
+        <p>最近新建了两个 Lean 4 仓库，方向分别是感应测井与介电测井理论的形式化，目前刚刚起步。站内则整理了从统计缺失数据视角出发的半监督学习笔记，关注假设、经典方法、理论结果与深度方法的新进展。</p>
+        <div class="focus-card__tags"><span>Lean 4</span><span>形式化</span><span>半监督学习</span><span>统计学</span></div>
+      </article>
+    </div>
+  </section>
+
+  {# --------------------------------------------------------- Open source #}
+  <section class="about-section about-projects" id="about-projects" aria-labelledby="about-projects-title">
+    <div class="about-heading about-heading--row">
+      <div>
+        <p class="section-eyebrow"><span></span>OPEN SOURCE</p>
+        <h2 id="about-projects-title">我在 GitHub 上写了什么</h2>
+      </div>
+      <a class="section-link" href="{{ url_for('/projects/') }}">全部项目 <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <p class="about-projects__intro">截至 {{ profile.snapshot }}，我的 GitHub 共有 {{ profile.public_repos }} 个公开仓库（其中 {{ profile.forks }} 个 fork、{{ profile.original_repos }} 个原创仓库）。下面是从原创仓库中挑出的六个代表项目：</p>
+    <div class="project-grid project-grid--about">
+      {%- for project in projects %}
+        {%- if project.featured %}
+          {{ partial('_partials/site/project-card.njk', {project: project}) }}
+        {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  {# --------------------------------------------------------------- The site #}
+  <section class="about-section about-site" aria-labelledby="about-site-title">
+    <div class="about-site__intro">
+      <p class="section-eyebrow"><span></span>ABOUT THIS SITE</p>
+      <h2 id="about-site-title">关于这个站点</h2>
+      <p>这里最初是一套用 Sphinx 构建的 HJR Docs。2026 年 12 月，我用 <strong>Hexo + NexT</strong> 主题把它重新设计为以中文为主的博客。</p>
+    </div>
+    <div class="about-site__facts">
+      <div class="site-fact">
+        <span class="site-fact__icon"><i class="fa fa-file-lines"></i></span>
+        <div><strong>{{ site.posts.length }} 篇笔记，完整迁移</strong><p>原有 C、C#、Fortran、Scala、Flutter、DSP、ESP32、射频与机器学习文档全部转为 Markdown，原链接保持不变。</p></div>
+      </div>
+      <div class="site-fact">
+        <span class="site-fact__icon"><i class="fa fa-language"></i></span>
+        <div><strong>中文优先的阅读体验</strong><p>界面、导航、归档与「关于」页均使用中文；代码、术语与原始技术名词保留英文，方便进一步检索。</p></div>
+      </div>
+      <div class="site-fact">
+        <span class="site-fact__icon"><i class="fa fa-square-root-variable"></i></span>
+        <div><strong>为技术内容而设计</strong><p>公式在构建阶段由 MathJax 渲染为 SVG；站内搜索完全在本地完成，不依赖第三方评论、统计或追踪脚本。</p></div>
+      </div>
+      <div class="site-fact">
+        <span class="site-fact__icon"><i class="fa fa-code-branch"></i></span>
+        <div><strong>开放构建，持续更新</strong><p>站点源码托管在 GitHub，每次推送到 main 分支都会自动构建并部署到 GitHub Pages。</p></div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- Contact #}
+  <section class="about-contact" aria-labelledby="about-contact-title">
+    <div class="about-contact__icon"><i class="fa fa-paper-plane"></i></div>
+    <div class="about-contact__copy">
+      <p class="section-eyebrow section-eyebrow--light"><span></span>SAY HELLO</p>
+      <h2 id="about-contact-title">想交流？来 GitHub 找我。</h2>
+      <p>项目上的 Issue、讨论、建议或一个 Star，都是很好的开始。我暂时没有在这个站点开放评论，所有项目与更新都公开在 GitHub 上。</p>
+    </div>
+    <a class="hero-btn hero-btn--light" href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/Andre-HJR <i class="fa fa-external-link-alt"></i></a>
+  </section>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

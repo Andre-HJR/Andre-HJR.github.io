@@ -1,0 +1,9 @@
+# pnpm 11 将构建脚本许可放在工作区设置中。
+# hexo-util 的 postinstall 只生成 highlight.js 语言别名表，属于可信的构建步骤。
+allowBuilds:
+  hexo-util: true
+
+# NexT 主题脚本和 Hexo 插件在运行时按名称加载依赖；扁平提升可避免 pnpm
+# 严格 node_modules 布局下 vendored 主题找不到 hexo-util、js-yaml 等包。
+publicHoistPattern:
+  - "*"

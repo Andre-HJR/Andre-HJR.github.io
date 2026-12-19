@@ -1,0 +1,51 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand projects-page{% endblock %}
+
+{% block content %}
+{%- set projects = site.data.projects %}
+{%- set profile = site.data.github.profile %}
+
+<div class="projects-wrap">
+  <header class="projects-hero">
+    <div class="projects-hero__glow" aria-hidden="true"></div>
+    <p class="hero-eyebrow"><span class="hero-eyebrow__dot"></span>OPEN SOURCE <span class="hero-eyebrow__sep">/</span> 开发项目</p>
+    <h1>把想法，写成<span>开源项目</span>。</h1>
+    <p class="projects-lead">从测井文件解析库、带 Agent 的测井解释工具，到 FreeBSD 内核实验与 Android 蓝牙应用。这里收录了我公开在 GitHub 上的精选原创项目，每一个都来自具体的问题。</p>
+    <div class="projects-hero__actions">
+      <a class="hero-btn hero-btn--primary" href="https://github.com/Andre-HJR?tab=repositories" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> 浏览 GitHub 全部仓库</a>
+      <a class="hero-btn hero-btn--ghost" href="{{ url_for('/about/') }}">关于作者 <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="projects-hero__stats">
+      <div><strong>{{ profile.original_repos }}</strong><span>原创仓库</span></div>
+      <div><strong>{{ profile.public_repos }}</strong><span>公开仓库（含 fork）</span></div>
+      <div><strong>{{ projects|length }}</strong><span>本站精选项目</span></div>
+    </div>
+  </header>
+
+  <section class="projects-list" aria-labelledby="projects-list-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>SELECTED WORK</p>
+        <h2 id="projects-list-title">精选开源项目</h2>
+      </div>
+      <p class="section-intro">涵盖测井软件、嵌入式、<br>系统内核与数据采集。</p>
+    </header>
+    <div class="project-grid project-grid--all">
+      {%- for project in projects %}
+        {{ partial('_partials/site/project-card.njk', {project: project}) }}
+      {%- endfor %}
+    </div>
+    <div class="projects-footnote">
+      <i class="fa fa-circle-info"></i>
+      <p>项目简介根据各仓库的 README 与 GitHub 公开元数据整理，资料快照于 {{ profile.snapshot }}。标有「阅读项目文档」的项目同时附有站内中文技术文档。更多实验性仓库与 fork 请前往 <a href="https://github.com/Andre-HJR?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 主页</a>。</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand columns-page{% endblock %}
+
+{% block content %}
+{%- set sections = site.data.sections %}
+<div class="columns-wrap">
+  <header class="columns-hero">
+    <div class="columns-hero__grid" aria-hidden="true"></div>
+    <p class="hero-eyebrow"><span class="hero-eyebrow__dot"></span>KNOWLEDGE MAP <span class="hero-eyebrow__sep">/</span> 技术专栏</p>
+    <h1>九个专栏，<span>一张学习地图。</span></h1>
+    <p class="columns-lead">编程语言打底，硬件与射频连接真实世界，数据与智能拓展边界。每个专栏都按主题组织、按章节编排，方便你从零开始或直接跳到需要的部分。</p>
+    <div class="columns-hero__meta">
+      <span><strong>{{ sections|length }}</strong> 个专栏</span>
+      <span><strong>{{ site.posts.length }}</strong> 篇笔记</span>
+      <span><strong>{{ site.tags.length }}</strong> 个标签</span>
+    </div>
+  </header>
+
+  <section class="columns-list" aria-labelledby="columns-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>BROWSE BY TOPIC</p>
+        <h2 id="columns-title">选择一个方向开始</h2>
+      </div>
+      <p class="section-intro">点击卡片进入专栏，<br>可查看完整章节目录。</p>
+    </header>
+    <div class="track-grid">
+      {%- for section in sections %}
+        {%- set cat = site.categories.findOne({name: section.category}) %}
+        {%- set count = cat.posts.length if cat else 0 %}
+        <a class="track-card" href="{{ url_for(section.path) }}" style="--track-accent: {{ section.accent }};">
+          <div class="track-card__top">
+            <span class="track-card__icon">{{ section.monogram }}</span>
+            <span class="track-card__arrow"><i class="fa fa-arrow-up"></i></span>
+          </div>
+          <div class="track-card__body">
+            <span class="track-card__kicker">{{ section.kicker }}</span>
+            <h3>{{ section.title }}</h3>
+            <p>{{ section.description }}</p>
+          </div>
+          <div class="track-card__foot">
+            <span><strong>{{ count }}</strong> 篇笔记</span>
+            <span class="track-card__more">进入专栏 <i class="fa fa-long-arrow-alt-right"></i></span>
+          </div>
+        </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <div class="columns-foot">
+    <i class="fa fa-lightbulb"></i>
+    <span>不确定从哪读起？可以先看看 <a href="{{ url_for('/about/') }}">关于作者</a>，了解这些笔记背后的关注方向。</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

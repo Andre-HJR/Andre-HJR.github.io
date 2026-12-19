@@ -1,0 +1,70 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand docs-page{% endblock %}
+
+{% block content %}
+{%- set category = site.categories.findOne({name: page.category_name}) %}
+{%- set lessons = category.posts.sort('order').toArray() if category else [] %}
+
+<div class="docs-wrap">
+  <header class="docs-hero" style="--track-accent: {{ page.accent }};">
+    <div class="docs-hero__grid" aria-hidden="true"></div>
+    <nav class="docs-breadcrumb" aria-label="面包屑导航">
+      <a href="{{ url_for('/') }}">首页</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/categories/') }}">技术专栏</a>
+      <i class="fa fa-angle-right"></i>
+      <span>{{ page.kicker }}</span>
+    </nav>
+    <div class="docs-hero__main">
+      <div class="docs-monogram" aria-hidden="true">{{ page.monogram }}</div>
+      <div class="docs-hero__copy">
+        <p class="docs-eyebrow">{{ page.kicker }} <span>·</span> {{ page.eyebrow }}</p>
+        <h1>{{ page.title }}</h1>
+        <p class="docs-lead">{{ page.description }}</p>
+      </div>
+    </div>
+    <div class="docs-hero__meta">
+      <span><i class="fa fa-book-open"></i>{{ lessons.length }} 篇系列笔记</span>
+      <span><i class="fa fa-list-ol"></i>按章节顺序编排</span>
+      <span><i class="fa fa-sync-alt"></i>持续更新</span>
+    </div>
+  </header>
+
+  <section class="docs-lessons" aria-labelledby="lessons-title">
+    <div class="docs-lessons__head">
+      <div>
+        <p class="section-eyebrow"><span></span>SYLLABUS</p>
+        <h2 id="lessons-title">专栏目录</h2>
+      </div>
+      <p>建议按顺序阅读，也可以直接挑选感兴趣的章节。</p>
+    </div>
+
+    <ol class="lesson-list">
+      {%- for post in lessons %}
+        <li class="lesson-item">
+          <a href="{{ url_for(post.path) }}" class="lesson-link">
+            <span class="lesson-num" aria-hidden="true"></span>
+            <span class="lesson-main">
+              <span class="lesson-title">{{ post.title }}</span>
+              <span class="lesson-desc">{{ post.description }}</span>
+            </span>
+            <span class="lesson-arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+          </a>
+        </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <div class="docs-bottom">
+    <a class="docs-back" href="{{ url_for('/categories/') }}"><i class="fa fa-arrow-left"></i> 浏览全部专栏</a>
+    <a class="docs-github" href="https://github.com/Andre-HJR" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> 在 GitHub 查看我的开源项目</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

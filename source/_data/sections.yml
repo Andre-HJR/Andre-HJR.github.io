@@ -1,0 +1,108 @@
+# 首页与专栏页共用的栏目数据。文章分类名必须与每篇文章 front matter 一致。
+- key: c
+  title: C 语言
+  page_title: C 语言基础
+  path: /c/
+  category: C 语言
+  kicker: 编程语言
+  eyebrow: LOW-LEVEL PROGRAMMING
+  monogram: C
+  accent: "#2563eb"
+  description: 从基本语法、指针和内存管理到 VC10 调试，再到零依赖的测井解析库实战。
+  page_description: 一套面向实践的 C 语言学习路线：先打牢语法、指针、结构体与文件 I/O 基础，再把知识带进 VC10 调试与真实测井解析库。
+
+- key: csharp
+  title: C#
+  page_title: C# 编程基础
+  path: /csharp/
+  category: C#
+  kicker: 编程语言
+  eyebrow: APPLICATION & DESKTOP
+  monogram: C#
+  accent: "#7c3aed"
+  description: 从语言基础、面向对象到 WinForms、WPF 与数据访问的 .NET 开发笔记。
+  page_description: 从 C# 语法、OOP 与 async/await 出发，逐步进入 WinForms、WPF/MVVM 与 Entity Framework Core 的桌面开发世界。
+
+- key: dsp
+  title: DSP 开发
+  page_title: TMS320F28335 DSP 开发
+  path: /dsp/
+  category: DSP 开发
+  kicker: 硬件与嵌入式
+  eyebrow: EMBEDDED HARDWARE
+  monogram: DSP
+  accent: "#ea580c"
+  description: 围绕 TI TMS320F28335 的 CCS 环境、ePWM、ADC、通信与 Flash 引导。
+  page_description: 以 TMS320F28335 为对象，整理时钟与中断、ePWM、ADC、通信接口、Flash 引导和 CCS 调试的工程笔记。
+
+- key: esp32
+  title: ESP32 开发
+  page_title: ESP32 嵌入式开发
+  path: /esp32/
+  category: ESP32
+  kicker: 硬件与嵌入式
+  eyebrow: IOT & WIRELESS
+  monogram: ESP
+  accent: "#e11d48"
+  description: 从 ESP-IDF、MicroPython 到 FreeRTOS 与无线通信的物联网开发入门。
+  page_description: 从搭建 ESP-IDF 环境开始，覆盖 MicroPython、外设驱动、WiFi/BLE、FreeRTOS 任务管理与调试工具。
+
+- key: flutter
+  title: Flutter
+  page_title: Flutter 基础
+  path: /flutter/
+  category: Flutter
+  kicker: 编程语言
+  eyebrow: CROSS-PLATFORM UI
+  monogram: Fl
+  accent: "#0284c7"
+  description: Dart 语言、Widget、状态管理、路由与平台集成，附蓝牙 MCU 控制器实战。
+  page_description: 从 Dart 语法和 Widget 体系出发，掌握布局、状态管理、路由、网络与平台集成，并完成一个 BLE 串口助手。
+
+- key: fortran
+  title: Fortran
+  page_title: Fortran 基础
+  path: /fortran/
+  category: Fortran
+  kicker: 编程语言
+  eyebrow: SCIENTIFIC COMPUTING
+  monogram: F
+  accent: "#475569"
+  description: Fortran 语法、模块、派生类型与 IVF 并行计算，面向科学计算与数值模拟。
+  page_description: 为科学计算读者整理的 Fortran 笔记：数组、模块、文件 I/O、派生类型与指针，以及 Intel Visual Fortran 的并行与优化。
+
+- key: rf
+  title: 射频工程
+  page_title: 射频工程基础
+  path: /rf/
+  category: 射频工程
+  kicker: 硬件与嵌入式
+  eyebrow: RF & MICROWAVE
+  monogram: RF
+  accent: "#0d9488"
+  description: 从传输线、S 参数、阻抗匹配到 PCB、ADS 仿真和测量的射频工程基础。
+  page_description: 一条从电磁波与传输线出发的射频学习路线，覆盖 S 参数、史密斯圆图、匹配网络、无源器件、PCB、ADS 与测量。
+
+- key: scala
+  title: Scala
+  page_title: Scala 基础
+  path: /scala/
+  category: Scala
+  kicker: 编程语言
+  eyebrow: FUNCTIONAL & OOP
+  monogram: Sc
+  accent: "#dc2626"
+  description: 面向对象与函数式编程的交汇：类型系统、集合、并发和构建工具。
+  page_description: 在 JVM 上同时理解面向对象与函数式编程：从基础语法、集合与类型系统，到并发编程和 sbt 生态。
+
+- key: statistics/ssl
+  title: 统计与机器学习
+  page_title: 统计视角下的半监督学习
+  path: /statistics/ssl/
+  category: 统计与机器学习
+  kicker: 数据与智能
+  eyebrow: MACHINE LEARNING
+  monogram: ML
+  accent: "#d97706"
+  description: 从统计缺失数据视角理解半监督学习：假设、经典方法、理论结果与新进展。
+  page_description: 把半监督学习放回统计缺失数据的框架中，梳理核心假设、经典方法、可改进性理论、深度方法前沿与参考文献。
