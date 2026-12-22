@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">导体在外部电场中的静电感应与内部电场为零示意</title>
+  <!-- Original schematic for the dielectric logging reading notes. -->
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+    <marker id="arrow-field" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+
+  </defs>
+  <rect width="900" height="380" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="380" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="379" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="46" fill="#f1f5f9" font-size="23" font-weight="700">导体在外部电场中的静电感应</text>
+  <text x="48" y="74" fill="#94a3b8" font-size="14">自由电荷重新排布，直到导体内部合场为零、整个导体成为等势体</text>
+  <text x="86" y="117" fill="#93c5fd" font-size="14" font-weight="600">外加电场 E_ext</text>
+  <line x1="235" y1="112" x2="306" y2="112" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrow-blue)"/>
+  <line x1="596" y1="112" x2="792" y2="112" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrow-blue)"/>
+  <rect x="300" y="148" width="300" height="122" rx="61" fill="#113c3a" fill-opacity=".94" stroke="#5eead4" stroke-width="2.2"/>
+  <text x="450" y="186" text-anchor="middle" fill="#a7f3d0" font-size="14">导体内部（静电平衡）</text>
+  <text x="450" y="218" text-anchor="middle" fill="#f8fafc" font-family="Consolas, 'Cascadia Code', monospace" font-size="26" font-weight="700">E = 0</text>
+  <text x="450" y="247" text-anchor="middle" fill="#99f6e4" font-size="15">U = 常数</text>
+  <text x="263" y="174" text-anchor="end" fill="#93c5fd" font-size="14">感应负电荷 −</text>
+  <text x="637" y="174" fill="#fde68a" font-size="14">感应正电荷 +</text>
+  <text x="86" y="288" fill="#cbd5e1" font-size="14">感应电荷产生 E_sec，在导体内部与外场反向相消</text>
+  <line x1="302" y1="305" x2="596" y2="305" stroke="#5eead4" stroke-width="2.1" stroke-opacity=".5"/>
+  <text x="450" y="326" text-anchor="middle" fill="#99f6e4" font-size="13">E_ext + E_sec = 0（内部）</text>
+  <line x1="102" y1="218" x2="281" y2="218" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="189" y1="239" x2="111" y2="239" stroke="#fb7185" stroke-width="3" marker-end="url(#arrow-pink)"/>
+  <text x="102" y="205" fill="#93c5fd" font-size="13">E_ext</text>
+  <text x="102" y="260" fill="#fda4af" font-size="13">E_sec</text>
+  <line x1="620" y1="218" x2="794" y2="218" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="710" y1="239" x2="630" y2="239" stroke="#fb7185" stroke-width="3" marker-end="url(#arrow-pink)"/>
+  <text x="797" y="205" text-anchor="end" fill="#93c5fd" font-size="13">E_ext</text>
+  <text x="797" y="260" text-anchor="end" fill="#fda4af" font-size="13">E_sec</text>
+  <text x="48" y="359" fill="#b6d7d0" font-size="14">平衡后感应电荷只分布在导体表面：靠近外场正源的一侧带负电，另一侧带正电，净电荷仍为零</text>
+  <circle cx="305" cy="180" r="9.5" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1.2"/>
+  <path d="M300.8 180h8.4" stroke="#082f49" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="595" cy="180" r="9.5" fill="#fbbf24" stroke="#fff1c2" stroke-width="1.2"/>
+  <path d="M590.8 180h8.4M595 175.8v8.4" stroke="#713f12" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="305" cy="211" r="9.5" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1.2"/>
+  <path d="M300.8 211h8.4" stroke="#082f49" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="595" cy="211" r="9.5" fill="#fbbf24" stroke="#fff1c2" stroke-width="1.2"/>
+  <path d="M590.8 211h8.4M595 206.8v8.4" stroke="#713f12" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="305" cy="242" r="9.5" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1.2"/>
+  <path d="M300.8 242h8.4" stroke="#082f49" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="595" cy="242" r="9.5" fill="#fbbf24" stroke="#fff1c2" stroke-width="1.2"/>
+  <path d="M590.8 242h8.4M595 237.8v8.4" stroke="#713f12" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

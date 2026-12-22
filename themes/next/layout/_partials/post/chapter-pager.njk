@@ -1,0 +1,36 @@
+{%- set pagerCategory = site.categories.findOne({name: post.series_category}) %}
+{%- set pagerLessons = pagerCategory.posts.sort('order').toArray() if pagerCategory else [] %}
+{%- set pagerIndex = post.series_order - 1 %}
+{%- set pagerHub = post.series_hub or '/logging/' %}
+<aside class="chapter-pager" aria-label="本章上一篇与下一篇">
+  <div class="chapter-pager__head">
+    <span><i class="fa fa-book-open"></i> 第一章 · 读书笔记</span>
+    <a href="{{ url_for(pagerHub ~ '#route') }}">全部 {{ pagerLessons.length }} 篇 <i class="fa fa-th-list"></i></a>
+  </div>
+  <div class="chapter-pager__grid">
+    {%- if pagerIndex > 0 %}
+      {%- set prevLesson = pagerLessons[pagerIndex - 1] %}
+      <a class="chapter-pager__card chapter-pager__card--prev" href="{{ url_for(prevLesson.path) }}" rel="prev">
+        <small><i class="fa fa-angle-left"></i> 上一篇 · 0{{ prevLesson.series_order }}</small>
+        <strong>{{ prevLesson.title }}</strong>
+      </a>
+    {%- else %}
+      <a class="chapter-pager__card chapter-pager__card--prev" href="{{ url_for(pagerHub ~ '#route') }}">
+        <small><i class="fa fa-angle-left"></i> 系列起点</small>
+        <strong>回到第一章阅读路线</strong>
+      </a>
+    {%- endif %}
+    {%- if pagerIndex < pagerLessons.length - 1 %}
+      {%- set nextLesson = pagerLessons[pagerIndex + 1] %}
+      <a class="chapter-pager__card chapter-pager__card--next" href="{{ url_for(nextLesson.path) }}" rel="next">
+        <small>下一篇 · 0{{ nextLesson.series_order }} <i class="fa fa-angle-right"></i></small>
+        <strong>{{ nextLesson.title }}</strong>
+      </a>
+    {%- else %}
+      <a class="chapter-pager__card chapter-pager__card--next" href="{{ url_for(pagerHub ~ '#concept-map') }}">
+        <small>本章读完 <i class="fa fa-angle-right"></i></small>
+        <strong>回到概念地图，把知识串起来</strong>
+      </a>
+    {%- endif %}
+  </div>
+</aside>

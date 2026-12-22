@@ -28,7 +28,7 @@
         {%- if hasCategoriesPage %}
           <a href="{{ url_for(category_dir) }}">
         {%- endif %}
-        <span class="site-state-item-count">{{ site.categories.length }}</span>
+        <span class="site-state-item-count">{{ site.data.sections.length }}</span>
         <span class="site-state-item-name">{{ __('state.categories') }}</span>
         {%- if hasCategoriesPage %}</a>{% endif %}
       </div>

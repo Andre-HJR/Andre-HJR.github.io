@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">简单面电荷层与电偶极层的界面行为对比</title>
+  <!-- Original schematic for the dielectric logging reading notes. -->
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+    <marker id="arrow-field" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+
+  </defs>
+  <rect width="900" height="390" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="390" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="389" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="46" fill="#f1f5f9" font-size="23" font-weight="700">简单层与双电层：两种界面跃变</text>
+  <text x="48" y="74" fill="#94a3b8" font-size="14">简单层是净面电荷；双电层是正负成对的“偶极子毯”。两者跨界面行为几乎互补</text>
+  <rect x="48" y="98" width="394" height="236" rx="18" fill="#102b3d" fill-opacity=".68" stroke="#60a5fa" stroke-opacity=".32"/>
+  <rect x="458" y="98" width="394" height="236" rx="18" fill="#2e2a1a" fill-opacity=".58" stroke="#fbbf24" stroke-opacity=".3"/>
+  <text x="78" y="132" fill="#93c5fd" font-family="Consolas, 'Cascadia Code', monospace" font-size="13" font-weight="700" letter-spacing="1.2">SIMPLE LAYER</text>
+  <text x="418" y="132" text-anchor="end" fill="#f1f5f9" font-size="16" font-weight="700">简单层：一张净电荷面</text>
+  <text x="488" y="132" fill="#fde68a" font-family="Consolas, 'Cascadia Code', monospace" font-size="13" font-weight="700" letter-spacing="1.2">DOUBLE LAYER</text>
+  <text x="828" y="132" text-anchor="end" fill="#f1f5f9" font-size="16" font-weight="700">双电层：一对异号电荷面</text>
+  <circle cx="112" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M108.8 211h6.4M112 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="132" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M128.8 211h6.4M132 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="152" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M148.8 211h6.4M152 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="172" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M168.8 211h6.4M172 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="192" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M188.8 211h6.4M192 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="212" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M208.8 211h6.4M212 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="232" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M228.8 211h6.4M232 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="252" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M248.8 211h6.4M252 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="272" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M268.8 211h6.4M272 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="292" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M288.8 211h6.4M292 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="312" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M308.8 211h6.4M312 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="332" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M328.8 211h6.4M332 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="352" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M348.8 211h6.4M352 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="372" cy="211" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M368.8 211h6.4M372 207.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="130" y1="191" x2="130" y2="159" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <line x1="130" y1="231" x2="130" y2="263" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <line x1="245" y1="191" x2="245" y2="159" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <line x1="245" y1="231" x2="245" y2="263" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <line x1="360" y1="191" x2="360" y2="159" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <line x1="360" y1="231" x2="360" y2="263" stroke="#fb7185" stroke-width="3.4" marker-end="url(#arrow-pink)"/>
+  <text x="105" y="168" fill="#fda4af" font-size="14">E₂</text>
+  <text x="105" y="259" fill="#fda4af" font-size="14">E₁</text>
+  <text x="194" y="156" text-anchor="middle" fill="#fda4af" font-size="13">法向场向外</text>
+  <text x="194" y="286" text-anchor="middle" fill="#fda4af" font-size="13">Eₙ⁽²⁾ − Eₙ⁽¹⁾ = σ/ε₀</text>
+  <rect x="79" y="298" width="126" height="26" rx="8" fill="#0f302d" stroke="#5eead4" stroke-opacity=".25"/>
+  <text x="142" y="316" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="600">U₁ = U₂（连续）</text>
+  <rect x="216" y="298" width="197" height="26" rx="8" fill="#0f302d" stroke="#5eead4" stroke-opacity=".25"/>
+  <text x="314" y="316" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="600">Eₜ 连续 · 面电荷有净 σ</text>
+  <circle cx="522" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M518.8 190h6.4M522 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="522" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M518.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="542" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M538.8 190h6.4M542 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="542" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M538.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="562" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M558.8 190h6.4M562 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="562" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M558.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="582" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M578.8 190h6.4M582 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="582" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M578.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="602" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M598.8 190h6.4M602 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="602" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M598.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="622" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M618.8 190h6.4M622 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="622" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M618.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="642" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M638.8 190h6.4M642 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="642" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M638.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="662" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M658.8 190h6.4M662 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="662" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M658.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="682" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M678.8 190h6.4M682 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="682" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M678.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="702" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M698.8 190h6.4M702 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="702" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M698.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="722" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M718.8 190h6.4M722 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="722" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M718.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="742" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M738.8 190h6.4M742 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="742" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M738.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="762" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M758.8 190h6.4M762 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="762" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M758.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="782" cy="190" r="7.2" fill="#fbbf24" stroke="#fff1c2" stroke-width="1"/>
+  <path d="M778.8 190h6.4M782 186.8v6.4" stroke="#713f12" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="782" cy="234" r="7.2" fill="#38bdf8" stroke="#d8f3ff" stroke-width="1"/>
+  <path d="M778.8 234h6.4" stroke="#082f49" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="542" y1="226" x2="542" y2="200" stroke="#fbbf24" stroke-width="2.3" marker-end="url(#arrow-amber)"/>
+  <line x1="642" y1="226" x2="642" y2="200" stroke="#fbbf24" stroke-width="2.3" marker-end="url(#arrow-amber)"/>
+  <line x1="742" y1="226" x2="742" y2="200" stroke="#fbbf24" stroke-width="2.3" marker-end="url(#arrow-amber)"/>
+  <text x="500" y="187" text-anchor="end" fill="#fde68a" font-size="13">S₊</text>
+  <text x="500" y="233" text-anchor="end" fill="#7dd3fc" font-size="13">S₋</text>
+  <text x="655" y="158" text-anchor="middle" fill="#fde68a" font-size="13">每一对正负电荷是一个小偶极子：p = η dS</text>
+  <text x="655" y="274" text-anchor="middle" fill="#cbd5e1" font-size="13">η = σ dl，n 从负层指向正层。远处：外面 E = 0，里面只有电位台阶</text>
+  <rect x="489" y="298" width="153" height="26" rx="8" fill="#0f302d" stroke="#5eead4" stroke-opacity=".25"/>
+  <text x="565" y="316" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="600">Eₙ⁺ = Eₙ⁻（连续）</text>
+  <rect x="651" y="298" width="184" height="26" rx="8" fill="#3c2f18" stroke="#fbbf24" stroke-opacity=".26"/>
+  <text x="743" y="316" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="600">U₊ − U₋ = η/ε₀（跃变）</text>
+  <text x="655" y="253" text-anchor="middle" fill="#94a3b8" font-size="12">整体局部电中性 · 偶极层</text>
+  <text x="48" y="363" fill="#b6d7d0" font-size="14">简单层：电位连续、法向场跃变；双电层：法向场连续、电位跃变，非均匀时切向场也跃变</text>
+  </g>
+</svg>

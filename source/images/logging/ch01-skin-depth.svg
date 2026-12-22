@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">归一化电磁场振幅随深度指数衰减及三种趋肤深度的示意</title>
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="900" height="390" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="390" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="389" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="46" fill="#f1f5f9" font-size="23" font-weight="700">趋肤深度 δ：振幅降到 1/e 的深度</text>
+  <text x="48" y="73" fill="#94a3b8" font-size="14">归一化振幅 exp(−z/δ) 随深度衰减；δ 越小，场越集中在表面附近</text>
+  <text x="48" y="369" fill="#b6d7d0" font-size="14">δ = √(2 / ωμσ) = √(ρ / πfμ)；非磁性介质中 δ ≈ 503.3 √(ρ/f) m（ρ 取 Ω·m，f 取 Hz）</text>
+  <line x1="108" y1="124.0" x2="616" y2="124.0" stroke="#99f6e4" stroke-opacity=".11"/>
+  <text x="96" y="128.0" text-anchor="end" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">1.00</text>
+  <line x1="108" y1="168.0" x2="616" y2="168.0" stroke="#99f6e4" stroke-opacity=".11"/>
+  <text x="96" y="172.0" text-anchor="end" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">0.75</text>
+  <line x1="108" y1="212.0" x2="616" y2="212.0" stroke="#99f6e4" stroke-opacity=".11"/>
+  <text x="96" y="216.0" text-anchor="end" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">0.50</text>
+  <line x1="108" y1="256.0" x2="616" y2="256.0" stroke="#99f6e4" stroke-opacity=".11"/>
+  <text x="96" y="260.0" text-anchor="end" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">0.25</text>
+  <line x1="108" y1="300.0" x2="616" y2="300.0" stroke="#99f6e4" stroke-opacity=".11"/>
+  <text x="96" y="304.0" text-anchor="end" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">0</text>
+  <line x1="108" y1="300" x2="624" y2="300" stroke="#cbd5e1" stroke-opacity=".7" stroke-width="1.5"/>
+  <line x1="108" y1="300" x2="108" y2="112" stroke="#cbd5e1" stroke-opacity=".7" stroke-width="1.5"/>
+  <text x="55" y="212" fill="#cbd5e1" font-size="13" transform="rotate(-90 55 212)" text-anchor="middle">归一化振幅 A/A₀</text>
+  <text x="365" y="334" fill="#cbd5e1" font-size="13" text-anchor="middle">进入地层的深度 z（m）</text>
+  <line x1="108.0" y1="300" x2="108.0" y2="305" stroke="#cbd5e1" stroke-opacity=".65"/>
+  <text x="108.0" y="322" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">0</text>
+  <line x1="235.0" y1="300" x2="235.0" y2="305" stroke="#cbd5e1" stroke-opacity=".65"/>
+  <text x="235.0" y="322" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">4</text>
+  <line x1="362.0" y1="300" x2="362.0" y2="305" stroke="#cbd5e1" stroke-opacity=".65"/>
+  <text x="362.0" y="322" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">8</text>
+  <line x1="489.0" y1="300" x2="489.0" y2="305" stroke="#cbd5e1" stroke-opacity=".65"/>
+  <text x="489.0" y="322" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">12</text>
+  <line x1="616.0" y1="300" x2="616.0" y2="305" stroke="#cbd5e1" stroke-opacity=".65"/>
+  <text x="616.0" y="322" text-anchor="middle" fill="#94a3b8" font-family="Consolas, 'Cascadia Code', monospace" font-size="12">16</text>
+  <polyline points="108.0,124.0 115.9,144.7 123.9,162.9 131.8,179.0 139.8,193.3 147.7,205.8 155.6,216.9 163.6,226.6 171.5,235.3 179.4,242.9 187.4,249.6 195.3,255.5 203.2,260.7 211.2,265.3 219.1,269.4 227.1,273.0 235.0,276.2 242.9,279.0 250.9,281.4 258.8,283.6 266.8,285.6 274.7,287.3 282.6,288.7 290.6,290.1 298.5,291.2 306.4,292.3 314.4,293.2 322.3,294.0 330.2,294.7 338.2,295.3 346.1,295.9 354.1,296.3 362.0,296.8 369.9,297.2 377.9,297.5 385.8,297.8 393.8,298.0 401.7,298.3 409.6,298.5 417.6,298.7 425.5,298.8 433.4,299.0 441.4,299.1 449.3,299.2 457.2,299.3 465.2,299.4 473.1,299.4 481.1,299.5 489.0,299.6 496.9,299.6 504.9,299.7 512.8,299.7 520.8,299.7 528.7,299.8 536.6,299.8 544.6,299.8 552.5,299.8 560.4,299.9 568.4,299.9 576.3,299.9 584.2,299.9 592.2,299.9 600.1,299.9 608.1,299.9 616.0,299.9" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="108.0,124.0 115.9,134.7 123.9,144.7 131.8,154.1 139.8,162.9 147.7,171.2 155.6,179.0 163.6,186.4 171.5,193.3 179.4,199.7 187.4,205.8 195.3,211.5 203.2,216.9 211.2,221.9 219.1,226.6 227.1,231.1 235.0,235.3 242.9,239.2 250.9,242.9 258.8,246.3 266.8,249.6 274.7,252.6 282.6,255.5 290.6,258.2 298.5,260.7 306.4,263.1 314.4,265.3 322.3,267.4 330.2,269.4 338.2,271.3 346.1,273.0 354.1,274.6 362.0,276.2 369.9,277.6 377.9,279.0 385.8,280.3 393.8,281.4 401.7,282.6 409.6,283.6 417.6,284.6 425.5,285.6 433.4,286.4 441.4,287.3 449.3,288.0 457.2,288.7 465.2,289.4 473.1,290.1 481.1,290.7 489.0,291.2 496.9,291.8 504.9,292.3 512.8,292.7 520.8,293.2 528.7,293.6 536.6,294.0 544.6,294.3 552.5,294.7 560.4,295.0 568.4,295.3 576.3,295.6 584.2,295.9 592.2,296.1 600.1,296.3 608.1,296.6 616.0,296.8" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="108.0,124.0 115.9,129.4 123.9,134.7 131.8,139.8 139.8,144.7 147.7,149.5 155.6,154.1 163.6,158.6 171.5,162.9 179.4,167.1 187.4,171.2 195.3,175.2 203.2,179.0 211.2,182.8 219.1,186.4 227.1,189.9 235.0,193.3 242.9,196.5 250.9,199.7 258.8,202.8 266.8,205.8 274.7,208.7 282.6,211.5 290.6,214.2 298.5,216.9 306.4,219.4 314.4,221.9 322.3,224.3 330.2,226.6 338.2,228.9 346.1,231.1 354.1,233.2 362.0,235.3 369.9,237.2 377.9,239.2 385.8,241.0 393.8,242.9 401.7,244.6 409.6,246.3 417.6,248.0 425.5,249.6 433.4,251.1 441.4,252.6 449.3,254.1 457.2,255.5 465.2,256.9 473.1,258.2 481.1,259.5 489.0,260.7 496.9,261.9 504.9,263.1 512.8,264.2 520.8,265.3 528.7,266.4 536.6,267.4 544.6,268.4 552.5,269.4 560.4,270.4 568.4,271.3 576.3,272.2 584.2,273.0 592.2,273.8 600.1,274.6 608.1,275.4 616.0,276.2" fill="none" stroke="#5eead4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="108" y1="235.3" x2="616" y2="235.3" stroke="#e2e8f0" stroke-opacity=".55" stroke-dasharray="6 6"/>
+  <text x="608" y="227.3" text-anchor="end" fill="#e2e8f0" font-size="13">A/A₀ = e⁻¹ ≈ 0.368</text>
+  <line x1="171.5" y1="235.3" x2="171.5" y2="300" stroke="#fb7185" stroke-opacity=".5" stroke-dasharray="3 5"/>
+  <circle cx="171.5" cy="235.3" r="4.6" fill="#fb7185" stroke="#071e25" stroke-width="1.5"/>
+  <line x1="235.0" y1="235.3" x2="235.0" y2="300" stroke="#fbbf24" stroke-opacity=".5" stroke-dasharray="3 5"/>
+  <circle cx="235.0" cy="235.3" r="4.6" fill="#fbbf24" stroke="#071e25" stroke-width="1.5"/>
+  <line x1="362.0" y1="235.3" x2="362.0" y2="300" stroke="#5eead4" stroke-opacity=".5" stroke-dasharray="3 5"/>
+  <circle cx="362.0" cy="235.3" r="4.6" fill="#5eead4" stroke="#071e25" stroke-width="1.5"/>
+  <rect x="660" y="105" width="198" height="228" rx="16" fill="#102d2c" fill-opacity=".9" stroke="#5eead4" stroke-opacity=".2"/>
+  <text x="680" y="137" fill="#f8fafc" font-size="16" font-weight="700">图例与读数</text>
+  <line x1="680" y1="168" x2="704" y2="168" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+  <text x="714" y="173" fill="#e2e8f0" font-size="14">δ = 2 m</text>
+  <line x1="680" y1="197" x2="704" y2="197" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <text x="714" y="202" fill="#e2e8f0" font-size="14">δ = 4 m</text>
+  <line x1="680" y1="226" x2="704" y2="226" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+  <text x="714" y="231" fill="#e2e8f0" font-size="14">δ = 8 m</text>
+  <line x1="680" y1="270" x2="838" y2="270" stroke="#99f6e4" stroke-opacity=".14"/>
+  <text x="680" y="293" fill="#cbd5e1" font-size="13">到 z = δ 时，振幅剩 37%</text>
+  <text x="680" y="314" fill="#94a3b8" font-size="12">圆点：各曲线的 z = δ 位置</text>
+  </g>
+</svg>

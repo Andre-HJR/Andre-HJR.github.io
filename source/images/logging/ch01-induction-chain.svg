@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="900" height="410" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">感应测井从发射到接收的三步物理链条示意</title>
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="900" height="410" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="410" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="409" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">从发射线圈到接收线圈：三步感应</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">先有变化的场，再有涡流；涡流产生的二次场，才是地层电导率的信使</text>
+  <rect x="38" y="106" width="230" height="222" rx="18" fill="#102a43" fill-opacity=".72" stroke="#60a5fa" stroke-opacity=".5"/>
+  <circle cx="66" cy="132" r="15" fill="#60a5fa" fill-opacity=".16" stroke="#60a5fa" stroke-opacity=".42"/>
+  <text x="66" y="137" text-anchor="middle" fill="#60a5fa" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">01</text>
+  <text x="153" y="248" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">发射线圈 T</text>
+  <text x="153" y="275" text-anchor="middle" fill="#60a5fa" font-size="15">交变电流</text>
+  <text x="153" y="299" text-anchor="middle" fill="#cbd5e1" font-size="15">产生一次磁场 Hₚ</text>
+  <rect x="335" y="106" width="230" height="222" rx="18" fill="#33291a" fill-opacity=".72" stroke="#fbbf24" stroke-opacity=".5"/>
+  <circle cx="363" cy="132" r="15" fill="#fbbf24" fill-opacity=".16" stroke="#fbbf24" stroke-opacity=".42"/>
+  <text x="363" y="137" text-anchor="middle" fill="#fbbf24" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">02</text>
+  <text x="450" y="248" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">导电地层</text>
+  <text x="450" y="275" text-anchor="middle" fill="#fbbf24" font-size="15">感应电场 Eᵢₙ𝒹</text>
+  <text x="450" y="299" text-anchor="middle" fill="#cbd5e1" font-size="15">驱动环向涡流 J</text>
+  <rect x="632" y="106" width="230" height="222" rx="18" fill="#103330" fill-opacity=".72" stroke="#5eead4" stroke-opacity=".5"/>
+  <circle cx="660" cy="132" r="15" fill="#5eead4" fill-opacity=".16" stroke="#5eead4" stroke-opacity=".42"/>
+  <text x="660" y="137" text-anchor="middle" fill="#5eead4" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">03</text>
+  <text x="747" y="248" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">接收线圈 R</text>
+  <text x="747" y="275" text-anchor="middle" fill="#5eead4" font-size="15">二次磁场 Hₛ</text>
+  <text x="747" y="299" text-anchor="middle" fill="#cbd5e1" font-size="15">感应出电动势 ℰ</text>
+  <g fill="none" stroke="#60a5fa" stroke-width="4">
+    <ellipse cx="153" cy="176" rx="37" ry="24"/>
+    <ellipse cx="162" cy="190" rx="37" ry="24" stroke-opacity=".52"/>
+  </g>
+  <path d="M119 177 C130 159 142 159 153 175 S176 192 188 174" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 170l9 5-9 5" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="208" y="199" fill="#93c5fd" font-size="14">I(t)</text>
+  <rect x="367" y="130" width="166" height="82" rx="15" fill="#fbbf24" fill-opacity=".07" stroke="#fbbf24" stroke-opacity=".28"/>
+  <g fill="none" stroke="#fbbf24">
+    <ellipse cx="450" cy="171" rx="20" ry="10" stroke-width="3"/>
+    <ellipse cx="450" cy="171" rx="41" ry="21" stroke-width="2.2" stroke-opacity=".72"/>
+    <ellipse cx="450" cy="171" rx="62" ry="32" stroke-width="2" stroke-opacity=".45"/>
+  </g>
+  <path d="M473 158c8 4 11 12 8 19" fill="none" stroke="#fde68a" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <text x="482" y="204" fill="#fde68a" font-size="13">涡流 J</text>
+  <ellipse cx="747" cy="174" rx="36" ry="24" fill="none" stroke="#5eead4" stroke-width="4"/>
+  <ellipse cx="738" cy="188" rx="36" ry="24" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-opacity=".45"/>
+  <path d="M723 174 C735 157 746 157 756 174 S777 191 787 174" fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M795 176 C824 176 824 206 798 206" fill="none" stroke="#5eead4" stroke-width="2" stroke-opacity=".55"/>
+  <text x="791" y="153" fill="#99f6e4" font-size="14">U(t)</text>
+  <line x1="278" y1="177" x2="323" y2="177" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow-muted)"/>
+  <text x="300" y="160" text-anchor="middle" fill="#cbd5e1" font-size="13">Hₚ(t)</text>
+  <line x1="575" y1="177" x2="620" y2="177" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow-muted)"/>
+  <text x="597" y="160" text-anchor="middle" fill="#cbd5e1" font-size="13">Hₛ(t)</text>
+  <rect x="38" y="346" width="824" height="37" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="371" text-anchor="middle" fill="#b6d7d0" font-size="14">第一章：建立电荷、电流与变化的场 → 后续章节：在具体井眼—地层几何中计算一次场、涡流与二次场</text>
+  </g>
+</svg>

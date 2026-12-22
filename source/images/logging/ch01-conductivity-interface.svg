@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">电流从高电导介质流向低电导介质时的界面电荷、电流与电场示意</title>
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="900" height="380" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="380" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="379" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">电流从高电导侧流向低电导侧</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">法向电流连续 · 法向电场跃变 · 界面积累正电荷</text>
+  <rect x="62" y="102" width="376" height="208" rx="18" fill="#12304b" fill-opacity=".72" stroke="#60a5fa" stroke-opacity=".55"/>
+  <rect x="462" y="102" width="376" height="208" rx="18" fill="#3b2c17" fill-opacity=".7" stroke="#fbbf24" stroke-opacity=".55"/>
+  <text x="250" y="137" text-anchor="middle" fill="#bfdbfe" font-size="19" font-weight="700">介质 1 · 高电导</text>
+  <text x="250" y="163" text-anchor="middle" fill="#cbd5e1" font-size="15">σ₁ 大，ρ₁ 小</text>
+  <text x="650" y="137" text-anchor="middle" fill="#fde68a" font-size="19" font-weight="700">介质 2 · 低电导</text>
+  <text x="650" y="163" text-anchor="middle" fill="#cbd5e1" font-size="15">σ₂ 小，ρ₂ 大</text>
+  <line x1="450" y1="96" x2="450" y2="316" stroke="#f8fafc" stroke-width="2" stroke-dasharray="5 6" stroke-opacity=".72"/>
+  <line x1="104" y1="211" x2="390" y2="211" stroke="#38bdf8" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <line x1="512" y1="211" x2="798" y2="211" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <text x="247" y="238" text-anchor="middle" fill="#7dd3fc" font-size="15">传导电流 Jₙ</text>
+  <text x="655" y="238" text-anchor="middle" fill="#fde68a" font-size="15">同一 Jₙ，大小相等</text>
+  <line x1="108" y1="281" x2="258" y2="281" stroke="#fb7185" stroke-width="3.5" marker-end="url(#arrow-pink)"/>
+  <line x1="512" y1="281" x2="772" y2="281" stroke="#fb7185" stroke-width="3.5" marker-end="url(#arrow-pink)"/>
+  <text x="113" y="270" fill="#fda4af" font-size="15">电场 E₁ 较小</text>
+  <text x="517" y="270" fill="#fda4af" font-size="15">电场 E₂ 较大</text>
+  <circle cx="450" cy="173" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 173h12M450 167v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="450" cy="195" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 195h12M450 189v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="450" cy="217" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 217h12M450 211v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="450" cy="239" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 239h12M450 233v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="450" cy="261" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 261h12M450 255v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="450" cy="283" r="10" fill="#fde68a" stroke="#fff7d6" stroke-width="1.5"/>
+  <path d="M444 283h12M450 277v12" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="450" y="351" text-anchor="middle" fill="#cbd5e1" font-size="15">界面正电荷：σ₁E₁ₙ = σ₂E₂ₙ = Jₙ，而 E₂ₙ − E₁ₙ = Σ/ε₀</text>
+  </g>
+</svg>

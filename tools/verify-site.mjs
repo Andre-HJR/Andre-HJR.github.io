@@ -16,9 +16,29 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUBLIC = path.join(ROOT, 'public');
+// 允许把验证指向独立构建目录，便于在不覆盖现有 public/ 的情况下检查改动。
+const PUBLIC = process.env.SITE_DIR ? path.resolve(process.env.SITE_DIR) : path.join(ROOT, 'public');
 const POST_SOURCE = path.join(ROOT, 'source', '_posts');
 const STATIC_ONLY = process.argv.includes('--static-only');
+const EXPECTED_SECTIONS = 9;
+const LOGGING_PERMALINKS = [
+  'logging/ch01-01-electric-field.html',
+  'logging/ch01-02-magnetic-field.html',
+  'logging/ch01-03-charge-relaxation.html',
+  'logging/ch01-04-faraday.html',
+  'logging/ch01-05-induction-loop.html',
+  'logging/ch01-06-maxwell-quasistatic.html',
+  'logging/ch01-07-response-relations.html',
+];
+const DIELECTRIC_PERMALINKS = [
+  'dielectric/ch01-01-charge-coulomb.html',
+  'dielectric/ch01-02-surface-voltage.html',
+  'dielectric/ch01-03-curl-free-field.html',
+  'dielectric/ch01-04-gauss-flux.html',
+  'dielectric/ch01-05-potential-poisson.html',
+  'dielectric/ch01-06-dipole-examples.html',
+  'dielectric/ch01-07-double-layer-conductor.html',
+];
 const failures = [];
 let passed = 0;
 
@@ -75,6 +95,12 @@ function parseFrontMatter(raw) {
     categoryName: scalar('category_name'),
     categories: list('categories'),
     tags: list('tags'),
+    order: Number(scalar('order') || 0),
+    series_key: scalar('series_key'),
+    series_order: Number(scalar('series_order') || 0),
+    series_title: scalar('series_title'),
+    series_hub: scalar('series_hub'),
+    series_source: scalar('series_source'),
     mathjax: scalar('mathjax') === 'true',
     content: raw.slice(match[0].length),
   };
@@ -180,8 +206,9 @@ async function browserChecks() {
   };
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ executablePath, headless: true });
+  let browser;
   try {
+    browser = await chromium.launch({ executablePath, headless: true });
     const openPage = async (context, route) => {
       const page = await context.newPage();
       const problems = [];
@@ -201,10 +228,12 @@ async function browserChecks() {
     // ---------------------------------------------------------- desktop
     const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
     const desktopRoutes = [
-      '/', '/about/', '/projects/', '/categories/', '/archives/', '/tags/',
+      '/', '/about/', '/projects/', '/categories/', '/reading/', '/archives/', '/tags/',
       '/c/', '/c/02-basic-syntax.html', '/c/11-project-xtf-core.html',
       '/rf/03-s-parameters.html', '/statistics/ssl/01-introduction.html',
       '/csharp/09-data-access.html', '/flutter/09-project-bt-mcu-controller.html',
+      '/logging/', ...LOGGING_PERMALINKS.map(permalink => '/' + permalink),
+      '/dielectric/', ...DIELECTRIC_PERMALINKS.map(permalink => '/' + permalink),
     ];
     for (const route of desktopRoutes) {
       const { page, problems, status } = await openPage(desktop, route);
@@ -230,6 +259,78 @@ async function browserChecks() {
       bcheck(info.textLength > 150 && !info.placeholder, `桌面 ${route} 正文已渲染且无占位符`);
       bcheck(info.brokenImages.length === 0, `桌面 ${route} 图片全部加载：${info.brokenImages.join(', ')}`);
       bcheck(/Font Awesome/i.test(info.iconFont) && info.iconContent !== 'none', `桌面 ${route} 本地图标字体生效（${info.iconFont}）`);
+      await page.close();
+    }
+
+    // ---------------------------------------------------- reading PART entry
+    {
+      const page = await desktop.newPage();
+      const problems = [];
+      page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(base + '/reading/', { waitUntil: 'networkidle' });
+      const readingCard = page.locator('.reading-card');
+      const shelfHrefs = await readingCard.evaluateAll(cards => cards.map(card => card.getAttribute('href')));
+      bcheck(JSON.stringify(shelfHrefs) === JSON.stringify(['/logging/', '/dielectric/']), '读书 PART 书架展示《感应测井原理》与《介电测井理论》两张卡片');
+      bcheck(await page.locator('.reading-method__grid article').count() === 3, '读书 PART 说明对照原书、重建直觉、沿地图回看三种用法');
+      await page.locator('.reading-card[href="/dielectric/"]').click();
+      await page.waitForURL(url => url.pathname === '/dielectric/', { timeout: 10000 });
+      const readingCrumb = page.locator('.chapter-breadcrumb a').filter({ hasText: '读书' });
+      bcheck((await readingCrumb.getAttribute('href')) === '/reading/' && (await page.locator('.chapter-hero h1').innerText()).includes('介电测井理论'), '介电测井章节导读的面包屑与读书 PART 双向互通');
+      await readingCrumb.click();
+      await page.waitForURL(url => url.pathname === '/reading/', { timeout: 10000 });
+      bcheck(await page.locator('#shelf').isVisible(), '从章节导读可返回读书书架');
+      bcheck(problems.length === 0, `读书 PART 导航交互无运行时错误：${problems.join(' | ')}`);
+      await page.close();
+    }
+
+    // --------------------------------------------- dielectric chapter navigation
+    {
+      const page = await desktop.newPage();
+      const problems = [];
+      page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(base + '/dielectric/', { waitUntil: 'networkidle' });
+      const lessonCards = page.locator('.chapter-lesson');
+      bcheck(await lessonCards.count() === 7, '介电测井理论章节导读列出 7 篇读书笔记');
+      bcheck(await page.locator('.atlas-card').count() === 4 && await page.locator('.glossary-card').count() === 8 && await page.locator('.dielectric-trail__steps .chapter-chain__step').count() === 5, '介电测井导读展示四视角概念地图、八个速查概念与五站后续章节路线');
+      bcheck((await lessonCards.first().getAttribute('href')) === '/' + DIELECTRIC_PERMALINKS[0], '介电测井第一张阅读路线卡指向第 01 篇');
+      await lessonCards.first().click();
+      await page.waitForURL(url => url.pathname === '/' + DIELECTRIC_PERMALINKS[0], { timeout: 10000 });
+      bcheck(await page.locator('.chapter-context__steps a.is-current').getAttribute('aria-current') === 'page' && (await page.locator('.chapter-context__steps a.is-current').innerText()) === '01' && (await page.locator('.chapter-context__copy small').innerText()).includes('介电测井理论'), '介电测井文章顶部标出当前篇目 01 与系列名称');
+      bcheck((await page.locator('.chapter-pager__card--next').getAttribute('href')) === '/' + DIELECTRIC_PERMALINKS[1], '介电测井第 01 篇底部提供下一站：第 02 篇');
+      await page.locator('.chapter-pager__card--next').click();
+      await page.waitForURL(url => url.pathname === '/' + DIELECTRIC_PERMALINKS[1], { timeout: 10000 });
+      bcheck((await page.locator('.chapter-pager__card--prev').getAttribute('href')) === '/' + DIELECTRIC_PERMALINKS[0], '介电测井第 02 篇底部可返回上一篇');
+      await page.locator('.chapter-context__hub').click();
+      await page.waitForURL(url => url.pathname === '/dielectric/', { timeout: 10000 });
+      bcheck(await page.locator('#concept-map').isVisible() && await page.locator('#glossary').isVisible(), '介电测井文章顶部“本章概念地图”可返回章节导读及概念地图');
+      bcheck(problems.length === 0, `介电测井章节导航交互无运行时错误：${problems.join(' | ')}`);
+      await page.close();
+    }
+
+    // ------------------------------------------------- chapter navigation
+    {
+      const page = await desktop.newPage();
+      const problems = [];
+      page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(base + '/logging/', { waitUntil: 'networkidle' });
+      const lessonCards = page.locator('.chapter-lesson');
+      bcheck(await lessonCards.count() === 7, '测井原理章节导读列出 7 篇读书笔记');
+      bcheck(await page.locator('.atlas-card').count() === 4 && await page.locator('.glossary-card').count() === 8, '章节目录展示四视角概念地图与八个速查概念');
+      bcheck((await lessonCards.first().getAttribute('href')) === '/' + LOGGING_PERMALINKS[0], '第一张阅读路线卡指向第 01 篇');
+      await lessonCards.first().click();
+      await page.waitForURL(url => url.pathname === '/' + LOGGING_PERMALINKS[0], { timeout: 10000 });
+      bcheck(await page.locator('.chapter-context__steps a.is-current').getAttribute('aria-current') === 'page' && (await page.locator('.chapter-context__steps a.is-current').innerText()) === '01', '文章顶部的系列导航标出当前篇目 01');
+      bcheck((await page.locator('.chapter-pager__card--next').getAttribute('href')) === '/' + LOGGING_PERMALINKS[1], '第 01 篇底部提供下一站：第 02 篇');
+      await page.locator('.chapter-pager__card--next').click();
+      await page.waitForURL(url => url.pathname === '/' + LOGGING_PERMALINKS[1], { timeout: 10000 });
+      bcheck((await page.locator('.chapter-pager__card--prev').getAttribute('href')) === '/' + LOGGING_PERMALINKS[0], '第 02 篇底部可返回上一篇');
+      await page.locator('.chapter-context__hub').click();
+      await page.waitForURL(url => url.pathname === '/logging/', { timeout: 10000 });
+      bcheck(await page.locator('#concept-map').isVisible() && await page.locator('#glossary').isVisible(), '文章顶部“本章概念地图”可返回章节导读及概念地图');
+      bcheck(problems.length === 0, `章节导航交互无运行时错误：${problems.join(' | ')}`);
       await page.close();
     }
 
@@ -283,9 +384,13 @@ async function browserChecks() {
     // ---------------------------------------------------------------- mobile
     const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: 'light' });
     const mobileRoutes = [
-      '/', '/about/', '/projects/', '/categories/', '/archives/', '/tags/',
+      '/', '/about/', '/projects/', '/categories/', '/reading/', '/archives/', '/tags/',
       '/c/', '/c/02-basic-syntax.html', '/rf/03-s-parameters.html',
       '/statistics/ssl/01-introduction.html', '/flutter/09-project-bt-mcu-controller.html',
+      '/logging/', '/logging/ch01-03-charge-relaxation.html',
+      '/logging/ch01-05-induction-loop.html', '/logging/ch01-07-response-relations.html',
+      '/dielectric/', '/dielectric/ch01-02-surface-voltage.html',
+      '/dielectric/ch01-06-dipole-examples.html', '/dielectric/ch01-07-double-layer-conductor.html',
     ];
     for (const route of mobileRoutes) {
       const { page, problems, status } = await openPage(mobile, route);
@@ -312,7 +417,7 @@ async function browserChecks() {
 
     // ----------------------------------------------------------- dark mode
     const dark = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark' });
-    for (const route of ['/', '/c/02-basic-syntax.html', '/about/']) {
+    for (const route of ['/', '/categories/', '/reading/', '/logging/', '/logging/ch01-06-maxwell-quasistatic.html', '/dielectric/', '/dielectric/ch01-07-double-layer-conductor.html', '/c/02-basic-syntax.html', '/about/']) {
       const { page, problems, status } = await openPage(dark, route);
       const theme = await page.evaluate(() => {
         const body = getComputedStyle(document.body);
@@ -327,7 +432,7 @@ async function browserChecks() {
     await desktop.close();
     return browserPassed;
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
 }
@@ -349,9 +454,16 @@ async function main() {
   // -------------------------------------------------------------- core output
   const required = [
     'index.html', 'about/index.html', 'projects/index.html', 'categories/index.html',
+    'reading/index.html', 'logging/index.html', 'dielectric/index.html',
     'archives/index.html', 'tags/index.html', 'search.xml', 'sitemap.xml', 'robots.txt',
     'favicon.ico', 'css/site.css', 'images/avatar.jpg', 'images/og-cover.png',
     'images/logo.svg', 'images/favicon-32x32.png', 'images/apple-touch-icon.png',
+    'images/logging/ch01-conductivity-interface.svg',
+    'images/logging/ch01-induction-chain.svg',
+    'images/logging/ch01-skin-depth.svg',
+    'images/dielectric/ch01-dipole.svg',
+    'images/dielectric/ch01-double-layer.svg',
+    'images/dielectric/ch01-conductor.svg',
     'js/site.js', 'lib/hexo-generator-searchdb/dist/search.js',
     'lib/@fortawesome/fontawesome-free/css/all.min.css',
   ];
@@ -423,6 +535,88 @@ async function main() {
   }
   console.log(`  · 校验 ${posts.length} 篇文章可访问、正文渲染且无未转换的 RST 指令`);
 
+  // ------------------------------------------------- induction logging notes
+  const loggingPosts = posts.filter(post => post.series_key === 'pil-ch01');
+  check(loggingPosts.length === 7, `测井原理第一章收录 7 篇系列读书笔记（实际 ${loggingPosts.length}）`);
+  check(loggingPosts.every((post, index) => post.series_order === index + 1 && post.order === index + 1 && post.categories.length === 2 && post.categories[0] === '读书' && post.categories[1] === '感应测井原理' && post.mathjax && post.series_source), '7 篇笔记均归入“读书 / 感应测井原理”两级分类，系列序号、来源页码与 MathJax 标记完整且有序');
+  check(LOGGING_PERMALINKS.every((permalink, index) => loggingPosts[index]?.permalink === permalink), '测井原理 7 篇笔记的固定链接与章节路线一致');
+  check(loggingPosts.every(post => fs.existsSync(path.join(PUBLIC, post.permalink))), '测井原理 7 篇笔记全部生成成功');
+  for (const [index, post] of loggingPosts.entries()) {
+    const html = read(path.join(PUBLIC, post.permalink));
+    const contextHtml = (html.match(/<nav class="chapter-context"[\s\S]*?<\/nav>/) || [''])[0];
+    const pagerHtml = (html.match(/<aside class="chapter-pager"[\s\S]*?<\/aside>/) || [''])[0];
+    check(countMatches(contextHtml, /<li>/g) === 7 && countMatches(contextHtml, /class="is-current" aria-current="page"/g) === 1 && contextHtml.includes(`<b>0${post.series_order}</b> / 7`), `${post.file}: 顶部系列导航列出全章且仅标出当前篇`);
+    check(pagerHtml.includes('href="/logging/#route"') && pagerHtml.includes('全部 7 篇'), `${post.file}: 底部章节导航包含返回路线图与全章入口`);
+    if (index === 0) {
+      check(pagerHtml.includes('href="/logging/#route"') && pagerHtml.includes('系列起点'), `${post.file}: 第一篇的上一站返回章节路线图`);
+    } else {
+      check(pagerHtml.includes(`href="/${loggingPosts[index - 1].permalink}" rel="prev"`), `${post.file}: 底部可返回第 0${index} 篇`);
+    }
+    if (index === loggingPosts.length - 1) {
+      check(pagerHtml.includes('href="/logging/#concept-map"') && pagerHtml.includes('本章读完'), `${post.file}: 最后一篇引导回到概念地图`);
+    } else {
+      check(pagerHtml.includes(`href="/${loggingPosts[index + 1].permalink}" rel="next"`), `${post.file}: 底部可继续阅读第 0${index + 2} 篇`);
+    }
+    check(html.includes('class="chapter-context"') && html.includes('class="chapter-pager"') && countMatches(html, /class="reading-figure/g) === countMatches(post.content, /class="reading-figure/g), `${post.file}: 系列导航与原创示意图/相位图进入最终 HTML`);
+    const htmlBody = html.slice(html.indexOf('<div class="post-body'), html.indexOf('<footer class="post-footer">'));
+    check(!/\*\*/.test(htmlBody), `${post.file}: 正文无未渲染的 Markdown 加粗标记`);
+  }
+  const loggingHub = read(path.join(PUBLIC, 'logging/index.html'));
+  check(countMatches(loggingHub, /class="chapter-lesson"/g) === 7, '章节导读实际渲染 7 张阅读路线卡');
+  check(countMatches(loggingHub, /class="chapter-chain__step /g) === 5 && countMatches(loggingHub, /class="atlas-card /g) === 4 && countMatches(loggingHub, /class="glossary-card"/g) === 8, '章节导读包含 5 步物理链、4 张概念地图卡与 8 张速查卡');
+  check(LOGGING_PERMALINKS.every(permalink => loggingHub.includes(`href="/${permalink}"`)), '章节导读的 7 张路线卡链接全部指向对应读书笔记');
+  check(loggingHub.includes('href="/reading/"') && loggingHub.includes('返回读书 PART') && loggingHub.includes('>读书</a>'), '章节导读的面包屑、底部入口与读书 PART 双向互通');
+  const guideAnchorTargets = [...loggingHub.matchAll(/href="(\/logging\/ch01-[^"#]+\.html#[^"]+)"/g)].map(match => decodeEntities(match[1]));
+  const brokenGuideAnchors = [...new Set(guideAnchorTargets)].filter(target => {
+    const [pathname, id] = target.split('#');
+    const targetFile = path.join(PUBLIC, pathname.slice(1));
+    return !fs.existsSync(targetFile) || !read(targetFile).includes(`id="${id}"`);
+  });
+  check(guideAnchorTargets.length >= 12 && brokenGuideAnchors.length === 0, `概念地图与速查表的 ${new Set(guideAnchorTargets).size} 个深链均指向笔记内真实锚点（异常：${brokenGuideAnchors.join(', ')}）`);
+  console.log(`  · 校验测井原理第一章：${loggingPosts.length} 篇笔记、系列前后导航、概念深链与 ${loggingPosts.reduce((sum, post) => sum + countMatches(read(path.join(PUBLIC, post.permalink)), /class="reading-figure/g), 0)} 幅原创示意图`);
+
+  // ------------------------------------------------- dielectric logging notes
+  const dielectricPosts = posts.filter(post => post.series_key === 'pdt-ch01');
+  check(dielectricPosts.length === 7, `介电测井理论第一章收录 7 篇系列读书笔记（实际 ${dielectricPosts.length}）`);
+  check(dielectricPosts.every((post, index) => post.series_order === index + 1 && post.order === index + 1 && post.categories.length === 2 && post.categories[0] === '读书' && post.categories[1] === '介电测井理论' && post.mathjax && post.series_source && post.series_title === '介电测井理论 · 第一章读书笔记' && post.series_hub === '/dielectric/'), '7 篇介电笔记均归入“读书 / 介电测井理论”，系列字段、序号、来源页码与 MathJax 标记完整且有序');
+  check(DIELECTRIC_PERMALINKS.every((permalink, index) => dielectricPosts[index]?.permalink === permalink), '介电测井 7 篇笔记的固定链接与章节路线一致');
+  check(dielectricPosts.every(post => fs.existsSync(path.join(PUBLIC, post.permalink))), '介电测井 7 篇笔记全部生成成功');
+  for (const [index, post] of dielectricPosts.entries()) {
+    const html = read(path.join(PUBLIC, post.permalink));
+    const contextHtml = (html.match(/<nav class="chapter-context"[\s\S]*?<\/nav>/) || [''])[0];
+    const pagerHtml = (html.match(/<aside class="chapter-pager"[\s\S]*?<\/aside>/) || [''])[0];
+    check(contextHtml.includes('href="/dielectric/"') && contextHtml.includes('介电测井理论 · 第一章读书笔记') && countMatches(contextHtml, /<li>/g) === 7 && countMatches(contextHtml, /class="is-current" aria-current="page"/g) === 1 && contextHtml.includes(`<b>0${post.series_order}</b> / 7`), `${post.file}: 顶部系列导航指向介电测井并仅标出当前篇`);
+    check(pagerHtml.includes('href="/dielectric/#route"') && pagerHtml.includes('全部 7 篇'), `${post.file}: 底部导航包含返回介电测井路线图与全章入口`);
+    if (index === 0) {
+      check(pagerHtml.includes('href="/dielectric/#route"') && pagerHtml.includes('系列起点'), `${post.file}: 第一篇的上一站返回介电章节路线图`);
+    } else {
+      check(pagerHtml.includes(`href="/${dielectricPosts[index - 1].permalink}" rel="prev"`), `${post.file}: 底部可返回介电测井第 0${index} 篇`);
+    }
+    if (index === dielectricPosts.length - 1) {
+      check(pagerHtml.includes('href="/dielectric/#concept-map"') && pagerHtml.includes('本章读完'), `${post.file}: 最后一篇引导回到介电测井概念地图`);
+    } else {
+      check(pagerHtml.includes(`href="/${dielectricPosts[index + 1].permalink}" rel="next"`), `${post.file}: 底部可继续阅读介电测井第 0${index + 2} 篇`);
+    }
+    check(html.includes('class="chapter-context"') && html.includes('class="chapter-pager"') && countMatches(html, /class="reading-figure/g) === countMatches(post.content, /class="reading-figure/g), `${post.file}: 系列导航与原创示意图进入最终 HTML`);
+    const htmlBody = html.slice(html.indexOf('<div class="post-body'), html.indexOf('<footer class="post-footer">'));
+    check(!/\*\*/.test(htmlBody) && !/HJRMATHPLACEHOLDER/.test(html), `${post.file}: 正文无未渲染的加粗标记或公式占位符`);
+  }
+  const dielectricHub = read(path.join(PUBLIC, 'dielectric/index.html'));
+  const dielectricMainChain = (dielectricHub.match(/<ol class="chapter-chain">[\s\S]*?<\/ol>/) || [''])[0];
+  check(countMatches(dielectricHub, /class="chapter-lesson"/g) === 7, '介电测井章节导读实际渲染 7 张阅读路线卡');
+  check(countMatches(dielectricMainChain, /class="chapter-chain__step /g) === 5 && countMatches(dielectricHub, /class="atlas-card /g) === 4 && countMatches(dielectricHub, /class="glossary-card"/g) === 8, '介电测井章节导读包含 5 步静电场主线、4 张概念地图卡与 8 张速查卡');
+  check(dielectricHub.includes('class="dielectric-trail"') && countMatches(dielectricHub, /class="chapter-chain__step /g) === 10 && dielectricHub.includes('后续章节的路线图') && dielectricHub.includes('复介电常数') && dielectricHub.includes('Maxwell–Wagner'), '介电测井章节导读另设“从静电场走向介电测井”的五站后续章节路线');
+  check(DIELECTRIC_PERMALINKS.every(permalink => dielectricHub.includes(`href="/${permalink}"`)), '介电测井章节导读的 7 张路线卡链接全部指向对应读书笔记');
+  check(dielectricHub.includes('href="/reading/"') && dielectricHub.includes('返回读书 PART') && dielectricHub.includes('>读书</a>'), '介电测井章节导读的面包屑、底部入口与读书 PART 双向互通');
+  const dielectricAnchorTargets = [...dielectricHub.matchAll(/href="(\/dielectric\/ch01-[^"#]+\.html#[^"]+)"/g)].map(match => decodeEntities(match[1]));
+  const brokenDielectricAnchors = [...new Set(dielectricAnchorTargets)].filter(target => {
+    const [pathname, id] = target.split('#');
+    const targetFile = path.join(PUBLIC, pathname.slice(1));
+    return !fs.existsSync(targetFile) || !read(targetFile).includes(`id="${id}"`);
+  });
+  check(dielectricAnchorTargets.length >= 12 && brokenDielectricAnchors.length === 0, `介电测井概念地图与速查表的 ${new Set(dielectricAnchorTargets).size} 个深链均指向笔记内真实锚点（异常：${brokenDielectricAnchors.join(', ')}）`);
+  console.log(`  · 校验介电测井理论第一章：${dielectricPosts.length} 篇笔记、系列前后导航、概念深链、后续章节路线与 ${dielectricPosts.reduce((sum, post) => sum + countMatches(read(path.join(PUBLIC, post.permalink)), /class="reading-figure/g), 0)} 幅原创示意图`);
+
   // ---------------------------------------------------------- columns/pages
   const sectionPages = walk(path.join(ROOT, 'source'), '.md')
     .filter(file => !file.startsWith('_posts/'))
@@ -430,7 +624,7 @@ async function main() {
     .filter(file => fs.existsSync(file))
     .map(file => ({ file, ...parseFrontMatter(read(file)) }))
     .filter(page => page.layout === 'docs');
-  check(sectionPages.length === 9, `共 9 个专栏落地页（实际 ${sectionPages.length}）`);
+  check(sectionPages.length === EXPECTED_SECTIONS, `共 ${EXPECTED_SECTIONS} 个专栏落地页（实际 ${sectionPages.length}）`);
   for (const page of sectionPages) {
     const route = '/' + path.relative(path.join(ROOT, 'source'), page.file).split(path.sep).slice(0, -1).join('/') + '/';
     const file = path.join(PUBLIC, route, 'index.html');
@@ -442,9 +636,25 @@ async function main() {
     check(html.includes(page.title) && html.includes(page.description), `专栏 ${route} 展示正确的中文标题与简介`);
   }
 
+  // ------------------------------------------------- reading PART & reading page
+  const columns = read(path.join(PUBLIC, 'categories/index.html'));
+  const readingPage = read(path.join(PUBLIC, 'reading/index.html'));
+  check(countMatches(columns, /class="track-card"/g) === EXPECTED_SECTIONS, `专栏总览保留 ${EXPECTED_SECTIONS} 个技术方向入口`);
+  check(columns.includes(`<strong>${EXPECTED_SECTIONS}</strong> 个技术专栏`) && columns.includes('<strong>2</strong> 本在读'), '专栏总览统计技术专栏与 2 本在读数目正确');
+  const columnsReadingPart = (columns.match(/<section class="reading-part"[\s\S]*?<\/section>/) || [''])[0];
+  check(columnsReadingPart.includes('读书 PART') && columnsReadingPart.includes('感应测井原理') && columnsReadingPart.includes('介电测井理论') && columnsReadingPart.includes('href="/logging/"') && columnsReadingPart.includes('href="/dielectric/"') && countMatches(columnsReadingPart, /class="reading-card"/g) === 2, '专栏总览的独立「读书 PART」展示《感应测井原理》与《介电测井理论》并链接各自章节导读');
+  check(countMatches(columnsReadingPart, /7 篇笔记/g) === 2 && countMatches(columnsReadingPart, /第一章已整理/g) === 2 && columnsReadingPart.includes('PRINCIPLES OF') && columnsReadingPart.includes('DIELECTRIC') && columnsReadingPart.includes('--book-accent: #d97706'), '两张读书卡片分别按分类动态显示 7 篇笔记并保留底本与配色信息');
+  check(countMatches(readingPage, /class="reading-card"/g) === 2 && readingPage.includes('href="/logging/"') && readingPage.includes('href="/dielectric/"') && countMatches(readingPage, /class="reading-method__grid"[\s\S]*?<\/section>/g) === 1 && readingPage.includes('正在读的书'), '读书 PART 独立页面提供两本书的书架、读书方法与章节导读入口');
+  const readingMethod = (readingPage.match(/<section class="reading-method"[\s\S]*?<\/section>/) || [''])[0];
+  check(countMatches(readingMethod, /<article>/g) === 3 && readingMethod.includes('对照原书') && readingMethod.includes('重建直觉') && readingMethod.includes('沿地图回看'), '读书 PART 页面展示三层用法说明');
+  check(!/<a class="track-card" href="\/(?:logging|dielectric)\//.test(columns), '专栏总览不把读书笔记列为与技术方向并列的专栏卡片');
+
   // ---------------------------------------------------------------- homepage
   const home = read(path.join(PUBLIC, 'index.html'));
-  check(countMatches(home, /class="track-card"/g) === 9, '首页展示 9 个专栏入口');
+  check(countMatches(home, /class="track-card"/g) === EXPECTED_SECTIONS, `首页展示 ${EXPECTED_SECTIONS} 个专栏入口`);
+  check(!/<a class="track-card" href="\/(?:logging|dielectric)\//.test(home), '首页技术专栏区不把读书笔记当作技术专栏');
+  check(home.includes('href="/reading/"') && /<a href="\/reading\/"[^>]*>[\s\S]{0,160}读书<\/a>/.test(home), '首页导航新增「读书」入口指向读书 PART');
+  check(new RegExp(`<dt>${EXPECTED_SECTIONS}<\\/dt>\\s*<dd>个技术专栏<\\/dd>`).test(home) && /<span class="site-state-item-count">9<\/span>\s*<span class="site-state-item-name">/.test(home), '首页与侧栏统计仍为 9 个技术专栏（两级分类不重复计数）');
   check(countMatches(home, /class="project-card"/g) === 3, '首页展示 3 个精选开源项目');
   check(countMatches(home, /class="recent-card"/g) === 4, '首页展示 4 篇最近更新');
   check(home.includes(`<dt>${posts.length}</dt>`) && home.includes('在代码与地层之间') && home.includes('id="tracks"'), '首页统计与 Hero 文案正确');
@@ -484,7 +694,7 @@ async function main() {
   check(searchEntries.every(entry => /<url>\/(?!\/)[^<]+<\/url>/.test(entry[1])), '搜索索引全部为单斜杠站内 URL');
   const searchTargets = searchEntries.map(entry => decodeEntities((entry[1].match(/<url>([^<]+)<\/url>/) || [])[1] || ''));
   check(searchTargets.every(url => fs.existsSync(path.join(PUBLIC, url.replace(/^\/+/, '')))), '搜索索引中的每篇文章目标均存在');
-  check(searchEntries.some(entry => entry[1].includes('测井')) && searchEntries.some(entry => entry[1].includes('半监督学习')), '搜索索引包含测井与半监督学习全文');
+  check(searchEntries.some(entry => entry[1].includes('测井')) && searchEntries.some(entry => entry[1].includes('介电测井')) && searchEntries.some(entry => entry[1].includes('双电层')) && searchEntries.some(entry => entry[1].includes('半监督学习')), '搜索索引包含感应测井、介电测井（含双电层）与半监督学习全文');
   check(read(path.join(PUBLIC, 'robots.txt')).includes('https://andre-hjr.github.io/sitemap.xml'), 'robots.txt 指向站点地图');
   const sitemap = read(path.join(PUBLIC, 'sitemap.xml'));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -496,7 +706,7 @@ async function main() {
   });
   check(badLocs.length === 0, `站点地图所有地址均有对应静态文件（异常 ${badLocs.length}）`);
   check(posts.every(post => locs.includes(`https://andre-hjr.github.io/${post.permalink}`)), '每篇文章均被站点地图收录');
-  for (const loc of ['https://andre-hjr.github.io/', 'https://andre-hjr.github.io/about/index.html', 'https://andre-hjr.github.io/projects/index.html']) {
+  for (const loc of ['https://andre-hjr.github.io/', 'https://andre-hjr.github.io/about/index.html', 'https://andre-hjr.github.io/projects/index.html', 'https://andre-hjr.github.io/reading/index.html', 'https://andre-hjr.github.io/dielectric/index.html']) {
     check(locs.includes(loc), `站点地图包含关键页面：${loc}`);
   }
 

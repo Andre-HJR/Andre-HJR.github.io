@@ -1,0 +1,85 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand reading-page{% endblock %}
+
+{% block content %}
+{%- set shelf = site.data.reading.reading %}
+
+<div class="reading-wrap">
+  <header class="reading-hero">
+    <div class="reading-hero__grid" aria-hidden="true"></div>
+    <div class="reading-hero__glow" aria-hidden="true"></div>
+
+    <nav class="docs-breadcrumb reading-breadcrumb" aria-label="面包屑导航">
+      <a href="{{ url_for('/') }}">首页</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/categories/') }}">技术专栏</a>
+      <i class="fa fa-angle-right"></i>
+      <span>读书 PART</span>
+    </nav>
+
+    <div class="reading-hero__main">
+      <div class="reading-hero__copy">
+        <p class="reading-hero__eyebrow"><i class="fa fa-book-open"></i> {{ shelf.eyebrow }} <span>/</span> 读书 PART</p>
+        <h1>{{ shelf.hero_title | safe }}</h1>
+        <p class="reading-hero__lead">{{ shelf.lead }}</p>
+      </div>
+      <div class="reading-hero__marks" aria-label="读书笔记的特点">
+        <span><i class="fa fa-bookmark"></i>保留原书坐标</span>
+        <span><i class="fa fa-compass"></i>重组概念地图</span>
+        <span><i class="fa fa-list-ol"></i>章节前后串联</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="reading-shelf-section" id="shelf" aria-labelledby="shelf-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>ON THE DESK</p>
+        <h2 id="shelf-title">正在读的书</h2>
+      </div>
+      <p class="section-intro">{{ shelf.columns_intro }}</p>
+    </header>
+    <div class="reading-shelf">
+      {%- for book in shelf.books %}
+        {{ partial('_partials/site/reading-card.njk', {book: book}) }}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="reading-method" aria-labelledby="method-title">
+    <header class="reading-method__head">
+      <p class="section-eyebrow"><span></span>HOW TO READ</p>
+      <h2 id="method-title">一份读书笔记，三层用法</h2>
+    </header>
+    <div class="reading-method__grid">
+      <article>
+        <span class="reading-method__num">01</span>
+        <h3>对照原书</h3>
+        <p>每篇开头标出对应小节与页码，观点按原书章节展开，方便和纸书、PDF 对照着读。</p>
+      </article>
+      <article>
+        <span class="reading-method__num">02</span>
+        <h3>重建直觉</h3>
+        <p>公式不只是结论：用推导、量级估算和原创示意图，把“为什么成立”讲回物理图像。</p>
+      </article>
+      <article>
+        <span class="reading-method__num">03</span>
+        <h3>沿地图回看</h3>
+        <p>章节目录提供阅读路线与概念地图，文章顶部和底部都能回到全章导航，随时跳转或续读。</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="docs-bottom">
+    <a class="docs-back" href="{{ url_for('/categories/') }}"><i class="fa fa-arrow-left"></i> 浏览全部专栏</a>
+    <a class="docs-github" href="{{ url_for('/categories/#reading') }}"><i class="fa fa-book-open"></i> 在专栏页查看读书 PART</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

@@ -27,6 +27,7 @@ avatar:
 # 导航：站内栏目 + GitHub 主页
 menu:
   home: / || fa fa-home
+  reading: /reading/ || fa fa-book-open
   categories: /categories/ || fa fa-layer-group
   projects: /projects/ || fa fa-code
   archives: /archives/ || fa fa-archive

@@ -1,0 +1,290 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand dielectric-page{% endblock %}
+
+{% block content %}
+{%- set chapter = site.data.dielectric.chapter1 %}
+{%- set category = site.categories.findOne({name: "介电测井理论"}) %}
+{%- set lessons = category.posts.sort('order').toArray() if category else [] %}
+
+<div class="chapter-wrap dielectric-wrap">
+  <header class="chapter-hero dielectric-hero">
+    <div class="chapter-hero__grid" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--one" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--two" aria-hidden="true"></div>
+
+    <nav class="docs-breadcrumb chapter-breadcrumb" aria-label="面包屑导航">
+      <a href="{{ url_for('/') }}">首页</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/categories/') }}">技术专栏</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/reading/') }}">读书</a>
+      <i class="fa fa-angle-right"></i>
+      <span>介电测井理论</span>
+    </nav>
+
+    <div class="chapter-hero__main">
+      <div class="chapter-hero__copy">
+        <p class="chapter-hero__eyebrow">{{ chapter.hero_eyebrow }} <span>/</span> CHAPTER {{ chapter.number }}</p>
+        <h1>{{ chapter.hero_title }}<span>{{ chapter.chapter_title }}</span></h1>
+        <p class="chapter-hero__lead">{{ page.description }}</p>
+        <div class="chapter-hero__actions">
+          {%- if lessons.length %}
+          <a class="chapter-btn chapter-btn--primary" href="{{ url_for(lessons[0].path) }}">
+            <i class="fa fa-book-open"></i> 从第一篇开始
+          </a>
+          {%- endif %}
+          <a class="chapter-btn chapter-btn--ghost" href="#concept-map">
+            <i class="fa fa-map"></i> 查看概念地图
+          </a>
+        </div>
+      </div>
+
+      <aside class="chapter-book" aria-label="阅读底本与范围">
+        <div class="chapter-book__top">
+          <span class="chapter-book__mark">DL</span>
+          <span class="chapter-book__label">阅读底本 / SOURCE</span>
+        </div>
+        <p class="chapter-book__title">{{ chapter.source_title }}</p>
+        <p class="chapter-book__authors">{{ chapter.source_authors }}</p>
+        <p class="chapter-book__publisher">{{ chapter.source_publisher }}</p>
+        <div class="chapter-book__scope">
+          <span><small>范围</small>{{ chapter.source_scope }}</span>
+          <span><small>整理</small>{{ lessons.length }} 篇中文读书笔记</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="chapter-hero__meta">
+      <span><i class="fa fa-layer-group"></i>{{ lessons.length }} 篇连续笔记</span>
+      <span><i class="fa fa-clock"></i>{{ chapter.reading_time }}读完</span>
+      <span><i class="fa fa-compass"></i>概念地图 · 速查表 · 后续章节路线</span>
+    </div>
+  </header>
+
+  <section class="chapter-thread" aria-labelledby="thread-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>THE ELECTROSTATIC TOOLKIT</p>
+        <h2 id="thread-title">第一章搭起的五级台阶</h2>
+      </div>
+      <p class="chapter-section-head__note">先把静电荷的场读懂，才能理解后面的极化、弛豫与测井响应。</p>
+    </div>
+    <ol class="chapter-chain">
+      {%- for step in chapter.chain %}
+      <li class="chapter-chain__step chapter-chain__step--{{ step.tone }}">
+        <span class="chapter-chain__index">{{ loop.index }}</span>
+        <strong>{{ step.title }}</strong>
+        <span class="chapter-chain__formula">{{ step.formula }}</span>
+        <small>{{ step.note }}</small>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="chapter-thread__foot">
+      <i class="fa fa-lightbulb"></i>
+      <span>本章只处理<strong>不随时间变化的电荷场</strong>：从库仑定律出发，得到无旋、有源的两条静电场方程，再用<strong>电偶极子、双电层和导体</strong>为后续的极化与复介电常数准备好全部静电学语言。</span>
+    </p>
+  </section>
+
+  <section class="chapter-route" id="route" aria-labelledby="route-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>READING ROUTE</p>
+        <h2 id="route-title">七站，从库仑定律走到电容</h2>
+      </div>
+      <p class="chapter-section-head__note">每篇标注原书小节与页码；可顺着读，也可在遇到公式时回来查。</p>
+    </div>
+
+    <div class="chapter-route__grid">
+      {%- for lesson in lessons %}
+        {%- set meta = chapter.routes[loop.index0] %}
+        <a class="chapter-lesson" href="{{ url_for(lesson.path) }}" style="--lesson-accent: {{ meta.accent }};">
+          <div class="chapter-lesson__top">
+            <span class="chapter-lesson__num">{{ meta.stage }}</span>
+            <span class="chapter-lesson__source">{{ meta.section }} · {{ meta.pages }}</span>
+            <span class="chapter-lesson__strand">{{ meta.strand }}</span>
+          </div>
+          <h3>{{ lesson.title }}</h3>
+          <p class="chapter-lesson__question">{{ meta.question }}</p>
+          <ul class="chapter-lesson__topics" aria-label="本篇关键词">
+            {%- for topic in meta.topics %}
+            <li>{{ topic }}</li>
+            {%- endfor %}
+          </ul>
+          <span class="chapter-lesson__more">阅读这一篇 <i class="fa fa-arrow-right"></i></span>
+        </a>
+      {%- endfor %}
+    </div>
+
+    <div class="chapter-reading-tip">
+      <span class="chapter-reading-tip__icon"><i class="fa fa-route"></i></span>
+      <div>
+        <strong>与感应测井笔记怎样配合读</strong>
+        <p><b>想先补数学：</b>重点看 02 → 04 → 05。路径积分、高斯定律与泊松方程，是后面所有边值问题和数值模拟的共同起点。</p>
+        <p><b>想尽快连到介电响应：</b>重点看 01 → 06 → 07。抓住“偶极矩—双电层—束缚面电荷—电容”这条线，再进入原书第三至第五章。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-atlas" id="concept-map" aria-labelledby="atlas-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT ATLAS</p>
+        <h2 id="atlas-title">概念地图：两条结构，一套极化语言</h2>
+      </div>
+      <p class="chapter-section-head__note">点击概念回到对应小节。第一章只有静电场，但它已包含介电响应的全部“零件”。</p>
+    </div>
+
+    <div class="atlas-grid">
+      <article class="atlas-card atlas-card--source">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">SOURCE</span>
+          <span class="atlas-card__num">01 · 02 · 06</span>
+        </div>
+        <h3>源：给定电荷怎样建立 E</h3>
+        <p>库仑定律与叠加原理把点电荷、体电荷、面电荷的贡献加起来。电场是电荷分布的属性，不是介质参数直接“乘进去”的结果。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/dielectric/ch01-01-charge-coulomb.html#coulomb') }}"><span>库仑定律</span><i class="fa fa-long-arrow-alt-right"></i><b>F ∝ q₁q₂ / R²</b></a>
+          <a href="{{ url_for('/dielectric/ch01-06-dipole-examples.html#dipole') }}"><span>电偶极子</span><i class="fa fa-long-arrow-alt-right"></i><b>p = e dl，远场 1/R³</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>E = −∇U</code><code>U = Σ e / (4πε₀R)</code><code>p = Σ e dl</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--change">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">STRUCTURE I</span>
+          <span class="atlas-card__num">02 · 03 · 05</span>
+        </div>
+        <h3>无旋：电压只认起点与终点</h3>
+        <p>静电场沿闭合回路做功为零，因此可写成 E = −∇U；局部的旋度为零，切向电场跨普通面电荷连续。库仑场自身不能维持稳恒电流。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/dielectric/ch01-02-surface-voltage.html#path-independence') }}"><span>路径无关</span><i class="fa fa-long-arrow-alt-right"></i><b>V_ab = U(a) − U(b)</b></a>
+          <a href="{{ url_for('/dielectric/ch01-03-curl-free-field.html#closed-loop') }}"><span>无旋</span><i class="fa fa-long-arrow-alt-right"></i><b>∮E·dl = 0，∇×E = 0</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>E = −∇U</code><code>∇×E = 0</code><code>U₁ = U₂（简单层）</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--medium">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">STRUCTURE II</span>
+          <span class="atlas-card__num">04 · 05</span>
+        </div>
+        <h3>有源：通量只数内部净电荷</h3>
+        <p>闭合曲面的净电通量由内部总电荷决定；局部散度等于体电荷密度。碰到面电荷，微分方程让位给法向跃变条件。后续把束缚电荷整理进 D，便得到 ε。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/dielectric/ch01-04-gauss-flux.html#gauss-law') }}"><span>高斯定律</span><i class="fa fa-long-arrow-alt-right"></i><b>∮E·dS = Q / ε₀</b></a>
+          <a href="{{ url_for('/dielectric/ch01-04-gauss-flux.html#interface') }}"><span>界面</span><i class="fa fa-long-arrow-alt-right"></i><b>Eₙ⁺ − Eₙ⁻ = σ / ε₀</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>∇·E = ρ / ε₀</code><code>∇²U = −ρ / ε₀</code><code>ρ = 0 → ∇²U = 0</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--observe">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">POLARIZATION</span>
+          <span class="atlas-card__num">06 · 07</span>
+        </div>
+        <h3>极化的语言：偶极子、双电层与电容</h3>
+        <p>等量异号电荷组成偶极子；双电层是宏观的偶极子毯，让电位跃变。导体自由电荷让内部 E = 0，而电介质保留内部场，改变给定电荷下的电压与电容。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/dielectric/ch01-07-double-layer-conductor.html#double-layer') }}"><span>双电层</span><i class="fa fa-long-arrow-alt-right"></i><b>η = σ dl，U₊ − U₋ = η / ε₀</b></a>
+          <a href="{{ url_for('/dielectric/ch01-07-double-layer-conductor.html#capacitor') }}"><span>平行板电容</span><i class="fa fa-long-arrow-alt-right"></i><b>C₀ = ε₀S / d</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>p = e dl</code><code>η = σ dl</code><code>E_in = 0（导体）</code></div>
+      </article>
+    </div>
+
+    <div class="atlas-bridge">
+      <span>静电荷</span><i class="fa fa-plus"></i>
+      <span>偶极子 p</span><i class="fa fa-plus"></i>
+      <span>界面双电层 η</span><i class="fa fa-long-arrow-alt-right"></i>
+      <strong>极化 P → 介电响应 ε*(ω)</strong>
+    </div>
+
+    <div class="dielectric-trail" aria-label="第一章在介电测井理论后续章节中的位置">
+      <div class="dielectric-trail__head">
+        <div>
+          <p class="chapter-kicker"><span></span>FROM STATICS TO DIELECTRIC LOGGING</p>
+          <h3>第一章只是第一站：后面怎样走到介电测井？</h3>
+        </div>
+        <p>下面是原书后续章节的路线图，不是第一章已推导的结论。</p>
+      </div>
+      <ol class="chapter-chain dielectric-trail__steps">
+        <li class="chapter-chain__step chapter-chain__step--amber is-current">
+          <span class="chapter-chain__index">1</span>
+          <strong>静电荷与偶极子</strong>
+          <span class="chapter-chain__formula">p = e dl，η = σ dl</span>
+          <small>第一章 · 你在这里</small>
+        </li>
+        <li class="chapter-chain__step chapter-chain__step--sky">
+          <span class="chapter-chain__index">2</span>
+          <strong>极化强度 P</strong>
+          <span class="chapter-chain__formula">P = Σp / ΔV</span>
+          <small>第三章 · 束缚电荷与 ε</small>
+        </li>
+        <li class="chapter-chain__step chapter-chain__step--violet">
+          <span class="chapter-chain__index">3</span>
+          <strong>弛豫与复介电常数</strong>
+          <span class="chapter-chain__formula">ε*(ω) 的实部与虚部</span>
+          <small>第四章 · 时间与频率色散</small>
+        </li>
+        <li class="chapter-chain__step chapter-chain__step--teal">
+          <span class="chapter-chain__index">4</span>
+          <strong>界面电荷累积</strong>
+          <span class="chapter-chain__formula">Maxwell–Wagner 现象</span>
+          <small>第五章 · 非均匀介质</small>
+        </li>
+        <li class="chapter-chain__step chapter-chain__step--blue">
+          <span class="chapter-chain__index">5</span>
+          <strong>有效介质与测井</strong>
+          <span class="chapter-chain__formula">ε_eff → 相位 / 衰减</span>
+          <small>第六、七章 · 响应与解释</small>
+        </li>
+      </ol>
+      <p class="dielectric-trail__note"><i class="fa fa-lightbulb"></i><span>一句话串起来：<strong>外场让束缚电荷位移 → 产生偶极矩与界面电荷 → 它们的场反作用于总场 → 在交变场下表现为复介电常数与损耗 → 最终成为介电测井的相位、衰减和反演目标。</strong></span></p>
+    </div>
+  </section>
+
+  <section class="chapter-glossary" id="glossary" aria-labelledby="glossary-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT CHECK</p>
+        <h2 id="glossary-title">概念速查：八个关键词</h2>
+      </div>
+      <p class="chapter-section-head__note">每个卡片都链接到正文里的定义与推导；第二遍复习时可从这里自测。</p>
+    </div>
+
+    <div class="glossary-grid">
+      {%- for item in chapter.glossary %}
+      <a class="glossary-card" href="{{ url_for(item.href) }}">
+        <span class="glossary-card__ref">{{ item.ref }}</span>
+        <span class="glossary-card__term">{{ item.term }}</span>
+        <code class="glossary-card__formula">{{ item.formula }}</code>
+        <p>{{ item.definition }}</p>
+        <span class="glossary-card__more">查看笔记 <i class="fa fa-arrow-up"></i></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <footer class="chapter-foot">
+    <div class="chapter-foot__note">
+      <span class="chapter-foot__mark"><i class="fa fa-book-open"></i></span>
+      <div>
+        <strong>底本与说明</strong>
+        <p>{{ chapter.source_authors }}, <cite>{{ chapter.source_title }}</cite>, {{ chapter.source_publisher }}。本系列是原创中文读书笔记，不是原书译文；公式采用 SI 制并适当统一符号，插图均为本站重绘的示意图，不取自原书。第一章讨论静电场，通往介电测井的完整链条见各篇“放回介电测井”说明。</p>
+      </div>
+    </div>
+    <div class="chapter-foot__links">
+      <a href="{{ url_for('/reading/') }}"><i class="fa fa-book-open"></i> 返回读书 PART</a>
+      <a href="{{ url_for('/categories/') }}"><i class="fa fa-th-large"></i> 浏览全部专栏</a>
+      <a href="#route"><i class="fa fa-arrow-up"></i> 回到阅读路线</a>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

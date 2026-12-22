@@ -6,16 +6,18 @@
 
 {% block content %}
 {%- set sections = site.data.sections %}
+{%- set reading = site.data.reading.reading %}
 <div class="columns-wrap">
   <header class="columns-hero">
     <div class="columns-hero__grid" aria-hidden="true"></div>
     <p class="hero-eyebrow"><span class="hero-eyebrow__dot"></span>KNOWLEDGE MAP <span class="hero-eyebrow__sep">/</span> 技术专栏</p>
-    <h1>九个专栏，<span>一张学习地图。</span></h1>
-    <p class="columns-lead">编程语言打底，硬件与射频连接真实世界，数据与智能拓展边界。每个专栏都按主题组织、按章节编排，方便你从零开始或直接跳到需要的部分。</p>
+    <h1>{{ sections|length }} 个专栏，<span>一张学习地图。</span></h1>
+    <p class="columns-lead">编程语言打底，硬件与射频连接真实世界，数据与智能拓展边界。每个专栏都按主题组织、按章节编排；想按书系统精读，可以往下进入「读书 PART」。</p>
     <div class="columns-hero__meta">
-      <span><strong>{{ sections|length }}</strong> 个专栏</span>
+      <span><strong>{{ sections|length }}</strong> 个技术专栏</span>
       <span><strong>{{ site.posts.length }}</strong> 篇笔记</span>
       <span><strong>{{ site.tags.length }}</strong> 个标签</span>
+      <span><strong>{{ reading.books.length }}</strong> 本在读</span>
     </div>
   </header>
 
@@ -46,6 +48,21 @@
             <span class="track-card__more">进入专栏 <i class="fa fa-long-arrow-alt-right"></i></span>
           </div>
         </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="reading-part" id="reading" aria-labelledby="reading-part-title">
+    <header class="section-head">
+      <div>
+        <p class="section-eyebrow"><span></span>{{ reading.eyebrow }} · 读书 PART</p>
+        <h2 id="reading-part-title">按书精读，把推导和概念留下来</h2>
+      </div>
+      <p class="section-intro">{{ reading.columns_intro }}</p>
+    </header>
+    <div class="reading-shelf">
+      {%- for book in reading.books %}
+        {{ partial('_partials/site/reading-card.njk', {book: book}) }}
       {%- endfor %}
     </div>
   </section>

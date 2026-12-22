@@ -59,6 +59,10 @@
       </header>
     {%- endif %}
 
+    {%- if not is_index and post.series_key %}
+      {{ partial('_partials/post/chapter-context.njk', {post: post}) }}
+    {%- endif %}
+
     {#################}
     {### POST BODY ###}
     {#################}
@@ -151,6 +155,10 @@
 
       {%- endif %}
     </footer>
+
+    {%- if not is_index and post.series_key %}
+      {{ partial('_partials/post/chapter-pager.njk', {post: post}) }}
+    {%- endif %}
   </article>
 </div>
 {######################}

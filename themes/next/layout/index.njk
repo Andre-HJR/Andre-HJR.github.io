@@ -28,7 +28,7 @@
           <dd>篇技术笔记</dd>
         </div>
         <div>
-          <dt>{{ site.categories.length }}</dt>
+          <dt>{{ site.data.sections.length }}</dt>
           <dd>个技术专栏</dd>
         </div>
         <div>
@@ -136,7 +136,7 @@
         <p class="section-eyebrow"><span></span>KNOWLEDGE BASE</p>
         <h2 id="tracks-title">按主题，系统阅读</h2>
       </div>
-      <p class="section-intro">九个专栏，从语言基础到工程实战。<br>每一篇都来自真实的学习记录。</p>
+      <p class="section-intro">{{ sections|length }} 个专栏，从语言基础到工程实战。<br>每一篇都来自真实的学习记录。</p>
     </header>
     <div class="track-grid">
       {%- for section in sections %}

@@ -1,0 +1,247 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand logging-page{% endblock %}
+
+{% block content %}
+{%- set chapter = site.data.induction.chapter1 %}
+{%- set category = site.categories.findOne({name: "感应测井原理"}) %}
+{%- set lessons = category.posts.sort('order').toArray() if category else [] %}
+
+<div class="chapter-wrap">
+  <header class="chapter-hero">
+    <div class="chapter-hero__grid" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--one" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--two" aria-hidden="true"></div>
+
+    <nav class="docs-breadcrumb chapter-breadcrumb" aria-label="面包屑导航">
+      <a href="{{ url_for('/') }}">首页</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/categories/') }}">技术专栏</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/reading/') }}">读书</a>
+      <i class="fa fa-angle-right"></i>
+      <span>感应测井原理</span>
+    </nav>
+
+    <div class="chapter-hero__main">
+      <div class="chapter-hero__copy">
+        <p class="chapter-hero__eyebrow">{{ chapter.hero_eyebrow }} <span>/</span> CHAPTER {{ chapter.number }}</p>
+        <h1>{{ chapter.hero_title }}<span>{{ chapter.chapter_title }}</span></h1>
+        <p class="chapter-hero__lead">{{ page.description }}</p>
+        <div class="chapter-hero__actions">
+          {%- if lessons.length %}
+          <a class="chapter-btn chapter-btn--primary" href="{{ url_for(lessons[0].path) }}">
+            <i class="fa fa-book-open"></i> 从第一篇开始
+          </a>
+          {%- endif %}
+          <a class="chapter-btn chapter-btn--ghost" href="#concept-map">
+            <i class="fa fa-map"></i> 查看概念地图
+          </a>
+        </div>
+      </div>
+
+      <aside class="chapter-book" aria-label="阅读底本与范围">
+        <div class="chapter-book__top">
+          <span class="chapter-book__mark">IL</span>
+          <span class="chapter-book__label">阅读底本 / SOURCE</span>
+        </div>
+        <p class="chapter-book__title">{{ chapter.source_title }}</p>
+        <p class="chapter-book__authors">{{ chapter.source_authors }}</p>
+        <p class="chapter-book__publisher">{{ chapter.source_publisher }}</p>
+        <div class="chapter-book__scope">
+          <span><small>范围</small>{{ chapter.source_scope }}</span>
+          <span><small>整理</small>{{ lessons.length }} 篇中文读书笔记</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="chapter-hero__meta">
+      <span><i class="fa fa-layer-group"></i>{{ lessons.length }} 篇连续笔记</span>
+      <span><i class="fa fa-clock"></i>{{ chapter.reading_time }}读完</span>
+      <span><i class="fa fa-compass"></i>路线图 · 概念图 · 速查表</span>
+    </div>
+  </header>
+
+  <section class="chapter-thread" aria-labelledby="thread-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>THE PHYSICAL THREAD</p>
+        <h2 id="thread-title">先记住这条物理链</h2>
+      </div>
+      <p class="chapter-section-head__note">第一章准备的工具，最后都服务于这条链。</p>
+    </div>
+    <ol class="chapter-chain">
+      {%- for step in chapter.chain %}
+      <li class="chapter-chain__step chapter-chain__step--{{ step.tone }}">
+        <span class="chapter-chain__index">{{ loop.index }}</span>
+        <strong>{{ step.title }}</strong>
+        <span class="chapter-chain__formula">{{ step.formula }}</span>
+        <small>{{ step.note }}</small>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="chapter-thread__foot">
+      <i class="fa fa-lightbulb"></i>
+      <span>先由<strong>发射线圈</strong>建立一次场，再由<strong>法拉第定律</strong>在地层中驱动涡流，最后由<strong>接收线圈</strong>读出涡流的二次磁场。前五篇解释前两步，后两篇整理方程与观测语言。</span>
+    </p>
+  </section>
+
+  <section class="chapter-route" id="route" aria-labelledby="route-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>READING ROUTE</p>
+        <h2 id="route-title">七站，沿着场与源走一遍</h2>
+      </div>
+      <p class="chapter-section-head__note">每篇都标出对应的原书小节与页码，可单独查阅，也可按顺序阅读。</p>
+    </div>
+
+    <div class="chapter-route__grid">
+      {%- for lesson in lessons %}
+        {%- set meta = chapter.routes[loop.index0] %}
+        <a class="chapter-lesson" href="{{ url_for(lesson.path) }}" style="--lesson-accent: {{ meta.accent }};">
+          <div class="chapter-lesson__top">
+            <span class="chapter-lesson__num">{{ meta.stage }}</span>
+            <span class="chapter-lesson__source">{{ meta.section }} · {{ meta.pages }}</span>
+            <span class="chapter-lesson__strand">{{ meta.strand }}</span>
+          </div>
+          <h3>{{ lesson.title }}</h3>
+          <p class="chapter-lesson__question">{{ meta.question }}</p>
+          <ul class="chapter-lesson__topics" aria-label="本篇关键词">
+            {%- for topic in meta.topics %}
+            <li>{{ topic }}</li>
+            {%- endfor %}
+          </ul>
+          <span class="chapter-lesson__more">阅读这一篇 <i class="fa fa-arrow-right"></i></span>
+        </a>
+      {%- endfor %}
+    </div>
+
+    <div class="chapter-reading-tip">
+      <span class="chapter-reading-tip__icon"><i class="fa fa-route"></i></span>
+      <div>
+        <strong>第一次读，可以走两条线</strong>
+        <p><b>主线 · 快速建立框架：</b>01 → 02 → 03 → 04 → 06。先弄清场的源与涡旋，再把方程和准静态近似连起来。</p>
+        <p><b>测井视角 · 关心测量：</b>04 → 05 → 06 → 07。直接看交变磁偶极子怎样激发感应电流，以及正交分量、趋肤深度和瞬变响应从何而来。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-atlas" id="concept-map" aria-labelledby="atlas-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT ATLAS</p>
+        <h2 id="atlas-title">概念地图：四个视角，一张网</h2>
+      </div>
+      <p class="chapter-section-head__note">点击任一概念回到对应小节，把公式重新放回它的物理语境。</p>
+    </div>
+
+    <div class="atlas-grid">
+      <article class="atlas-card atlas-card--source">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">SOURCE</span>
+          <span class="atlas-card__num">01 · 02</span>
+        </div>
+        <h3>源：静场分两路</h3>
+        <p>电荷产生<strong>有源、无旋</strong>的电场；稳恒电流产生<strong>有旋、无源</strong>的磁场。几何形状决定场形。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/logging/ch01-01-electric-field.html#coulomb') }}"><span>电荷</span><i class="fa fa-long-arrow-alt-right"></i><b>库仑定律 → E</b></a>
+          <a href="{{ url_for('/logging/ch01-02-magnetic-field.html#biot-savart') }}"><span>电流</span><i class="fa fa-long-arrow-alt-right"></i><b>毕奥–萨伐尔 → H</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>∇×E = 0</code><code>∇·E = ρ/ε₀</code><code>∇×H = J</code><code>∇·B = 0</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--change">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">CHANGE</span>
+          <span class="atlas-card__num">03 · 04</span>
+        </div>
+        <h3>变化：两种场互相激发</h3>
+        <p>磁通变化激发有旋电场；电场变化或电荷积累补全安培定律。时变场里，E 有两个来源，H 也必须计入位移电流。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/logging/ch01-04-faraday.html#solenoid') }}"><span>∂B/∂t</span><i class="fa fa-long-arrow-alt-right"></i><b>涡旋电场 Eᵢₙ𝒹</b></a>
+          <a href="{{ url_for('/logging/ch01-03-charge-relaxation.html#displacement-current') }}"><span>∂D/∂t</span><i class="fa fa-long-arrow-alt-right"></i><b>位移电流 J_d</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>∇×E = −∂B/∂t</code><code>∇×H = J + ∂D/∂t</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--medium">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">MEDIUM</span>
+          <span class="atlas-card__num">03 · 06</span>
+        </div>
+        <h3>介质：电荷重排，场变扩散</h3>
+        <p>电导率非均匀时，电荷在界面重新排布以保持电流连续；导电地层中位移电流可忽略，波动方程退化为扩散方程。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/logging/ch01-03-charge-relaxation.html#surface-relaxation') }}"><span>σ 界面</span><i class="fa fa-long-arrow-alt-right"></i><b>面电荷 Σ 与 Eₙ 跃变</b></a>
+          <a href="{{ url_for('/logging/ch01-06-maxwell-quasistatic.html#skin-depth') }}"><span>扩散</span><i class="fa fa-long-arrow-alt-right"></i><b>趋肤深度 δ</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>Jₙ 连续</code><code>τ₀ = ε₀ρ</code><code>δ = √(2/ωμσ)</code></div>
+      </article>
+
+      <article class="atlas-card atlas-card--observe">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">OBSERVATION</span>
+          <span class="atlas-card__num">05 · 07</span>
+        </div>
+        <h3>观测：同一响应的不同坐标</h3>
+        <p>低频正交分量直接敏感于电导率；同相分量带来电感抗与趋肤信息。频域与瞬变、幅值与相位是同一因果系统的不同投影。</p>
+        <div class="atlas-card__links">
+          <a href="{{ url_for('/logging/ch01-05-induction-loop.html#low-frequency') }}"><span>低频</span><i class="fa fa-long-arrow-alt-right"></i><b>Q ∝ ωσ，In 为高阶小量</b></a>
+          <a href="{{ url_for('/logging/ch01-07-response-relations.html#inphase-quadrature') }}"><span>全频谱</span><i class="fa fa-long-arrow-alt-right"></i><b>In/Q 与幅值/相位成对</b></a>
+        </div>
+        <div class="atlas-card__eq"><code>In/ Q ↔ 幅值/相位</code><code>频率域 ↔ 时间域</code></div>
+      </article>
+    </div>
+
+    <div class="atlas-bridge">
+      <span>电荷守恒</span><i class="fa fa-plus"></i>
+      <span>法拉第定律</span><i class="fa fa-plus"></i>
+      <span>安培–麦克斯韦定律</span><i class="fa fa-long-arrow-alt-right"></i>
+      <strong>准静态扩散模型</strong>
+    </div>
+  </section>
+
+  <section class="chapter-glossary" id="glossary" aria-labelledby="glossary-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT CHECK</p>
+        <h2 id="glossary-title">概念速查：八个关键词</h2>
+      </div>
+      <p class="chapter-section-head__note">每张卡片都链接到笔记里的定义与推导，方便读第二遍时回查。</p>
+    </div>
+
+    <div class="glossary-grid">
+      {%- for item in chapter.glossary %}
+      <a class="glossary-card" href="{{ url_for(item.href) }}">
+        <span class="glossary-card__ref">{{ item.ref }}</span>
+        <span class="glossary-card__term">{{ item.term }}</span>
+        <code class="glossary-card__formula">{{ item.formula }}</code>
+        <p>{{ item.definition }}</p>
+        <span class="glossary-card__more">查看笔记 <i class="fa fa-arrow-up"></i></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <footer class="chapter-foot">
+    <div class="chapter-foot__note">
+      <span class="chapter-foot__mark"><i class="fa fa-book-open"></i></span>
+      <div>
+        <strong>底本与说明</strong>
+        <p>{{ chapter.source_authors }}, <cite>{{ chapter.source_title }}</cite>, {{ chapter.source_publisher }}。本系列是原创中文读书笔记，不是原书译文；公式采用 SI 制并适当统一符号，插图均为本站重绘的示意图，不取自原书。</p>
+      </div>
+    </div>
+    <div class="chapter-foot__links">
+      <a href="{{ url_for('/reading/') }}"><i class="fa fa-book-open"></i> 返回读书 PART</a>
+      <a href="{{ url_for('/categories/') }}"><i class="fa fa-th-large"></i> 浏览全部专栏</a>
+      <a href="#route"><i class="fa fa-arrow-up"></i> 回到阅读路线</a>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

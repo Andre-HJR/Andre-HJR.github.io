@@ -1,0 +1,29 @@
+{%- set bookCategory = site.categories.findOne({name: book.category}) %}
+{%- set noteCount = bookCategory.posts.length if bookCategory else 0 %}
+<a class="reading-card" href="{{ url_for(book.path) }}" style="--book-accent: {{ book.accent }};" aria-label="进入《{{ book.title }}》读书笔记">
+  <div class="reading-card__cover" aria-hidden="true">
+    <span class="reading-card__cover-kicker">{{ book.cover_kicker }}</span>
+    <div class="reading-card__cover-title">
+      <small>{{ book.cover_prefix }}</small>
+      <strong>{{ book.cover_line1 }}<br>{{ book.cover_line2 }}</strong>
+    </div>
+    <div class="reading-card__cover-foot">
+      <span>{{ book.cover_authors }}</span>
+      <small>{{ book.cover_edition }}</small>
+    </div>
+  </div>
+  <div class="reading-card__body">
+    <div class="reading-card__top">
+      <span class="reading-card__kicker">{{ book.kicker }}</span>
+      <span class="reading-card__status"><i class="fa fa-bookmark"></i>{{ book.status }}</span>
+    </div>
+    <h3>{{ book.title }}</h3>
+    <p class="reading-card__subtitle">{{ book.subtitle }}</p>
+    <p class="reading-card__desc">{{ book.description }}</p>
+    <ul class="reading-card__meta" aria-label="笔记信息">
+      <li><i class="fa fa-layer-group"></i>{{ noteCount }} 篇笔记</li>
+      <li><i class="fa fa-clock"></i>{{ book.duration }}读完</li>
+    </ul>
+    <span class="reading-card__more">进入读书笔记 <i class="fa fa-arrow-right"></i></span>
+  </div>
+</a>
