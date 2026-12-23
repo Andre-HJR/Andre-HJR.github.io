@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="fig-title">
+<title id="fig-title">矩母函数：把整列矩打包进一个函数</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="400" rx="24" fill="url(#bg)"/>
+<rect width="900" height="400" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="399" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">矩母函数：把整列矩打包进一个函数</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">M(t) 在 0 处的各阶导数依次给出 E[X]、E[X²]、E[X³]……；在邻域内相同的 MGF 对应同一个分布</text>
+<rect x="270" y="94" width="360" height="66" rx="16" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-opacity=".55"/>
+<text x="450" y="136" text-anchor="middle" fill="#dbeafe" font-size="24" font-weight="700">M_X(t) = E[e^{tX}]</text>
+<text x="450" y="184" text-anchor="middle" fill="#94a3b8" font-size="12.5">若在 0 的邻域 (−t₀, t₀) 内有限，则可逐阶求导</text>
+<rect x="50" y="222" width="250" height="92" rx="14" fill="#c4b5fd" fill-opacity=".08" stroke="#c4b5fd" stroke-opacity=".5"/>
+<text x="175" y="264" text-anchor="middle" fill="#c4b5fd" font-size="21" font-weight="700">M′(0) = E[X]</text>
+<text x="175" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">一阶原点矩 · 均值</text>
+<line x1="450" y1="160" x2="175" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="325" y="222" width="250" height="92" rx="14" fill="#fbbf24" fill-opacity=".08" stroke="#fbbf24" stroke-opacity=".5"/>
+<text x="450" y="264" text-anchor="middle" fill="#fbbf24" font-size="21" font-weight="700">M″(0) = E[X²]</text>
+<text x="450" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">二阶原点矩</text>
+<line x1="450" y1="160" x2="450" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="222" width="250" height="92" rx="14" fill="#5eead4" fill-opacity=".08" stroke="#5eead4" stroke-opacity=".5"/>
+<text x="725" y="264" text-anchor="middle" fill="#5eead4" font-size="21" font-weight="700">M‴(0) = E[X³]</text>
+<text x="725" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">三阶原点矩</text>
+<line x1="450" y1="160" x2="725" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="38" y="342" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="364" text-anchor="middle" fill="#b6d7d0" font-size="13">M 在 0 的邻域有限 ⇒ M⁽ⁿ⁾(0)=E[Xⁿ]；独立和：M_{X+Y}=M_X·M_Y</text>
+</g>
+</svg>

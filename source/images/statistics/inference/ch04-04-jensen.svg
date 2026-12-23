@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="fig-title">
+<title id="fig-title">Jensen 不等式：凸函数的期望不小于期望的函数值</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="400" rx="24" fill="url(#bg)"/>
+<rect width="900" height="400" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="399" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">Jensen 不等式：凸函数的期望不小于期望的函数值</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">取 X 在 a、b 两点等概率：E[g(X)] 是弦中点的高度，g(E[X]) 是曲线上对应点的高度</text>
+<path d="M120.0,300.0 L125.3,300.0 L130.7,299.9 L136.0,299.9 L141.3,299.8 L146.7,299.7 L152.0,299.5 L157.3,299.3 L162.7,299.1 L168.0,298.9 L173.3,298.6 L178.7,298.3 L184.0,298.0 L189.3,297.7 L194.7,297.3 L200.0,296.9 L205.3,296.4 L210.7,296.0 L216.0,295.5 L221.3,295.0 L226.7,294.4 L232.0,293.9 L237.3,293.3 L242.7,292.7 L248.0,292.0 L253.3,291.3 L258.7,290.6 L264.0,289.9 L269.3,289.1 L274.7,288.3 L280.0,287.5 L285.3,286.7 L290.7,285.8 L296.0,284.9 L301.3,283.9 L306.7,283.0 L312.0,282.0 L317.3,281.0 L322.7,279.9 L328.0,278.9 L333.3,277.8 L338.7,276.7 L344.0,275.5 L349.3,274.3 L354.7,273.1 L360.0,271.9 L365.3,270.6 L370.7,269.3 L376.0,268.0 L381.3,266.7 L386.7,265.3 L392.0,263.9 L397.3,262.4 L402.7,261.0 L408.0,259.5 L413.3,258.0 L418.7,256.4 L424.0,254.9 L429.3,253.3 L434.7,251.7 L440.0,250.0 L445.3,248.3 L450.7,246.6 L456.0,244.9 L461.3,243.1 L466.7,241.3 L472.0,239.5 L477.3,237.7 L482.7,235.8 L488.0,233.9 L493.3,231.9 L498.7,230.0 L504.0,228.0 L509.3,226.0 L514.7,223.9 L520.0,221.9 L525.3,219.8 L530.7,217.7 L536.0,215.5 L541.3,213.3 L546.7,211.1 L552.0,208.9 L557.3,206.6 L562.7,204.3 L568.0,202.0 L573.3,199.7 L578.7,197.3 L584.0,194.9 L589.3,192.4 L594.7,190.0 L600.0,187.5 L605.3,185.0 L610.7,182.4 L616.0,179.9 L621.3,177.3 L626.7,174.7 L632.0,172.0 L637.3,169.3 L642.7,166.6 L648.0,163.9 L653.3,161.1 L658.7,158.3 L664.0,155.5 L669.3,152.7 L674.7,149.8 L680.0,146.9 L685.3,143.9 L690.7,141.0 L696.0,138.0 L701.3,135.0 L706.7,131.9 L712.0,128.9 L717.3,125.8 L722.7,122.7 L728.0,119.5 L733.3,116.3 L738.7,113.1 L744.0,109.9 L749.3,106.6 L754.7,103.3 L760.0,100.0" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<line x1="100" y1="300" x2="790" y2="300" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<line x1="120" y1="314" x2="120" y2="80" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="784" y="304" fill="#94a3b8" font-size="12">x</text>
+<text x="128" y="78" fill="#94a3b8" font-size="12">g(x)</text>
+<line x1="324.8" y1="279.5" x2="683.2" y2="145.1" stroke="#fbbf24" stroke-width="2.6"/>
+<line x1="504.0" y1="300" x2="504.0" y2="212.3" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 5"/>
+<text x="324.8" y="322" text-anchor="middle" fill="#94a3b8" font-size="11.5">a</text>
+<text x="504.0" y="322" text-anchor="middle" fill="#94a3b8" font-size="11.5">E[X]</text>
+<text x="683.2" y="322" text-anchor="middle" fill="#94a3b8" font-size="11.5">b</text>
+<circle cx="504.0" cy="228.0" r="5" fill="#60a5fa"/>
+<circle cx="504.0" cy="212.3" r="5" fill="#fbbf24"/>
+<text x="516.0" y="246.0" fill="#93c5fd" font-size="12.5">g(E[X])</text>
+<text x="516.0" y="206.3" fill="#fde68a" font-size="12.5">E[g(X)]</text>
+<line x1="509.0" y1="224.0" x2="509.0" y2="216.3" stroke="#fbbf24" stroke-width="1.8" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+<text x="518.0" y="224.2" fill="#fde68a" font-size="11.5">凸性溢价</text>
+<text x="120" y="88" fill="#93c5fd" font-size="13.5" font-weight="600">g(x) = x²（凸函数）</text>
+<text x="450" y="338" text-anchor="middle" fill="#dbeafe" font-size="13.5">Jensen：g(E[X]) ≤ E[g(X)]；等号当且仅当 g 在 X 的支撑上为仿射</text>
+  <rect x="38" y="342" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="364" text-anchor="middle" fill="#b6d7d0" font-size="13">凸性溢价 = E[g(X)] − g(E[X]) ≥ 0；它给出 (EX)² ≤ EX²、KL 散度非负等一串结论</text>
+</g>
+</svg>

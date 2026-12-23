@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="fig-title">
+<title id="fig-title">联合、边缘与条件：固定 x 的截面就是条件分布</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="430" rx="24" fill="url(#bg)"/>
+<rect width="900" height="430" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="429" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">联合、边缘与条件：固定 x 的截面就是条件分布</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">三角形上的均匀分布 f(x,y)=2（0&amp;lt;y&amp;lt;x&amp;lt;1）：边缘 f_X(x)=2x，条件 Y|X=x ~ U(0,x)</text>
+<polygon points="120,320 420,320 420,90" fill="#60a5fa" fill-opacity=".18" stroke="#93c5fd" stroke-opacity=".8" stroke-width="1.6"/>
+<line x1="100" y1="320" x2="450" y2="320" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<line x1="120" y1="334" x2="120" y2="70" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="444" y="324" fill="#94a3b8" font-size="12">x</text>
+<text x="128" y="68" fill="#94a3b8" font-size="12">y</text>
+<text x="120" y="340" text-anchor="middle" fill="#94a3b8" font-size="11">0</text>
+<text x="110" y="324" text-anchor="end" fill="#94a3b8" font-size="11">0</text>
+<text x="420" y="340" text-anchor="middle" fill="#94a3b8" font-size="11">1</text>
+<text x="110" y="94" text-anchor="end" fill="#94a3b8" font-size="11">1</text>
+<line x1="330.0" y1="320.0" x2="330.0" y2="159.0" stroke="#fbbf24" stroke-width="3.2"/>
+<text x="330.0" y="358" text-anchor="middle" fill="#fde68a" font-size="12.5">x = 0.7</text>
+<text x="126.0" y="113.0" fill="#93c5fd" font-size="13" font-weight="600">联合密度 f(x,y) = 2</text>
+<text x="126.0" y="131.4" fill="#94a3b8" font-size="11.5">支撑：0 &lt; y &lt; x &lt; 1</text>
+<line x1="510" y1="300" x2="860" y2="300" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<line x1="520" y1="310" x2="520" y2="110" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="520" y="139.3" width="231.0" height="160.7" fill="#fbbf24" fill-opacity=".22" stroke="#fbbf24" stroke-opacity=".8"/>
+<text x="520" y="98" fill="#fde68a" font-size="13.5" font-weight="600">条件分布 Y | X = 0.7 ~ U(0, 0.7)</text>
+<text x="528" y="131.3" fill="#fde68a" font-size="12">f_{Y|X}(y | 0.7) = 1/0.7</text>
+<text x="520.0" y="320" text-anchor="middle" fill="#94a3b8" font-size="11">0</text>
+<text x="751.0" y="320" text-anchor="middle" fill="#94a3b8" font-size="11">0.7</text>
+<text x="850.0" y="320" text-anchor="middle" fill="#94a3b8" font-size="11">1</text>
+<text x="858" y="304" fill="#94a3b8" font-size="12">y</text>
+<text x="450" y="360" text-anchor="middle" fill="#dbeafe" font-size="13.5">f(x,y) = f_{Y|X}(y|x) · f_X(x) = (1/x) · (2x) = 2</text>
+  <rect x="38" y="372" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="394" text-anchor="middle" fill="#b6d7d0" font-size="13">联合 = 条件 × 边缘：f(x,y)=f_{Y|X}(y|x)f_X(x)；条件密度只在 f_X(x)&amp;gt;0 的 x 上有定义</text>
+</g>
+</svg>

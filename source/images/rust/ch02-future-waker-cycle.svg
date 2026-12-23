@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Future 的 poll、Pending、wake 与重新调度循环</title>
+  <desc id="fig-desc">worker 调用 poll 推进 Future；Future 返回 Pending 前登记 Waker；外部事件调用 wake，schedule 闭包把新的 Runnable 放回队列；worker 再次 poll，直到返回 Ready 并完成任务。</desc>
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071e25"/>
+      <stop offset="1" stop-color="#102e2c"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="470" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="469" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+    <text x="42" y="47" fill="#f1f5f9" font-size="23" font-weight="700">Future 的一次生命周期：poll → Pending → wake → 再 poll</text>
+    <text x="42" y="75" fill="#94a3b8" font-size="14">执行器从队列取任务并 poll；事件源在条件满足时调用 Waker，把任务重新放回队列</text>
+
+    <!-- 1 poll -->
+    <rect x="55" y="112" width="330" height="112" rx="18" fill="#102a43" fill-opacity=".72" stroke="#60a5fa" stroke-opacity=".5"/>
+    <circle cx="83" cy="139" r="15" fill="#60a5fa" fill-opacity=".16" stroke="#60a5fa" stroke-opacity=".42"/>
+    <text x="83" y="144" text-anchor="middle" fill="#60a5fa" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">01</text>
+    <text x="108" y="145" fill="#f8fafc" font-size="17" font-weight="700">worker 调用 poll()</text>
+    <text x="78" y="180" fill="#cbd5e1" font-size="13.5">同步推进状态机，直到返回 Ready</text>
+    <text x="78" y="201" fill="#cbd5e1" font-size="13.5">或到达一个尚未就绪的 .await 挂起点</text>
+
+    <!-- 2 pending -->
+    <rect x="515" y="112" width="330" height="112" rx="18" fill="#33291a" fill-opacity=".72" stroke="#fbbf24" stroke-opacity=".5"/>
+    <circle cx="543" cy="139" r="15" fill="#fbbf24" fill-opacity=".16" stroke="#fbbf24" stroke-opacity=".42"/>
+    <text x="543" y="144" text-anchor="middle" fill="#fbbf24" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">02</text>
+    <text x="568" y="145" fill="#f8fafc" font-size="17" font-weight="700">Future 返回 Pending</text>
+    <text x="538" y="180" fill="#cbd5e1" font-size="13.5">挂起前登记当前 Waker；Runnable</text>
+    <text x="538" y="201" fill="#cbd5e1" font-size="13.5">暂时消失，任务不在队列里空转</text>
+
+    <!-- 3 wake -->
+    <rect x="515" y="286" width="330" height="112" rx="18" fill="#103330" fill-opacity=".72" stroke="#5eead4" stroke-opacity=".5"/>
+    <circle cx="543" cy="313" r="15" fill="#5eead4" fill-opacity=".16" stroke="#5eead4" stroke-opacity=".42"/>
+    <text x="543" y="318" text-anchor="middle" fill="#5eead4" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">03</text>
+    <text x="568" y="319" fill="#f8fafc" font-size="17" font-weight="700">事件源调用 wake()</text>
+    <text x="538" y="354" fill="#cbd5e1" font-size="13.5">I/O 就绪、定时器到期，或另一个</text>
+    <text x="538" y="375" fill="#cbd5e1" font-size="13.5">任务投递了它正在等待的数据</text>
+
+    <!-- 4 requeue -->
+    <rect x="55" y="286" width="330" height="112" rx="18" fill="#2a2140" fill-opacity=".72" stroke="#a78bfa" stroke-opacity=".5"/>
+    <circle cx="83" cy="313" r="15" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-opacity=".42"/>
+    <text x="83" y="318" text-anchor="middle" fill="#c4b5fd" font-family="Consolas, 'Cascadia Code', monospace" font-size="12" font-weight="700">04</text>
+    <text x="108" y="319" fill="#f8fafc" font-size="17" font-weight="700">任务重新入队</text>
+    <text x="78" y="354" fill="#cbd5e1" font-size="13.5">schedule 闭包把新的 Runnable 交给</text>
+    <text x="78" y="375" fill="#cbd5e1" font-size="13.5">队列，等待某个 worker 再次取出</text>
+
+    <!-- arrows -->
+    <line x1="385" y1="168" x2="505" y2="168" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="445" y="155" text-anchor="middle" fill="#cbd5e1" font-size="12.5">poll 返回</text>
+    <line x1="680" y1="224" x2="680" y2="276" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="694" y="254" fill="#cbd5e1" font-size="12.5">等待外部事件</text>
+    <line x1="515" y1="342" x2="395" y2="342" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="455" y="330" text-anchor="middle" fill="#cbd5e1" font-size="12.5">wake()</text>
+    <line x1="220" y1="286" x2="220" y2="234" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="233" y="264" fill="#cbd5e1" font-size="12.5">重新调度</text>
+
+    <rect x="315" y="228" width="270" height="36" rx="12" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".22"/>
+    <text x="450" y="251" text-anchor="middle" fill="#b6d7d0" font-size="13.5">循环直到某次 poll 返回 Ready(result)</text>
+
+    <rect x="38" y="414" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+    <text x="450" y="436" text-anchor="middle" fill="#b6d7d0" font-size="13.5">Pending 不是线程阻塞：它把唤醒责任交给事件源，然后立刻返回</text>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">顺序 await 与 join! 的等待时间线对比</title>
+  <desc id="fig-desc">四个各约 140 毫秒的 I/O 请求，顺序 await 时等待累加，总耗时约 656 毫秒；join! 让等待重叠，总耗时约 137 毫秒。</desc>
+  <!-- Original schematic created for HJR 技术笔记. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071e25"/>
+      <stop offset="1" stop-color="#102e2c"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="seq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d4ed8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1e3a5f" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="join" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#115e59" stop-opacity=".45"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="430" rx="24" fill="url(#bg)"/>
+  <rect width="900" height="430" rx="24" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="899" height="429" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+    <text x="42" y="47" fill="#f1f5f9" font-size="23" font-weight="700">顺序 await 与 join!：等待是否重叠</text>
+    <text x="42" y="75" fill="#94a3b8" font-size="14">4 个 I/O 请求，每个约 140 ms；示意原书第 1 章的观测，不代表固定耗时</text>
+
+    <!-- sequential lane -->
+    <text x="42" y="137" fill="#f8fafc" font-size="17" font-weight="700">顺序 await</text>
+    <text x="42" y="160" fill="#94a3b8" font-size="13">等待逐次累加</text>
+    <g>
+      <rect x="220" y="118" width="146" height="44" rx="10" fill="url(#seq)" stroke="#60a5fa" stroke-opacity=".62"/>
+      <rect x="370" y="118" width="146" height="44" rx="10" fill="url(#seq)" stroke="#60a5fa" stroke-opacity=".62"/>
+      <rect x="520" y="118" width="146" height="44" rx="10" fill="url(#seq)" stroke="#60a5fa" stroke-opacity=".62"/>
+      <rect x="670" y="118" width="146" height="44" rx="10" fill="url(#seq)" stroke="#60a5fa" stroke-opacity=".62"/>
+      <text x="293" y="146" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="600">请求 1 · 等待</text>
+      <text x="443" y="146" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="600">请求 2 · 等待</text>
+      <text x="593" y="146" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="600">请求 3 · 等待</text>
+      <text x="743" y="146" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="600">请求 4 · 等待</text>
+    </g>
+    <path d="M220 179v8h596v-8" fill="none" stroke="#60a5fa" stroke-opacity=".55" stroke-width="1.5"/>
+    <text x="518" y="207" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="600">总耗时 ≈ 656 ms</text>
+
+    <!-- join lane -->
+    <text x="42" y="264" fill="#f8fafc" font-size="17" font-weight="700">join! 并发等待</text>
+    <text x="42" y="287" fill="#5eead4" font-size="13">等待彼此重叠</text>
+    <g>
+      <rect x="220" y="244" width="32" height="44" rx="8" fill="#0f766e" stroke="#5eead4" stroke-opacity=".7"/>
+      <rect x="256" y="244" width="32" height="44" rx="8" fill="#0f766e" stroke="#5eead4" stroke-opacity=".7"/>
+      <rect x="292" y="244" width="32" height="44" rx="8" fill="#0f766e" stroke="#5eead4" stroke-opacity=".7"/>
+      <rect x="328" y="244" width="32" height="44" rx="8" fill="#0f766e" stroke="#5eead4" stroke-opacity=".7"/>
+      <text x="236" y="271" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">发1</text>
+      <text x="272" y="271" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">发2</text>
+      <text x="308" y="271" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">发3</text>
+      <text x="344" y="271" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">发4</text>
+      <rect x="366" y="244" width="450" height="44" rx="10" fill="url(#join)" stroke="#5eead4" stroke-opacity=".62"/>
+      <text x="591" y="272" text-anchor="middle" fill="#ccfbf1" font-size="14" font-weight="600">四个请求的等待重叠，worker 不必空等第一个响应</text>
+    </g>
+    <path d="M220 305v8h596v-8" fill="none" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.5"/>
+    <text x="518" y="333" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="600">总耗时 ≈ 137 ms</text>
+
+    <rect x="38" y="372" width="824" height="36" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+    <text x="450" y="396" text-anchor="middle" fill="#b6d7d0" font-size="13.5">关键不是语法，而是 Pending 时让出 worker：等待可以重叠，计算本身没有变快</text>
+  </g>
+</svg>

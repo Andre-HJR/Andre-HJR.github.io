@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="fig-title">
+<title id="fig-title">层次模型 vs 混合模型：隐变量的角色不同</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="420" rx="24" fill="url(#bg)"/>
+<rect width="900" height="420" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="419" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">层次模型 vs 混合模型：隐变量的角色不同</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">两者都把条件分布对隐变量平均，边际公式形式相同；区别在于 θ 被所有观测共享，而 Zᵢ 对每个观测重抽</text>
+<rect x="34" y="92" width="406" height="252" rx="18" fill="#60a5fa" fill-opacity=".05" stroke="#93c5fd" stroke-opacity=".25"/>
+<rect x="460" y="92" width="406" height="252" rx="18" fill="#fbbf24" fill-opacity=".05" stroke="#fbbf24" stroke-opacity=".25"/>
+<text x="54" y="120" fill="#93c5fd" font-size="15" font-weight="700">层次模型 · 共享 θ</text>
+<text x="480" y="120" fill="#fde68a" font-size="15" font-weight="700">混合模型 · 每个观测一个 Zᵢ</text>
+<rect x="170" y="138" width="150" height="46" rx="12" fill="#c4b5fd" fill-opacity=".12" stroke="#c4b5fd" stroke-opacity=".6"/>
+<text x="245" y="167" text-anchor="middle" fill="#ede9fe" font-size="15" font-weight="700">θ ~ π(θ)</text>
+<rect x="54" y="252" width="110" height="46" rx="12" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-opacity=".55"/>
+<text x="109" y="281" text-anchor="middle" fill="#dbeafe" font-size="15" font-weight="700">X₁</text>
+<line x1="245" y1="184" x2="109" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="174" y="252" width="110" height="46" rx="12" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-opacity=".55"/>
+<text x="229" y="281" text-anchor="middle" fill="#dbeafe" font-size="15" font-weight="700">X₂</text>
+<line x1="245" y1="184" x2="229" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="294" y="252" width="110" height="46" rx="12" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-opacity=".55"/>
+<text x="349" y="281" text-anchor="middle" fill="#dbeafe" font-size="15" font-weight="700">X₃</text>
+<line x1="245" y1="184" x2="349" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="54" y="326" fill="#cbd5e1" font-size="12">给定 θ 后，X₁, X₂, X₃ 条件独立</text>
+<rect x="480" y="138" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="535" y="167" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">Z₁ ~ w</text>
+<rect x="480" y="252" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="535" y="281" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">X₁ | Z₁</text>
+<line x1="535" y1="184" x2="535" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="605" y="138" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="660" y="167" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">Z₂ ~ w</text>
+<rect x="605" y="252" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="660" y="281" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">X₂ | Z₂</text>
+<line x1="660" y1="184" x2="660" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="730" y="138" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="785" y="167" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">Z₃ ~ w</text>
+<rect x="730" y="252" width="110" height="46" rx="12" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".55"/>
+<text x="785" y="281" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">X₃ | Z₃</text>
+<line x1="785" y1="184" x2="785" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="480" y="326" fill="#cbd5e1" font-size="12">每个观测独立地先选分量，再抽样本</text>
+  <rect x="38" y="362" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="384" text-anchor="middle" fill="#b6d7d0" font-size="13">边际形式相同：∫f(x|θ)π(θ)dθ = Σwᵢfᵢ(x)；区别在隐变量是共享参数还是每观测的标签</text>
+</g>
+</svg>

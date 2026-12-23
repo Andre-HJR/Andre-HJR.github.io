@@ -7,8 +7,15 @@
 {% block content %}
 {%- set category = site.categories.findOne({name: page.category_name}) %}
 {%- set lessons = category.posts.sort('order').toArray() if category else [] %}
+{%- set section = false %}
+{%- for item in site.data.sections %}
+  {%- if item.key == page.section_key %}
+    {%- set section = item %}
+  {%- endif %}
+{%- endfor %}
+{%- set groups = section.groups if section and section.groups else [] %}
 
-<div class="docs-wrap">
+<div class="docs-wrap{% if groups.length %} docs-wrap--grouped{% endif %}" style="--track-accent: {{ page.accent }};">
   <header class="docs-hero" style="--track-accent: {{ page.accent }};">
     <div class="docs-hero__grid" aria-hidden="true"></div>
     <nav class="docs-breadcrumb" aria-label="面包屑导航">
@@ -28,11 +35,84 @@
     </div>
     <div class="docs-hero__meta">
       <span><i class="fa fa-book-open"></i>{{ lessons.length }} 篇系列笔记</span>
+      {%- if groups.length %}
+      <span><i class="fa fa-layer-group"></i>{{ groups.length }} 个学习板块</span>
+      <span><i class="fa fa-list-ol"></i>按学习路线编排</span>
+      {%- else %}
       <span><i class="fa fa-list-ol"></i>按章节顺序编排</span>
+      {%- endif %}
       <span><i class="fa fa-sync-alt"></i>持续更新</span>
     </div>
   </header>
 
+  {%- if groups.length %}
+  <section class="docs-lessons docs-lessons--modules" aria-labelledby="lessons-title">
+    <div class="docs-lessons__head">
+      <div>
+        <p class="section-eyebrow"><span></span>LEARNING TRACKS</p>
+        <h2 id="lessons-title">专栏板块</h2>
+      </div>
+      <p>先沿一个板块建立主线，再按顺序读下去。</p>
+    </div>
+
+    <div class="docs-module-list">
+      {%- for group in groups %}
+        {%- set groupNumber = loop.index %}
+        {%- set groupLessons = [] %}
+        {%- for post in lessons %}
+          {%- if post.section_group == group.key %}
+            {%- set groupLessons = groupLessons.concat([post]) %}
+          {%- endif %}
+        {%- endfor %}
+        {%- if groupLessons.length > 0 %}
+        <article class="docs-module" id="{{ group.anchor }}">
+          <header class="docs-module__head">
+            <div class="docs-module__marker" aria-hidden="true">
+              <span>0{{ groupNumber }}</span>
+              <small>板块</small>
+            </div>
+            <div class="docs-module__copy">
+              <p class="docs-module__eyebrow"><span></span>{{ group.eyebrow }}</p>
+              <h3>{{ group.title }}</h3>
+              <p>{{ group.description }}</p>
+              {%- if group.source %}
+              <p class="docs-module__source"><i class="fa fa-book-open"></i>{{ group.source }}</p>
+              {%- endif %}
+            </div>
+            <div class="docs-module__count" aria-label="{{ groupLessons.length }} 篇笔记">
+              <strong>{{ groupLessons.length }}</strong>
+              <span>篇笔记</span>
+            </div>
+          </header>
+
+          {%- if group.trail %}
+          <ol class="docs-module__trail" aria-label="{{ group.title }}学习路线">
+            {%- for step in group.trail %}
+            <li><span>0{{ loop.index }}</span>{{ step }}</li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+
+          <ol class="lesson-list">
+            {%- for post in groupLessons %}
+              <li class="lesson-item">
+                <a href="{{ url_for(post.path) }}" class="lesson-link">
+                  <span class="lesson-num" aria-hidden="true"></span>
+                  <span class="lesson-main">
+                    <span class="lesson-title">{{ post.title }}</span>
+                    <span class="lesson-desc">{{ post.description }}</span>
+                  </span>
+                  <span class="lesson-arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+                </a>
+              </li>
+            {%- endfor %}
+          </ol>
+        </article>
+        {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- else %}
   <section class="docs-lessons" aria-labelledby="lessons-title">
     <div class="docs-lessons__head">
       <div>
@@ -57,6 +137,7 @@
       {%- endfor %}
     </ol>
   </section>
+  {%- endif %}
 
   <div class="docs-bottom">
     <a class="docs-back" href="{{ url_for('/categories/') }}"><i class="fa fa-arrow-left"></i> 浏览全部专栏</a>

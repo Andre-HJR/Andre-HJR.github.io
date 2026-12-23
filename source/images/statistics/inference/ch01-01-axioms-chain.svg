@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="fig-title">
+<title id="fig-title">从样本空间到概率测度</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="460" rx="24" fill="url(#bg)"/>
+<rect width="900" height="460" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="459" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">从样本空间到概率测度</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">概率对象的三级跳：结果 → 可测事件 → 归一化测度；随机变量再把事件送回实数轴</text>
+<rect x="51" y="100" width="150" height="210" rx="14" fill="#60a5fa" fill-opacity=".08" stroke="#60a5fa" stroke-opacity=".5"/>
+<text x="67" y="128" fill="#f8fafc" font-size="15" font-weight="700">样本空间</text>
+<text x="67" y="149.0" fill="#cbd5e1" font-size="12.5">S：所有可能结果</text>
+<text x="67" y="170.5" fill="#93c5fd" font-size="12">样本点 s ∈ S</text>
+<text x="67" y="191.5" fill="#93c5fd" font-size="12">事件 A ⊂ S</text>
+<line x1="201" y1="205" x2="213" y2="205" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="213" y="100" width="150" height="210" rx="14" fill="#38bdf8" fill-opacity=".08" stroke="#38bdf8" stroke-opacity=".5"/>
+<text x="229" y="128" fill="#f8fafc" font-size="15" font-weight="700">σ-域 B</text>
+<text x="229" y="149.0" fill="#cbd5e1" font-size="12.5">S ∈ B</text>
+<text x="229" y="170.5" fill="#7dd3fc" font-size="12">A ∈ B ⇒ Aᶜ ∈ B</text>
+<text x="229" y="191.5" fill="#7dd3fc" font-size="11.5">A₁,A₂,… ∈ B</text>
+<text x="229" y="212.0" fill="#7dd3fc" font-size="12">⇒ ∪ᵢ Aᵢ ∈ B</text>
+<line x1="363" y1="205" x2="375" y2="205" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="375" y="100" width="150" height="210" rx="14" fill="#c4b5fd" fill-opacity=".08" stroke="#c4b5fd" stroke-opacity=".5"/>
+<text x="391" y="128" fill="#f8fafc" font-size="15" font-weight="700">概率测度 P</text>
+<text x="391" y="149.0" fill="#cbd5e1" font-size="12.5">P(A) ≥ 0</text>
+<text x="391" y="170.5" fill="#c4b5fd" font-size="12">P(S) = 1</text>
+<text x="391" y="191.5" fill="#c4b5fd" font-size="12">不交 ⇒</text>
+<text x="391" y="212.5" fill="#c4b5fd" font-size="11.5">P(∪Aᵢ) = ΣP(Aᵢ)</text>
+<line x1="525" y1="205" x2="537" y2="205" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="537" y="100" width="150" height="210" rx="14" fill="#fbbf24" fill-opacity=".08" stroke="#fbbf24" stroke-opacity=".5"/>
+<text x="553" y="128" fill="#f8fafc" font-size="15" font-weight="700">随机变量 X</text>
+<text x="553" y="149.0" fill="#cbd5e1" font-size="12">可测函数 X: S → ℝ</text>
+<text x="553" y="170.0" fill="#fde68a" font-size="12">把事件拉回数轴</text>
+<text x="553" y="191.0" fill="#fde68a" font-size="12">X(s) ∈ ℝ</text>
+<line x1="687" y1="205" x2="699" y2="205" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="699" y="100" width="150" height="210" rx="14" fill="#5eead4" fill-opacity=".08" stroke="#5eead4" stroke-opacity=".5"/>
+<text x="715" y="128" fill="#f8fafc" font-size="15" font-weight="700">分布 F_X</text>
+<text x="715" y="149.0" fill="#cbd5e1" font-size="12.5">F(x) = P(X ≤ x)</text>
+<text x="715" y="170.5" fill="#99f6e4" font-size="12">单调 · 右连续</text>
+<text x="715" y="191.5" fill="#99f6e4" font-size="12">两端极限 0 与 1</text>
+<rect x="38" y="328" width="824" height="58" rx="12" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+<text x="450" y="352" text-anchor="middle" fill="#dbeafe" font-size="13.5">P(∅)=0 · P(Aᶜ)=1−P(A) · A⊂B ⇒ P(A)≤P(B) · P(A∪B)=P(A)+P(B)−P(A∩B)</text>
+<text x="450" y="374" text-anchor="middle" fill="#93c5fd" font-size="13.5">Aₙ ↑ A ⇒ P(Aₙ) → P(A) · P(∩Aᵢ) ≥ 1−ΣP(Aᵢᶜ) · P(∪Aᵢ) ≤ ΣP(Aᵢ)</text>
+  <rect x="38" y="402" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="424" text-anchor="middle" fill="#b6d7d0" font-size="13">三条公理 → 连续性与 Bonferroni；以后每个“概率极限”的论证都从这里出发</text>
+</g>
+</svg>

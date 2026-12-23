@@ -20,7 +20,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = process.env.SITE_DIR ? path.resolve(process.env.SITE_DIR) : path.join(ROOT, 'public');
 const POST_SOURCE = path.join(ROOT, 'source', '_posts');
 const STATIC_ONLY = process.argv.includes('--static-only');
-const EXPECTED_SECTIONS = 9;
+const EXPECTED_SECTIONS = 10;
+const RUST_PERMALINKS = [
+  'rust/async/01-why-async.html',
+  'rust/async/02-futures-tasks-waker.html',
+  'rust/async/03-build-runtime-queues.html',
+];
 const LOGGING_PERMALINKS = [
   'logging/ch01-01-electric-field.html',
   'logging/ch01-02-magnetic-field.html',
@@ -38,6 +43,24 @@ const DIELECTRIC_PERMALINKS = [
   'dielectric/ch01-05-potential-poisson.html',
   'dielectric/ch01-06-dipole-examples.html',
   'dielectric/ch01-07-double-layer-conductor.html',
+];
+const INFERENCE_PERMALINKS = [
+  'statistics/inference/ch01-01-probability-axioms.html',
+  'statistics/inference/ch01-02-counting.html',
+  'statistics/inference/ch01-03-conditional-independence.html',
+  'statistics/inference/ch01-04-random-variable-cdf.html',
+  'statistics/inference/ch02-01-transform-cdf.html',
+  'statistics/inference/ch02-02-expectation.html',
+  'statistics/inference/ch02-03-moments-mgf.html',
+  'statistics/inference/ch02-04-leibniz.html',
+  'statistics/inference/ch03-01-discrete-families.html',
+  'statistics/inference/ch03-02-continuous-families.html',
+  'statistics/inference/ch03-03-exponential-location-scale.html',
+  'statistics/inference/ch03-04-inequalities-identities.html',
+  'statistics/inference/ch04-01-joint-marginal-conditional.html',
+  'statistics/inference/ch04-02-bivariate-transformations.html',
+  'statistics/inference/ch04-03-hierarchical-mixtures-covariance.html',
+  'statistics/inference/ch04-04-multivariate-inequalities.html',
 ];
 const failures = [];
 let passed = 0;
@@ -100,7 +123,15 @@ function parseFrontMatter(raw) {
     series_order: Number(scalar('series_order') || 0),
     series_title: scalar('series_title'),
     series_hub: scalar('series_hub'),
+    series_hub_cta: scalar('series_hub_cta'),
+    series_category: scalar('series_category'),
+    series_nav_label: scalar('series_nav_label'),
+    series_route_anchor: scalar('series_route_anchor'),
+    series_start_cta: scalar('series_start_cta'),
+    series_finish_href: scalar('series_finish_href'),
+    series_finish_cta: scalar('series_finish_cta'),
     series_source: scalar('series_source'),
+    section_group: scalar('section_group'),
     mathjax: scalar('mathjax') === 'true',
     content: raw.slice(match[0].length),
   };
@@ -232,8 +263,10 @@ async function browserChecks() {
       '/c/', '/c/02-basic-syntax.html', '/c/11-project-xtf-core.html',
       '/rf/03-s-parameters.html', '/statistics/ssl/01-introduction.html',
       '/csharp/09-data-access.html', '/flutter/09-project-bt-mcu-controller.html',
+      '/rust/', ...RUST_PERMALINKS.map(permalink => '/' + permalink),
       '/logging/', ...LOGGING_PERMALINKS.map(permalink => '/' + permalink),
       '/dielectric/', ...DIELECTRIC_PERMALINKS.map(permalink => '/' + permalink),
+      '/statistics/inference/', ...INFERENCE_PERMALINKS.map(permalink => '/' + permalink),
     ];
     for (const route of desktopRoutes) {
       const { page, problems, status } = await openPage(desktop, route);
@@ -271,7 +304,7 @@ async function browserChecks() {
       await page.goto(base + '/reading/', { waitUntil: 'networkidle' });
       const readingCard = page.locator('.reading-card');
       const shelfHrefs = await readingCard.evaluateAll(cards => cards.map(card => card.getAttribute('href')));
-      bcheck(JSON.stringify(shelfHrefs) === JSON.stringify(['/logging/', '/dielectric/']), '读书 PART 书架展示《感应测井原理》与《介电测井理论》两张卡片');
+      bcheck(JSON.stringify(shelfHrefs) === JSON.stringify(['/logging/', '/dielectric/', '/statistics/inference/']), '读书 PART 书架展示《感应测井原理》《介电测井理论》《统计推断》三张卡片');
       bcheck(await page.locator('.reading-method__grid article').count() === 3, '读书 PART 说明对照原书、重建直觉、沿地图回看三种用法');
       await page.locator('.reading-card[href="/dielectric/"]').click();
       await page.waitForURL(url => url.pathname === '/dielectric/', { timeout: 10000 });
@@ -281,6 +314,32 @@ async function browserChecks() {
       await page.waitForURL(url => url.pathname === '/reading/', { timeout: 10000 });
       bcheck(await page.locator('#shelf').isVisible(), '从章节导读可返回读书书架');
       bcheck(problems.length === 0, `读书 PART 导航交互无运行时错误：${problems.join(' | ')}`);
+      await page.close();
+    }
+
+    // ------------------------------------------- statistical inference navigation
+    {
+      const page = await desktop.newPage();
+      const problems = [];
+      page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(base + '/statistics/inference/', { waitUntil: 'networkidle' });
+      const lessonCards = page.locator('.chapter-lesson');
+      bcheck(await lessonCards.count() === 16, '统计推断章节导读列出 16 篇读书笔记');
+      bcheck(await page.locator('.si-chapter-head').count() === 4 && await page.locator('.atlas-card').count() === 4 && await page.locator('.glossary-card').count() === 12 && await page.locator('.si-next__card').count() === 4, '统计推断导读按四章分组，并展示四视角概念地图、十二个速查概念与后续四章预告');
+      bcheck((await lessonCards.first().getAttribute('href')) === '/' + INFERENCE_PERMALINKS[0], '统计推断第一张阅读路线卡指向第 01 篇');
+      await lessonCards.first().click();
+      await page.waitForURL(url => url.pathname === '/' + INFERENCE_PERMALINKS[0], { timeout: 10000 });
+      bcheck(await page.locator('.chapter-context__steps a.is-current').getAttribute('aria-current') === 'page' && (await page.locator('.chapter-context__steps a.is-current').innerText()) === '01' && (await page.locator('.chapter-context__copy small').innerText()).includes('统计推断'), '统计推断文章顶部标出当前篇目 01 与系列名称');
+      bcheck((await page.locator('.chapter-pager__card--next').getAttribute('href')) === '/' + INFERENCE_PERMALINKS[1], '统计推断第 01 篇底部提供下一站：第 02 篇');
+      await page.locator('.chapter-pager__card--next').click();
+      await page.waitForURL(url => url.pathname === '/' + INFERENCE_PERMALINKS[1], { timeout: 10000 });
+      bcheck((await page.locator('.chapter-pager__card--prev').getAttribute('href')) === '/' + INFERENCE_PERMALINKS[0], '统计推断第 02 篇底部可返回上一篇');
+      bcheck((await page.locator('.chapter-context__steps a').nth(9).innerText()) === '10', '统计推断顶部系列导航对两位数篇目使用两位编号');
+      await page.locator('.chapter-context__hub').click();
+      await page.waitForURL(url => url.pathname === '/statistics/inference/', { timeout: 10000 });
+      bcheck(await page.locator('#concept-map').isVisible() && await page.locator('#glossary').isVisible(), '统计推断文章顶部“本章概念地图”可返回章节导读及概念地图');
+      bcheck(problems.length === 0, `统计推断章节导航交互无运行时错误：${problems.join(' | ')}`);
       await page.close();
     }
 
@@ -331,6 +390,32 @@ async function browserChecks() {
       await page.waitForURL(url => url.pathname === '/logging/', { timeout: 10000 });
       bcheck(await page.locator('#concept-map').isVisible() && await page.locator('#glossary').isVisible(), '文章顶部“本章概念地图”可返回章节导读及概念地图');
       bcheck(problems.length === 0, `章节导航交互无运行时错误：${problems.join(' | ')}`);
+      await page.close();
+    }
+
+    // ----------------------------------------------- Rust async programming
+    {
+      const page = await desktop.newPage();
+      const problems = [];
+      page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(base + '/rust/', { waitUntil: 'networkidle' });
+      bcheck(await page.locator('.docs-module').count() === 1 && await page.locator('#async-programming h3').innerText() === '异步编程', 'Rust 专栏展示独立的「异步编程」学习板块');
+      bcheck(await page.locator('#async-programming .lesson-item').count() === 3, '异步编程板块列出三篇系列笔记');
+      const rustMeta = await page.locator('.docs-hero__meta').innerText();
+      bcheck(rustMeta.includes('3 篇系列笔记') && rustMeta.includes('1 个学习板块') && rustMeta.includes('按学习路线编排'), 'Rust 专栏头部统计三篇笔记与一个学习板块');
+      await page.locator('#async-programming .lesson-link').first().click();
+      await page.waitForURL(url => url.pathname === '/' + RUST_PERMALINKS[0], { timeout: 10000 });
+      bcheck(await page.locator('.chapter-context__steps a.is-current').getAttribute('aria-current') === 'page' && (await page.locator('.chapter-context__steps a.is-current').innerText()) === '01', 'Rust 第 01 篇顶部标出当前篇目 01');
+      bcheck((await page.locator('.chapter-context__hub').getAttribute('href')) === '/rust/' && (await page.locator('.chapter-context__hub').innerText()).includes('回到异步编程板块'), 'Rust 文章顶部可返回专栏的异步编程板块');
+      bcheck((await page.locator('.chapter-pager__card--next').getAttribute('href')) === '/' + RUST_PERMALINKS[1], 'Rust 第 01 篇底部指向第 02 篇');
+      await page.locator('.chapter-pager__card--next').click();
+      await page.waitForURL(url => url.pathname === '/' + RUST_PERMALINKS[1], { timeout: 10000 });
+      bcheck((await page.locator('.chapter-pager__card--prev').getAttribute('href')) === '/' + RUST_PERMALINKS[0], 'Rust 第 02 篇底部可返回第 01 篇');
+      await page.locator('.chapter-context__hub').click();
+      await page.waitForURL(url => url.pathname === '/rust/', { timeout: 10000 });
+      bcheck(await page.locator('#async-programming').isVisible(), '从 Rust 文章顶部可回到异步编程板块锚点');
+      bcheck(problems.length === 0, `Rust 专栏与系列导航交互无运行时错误：${problems.join(' | ')}`);
       await page.close();
     }
 
@@ -387,10 +472,16 @@ async function browserChecks() {
       '/', '/about/', '/projects/', '/categories/', '/reading/', '/archives/', '/tags/',
       '/c/', '/c/02-basic-syntax.html', '/rf/03-s-parameters.html',
       '/statistics/ssl/01-introduction.html', '/flutter/09-project-bt-mcu-controller.html',
+      '/rust/', ...RUST_PERMALINKS.map(permalink => '/' + permalink),
       '/logging/', '/logging/ch01-03-charge-relaxation.html',
       '/logging/ch01-05-induction-loop.html', '/logging/ch01-07-response-relations.html',
       '/dielectric/', '/dielectric/ch01-02-surface-voltage.html',
       '/dielectric/ch01-06-dipole-examples.html', '/dielectric/ch01-07-double-layer-conductor.html',
+      '/statistics/inference/',
+      '/statistics/inference/ch01-01-probability-axioms.html',
+      '/statistics/inference/ch02-01-transform-cdf.html',
+      '/statistics/inference/ch03-03-exponential-location-scale.html',
+      '/statistics/inference/ch04-04-multivariate-inequalities.html',
     ];
     for (const route of mobileRoutes) {
       const { page, problems, status } = await openPage(mobile, route);
@@ -417,7 +508,7 @@ async function browserChecks() {
 
     // ----------------------------------------------------------- dark mode
     const dark = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark' });
-    for (const route of ['/', '/categories/', '/reading/', '/logging/', '/logging/ch01-06-maxwell-quasistatic.html', '/dielectric/', '/dielectric/ch01-07-double-layer-conductor.html', '/c/02-basic-syntax.html', '/about/']) {
+    for (const route of ['/', '/categories/', '/reading/', '/rust/', '/rust/async/02-futures-tasks-waker.html', '/logging/', '/logging/ch01-06-maxwell-quasistatic.html', '/dielectric/', '/dielectric/ch01-07-double-layer-conductor.html', '/statistics/inference/', '/statistics/inference/ch01-04-random-variable-cdf.html', '/statistics/inference/ch04-03-hierarchical-mixtures-covariance.html', '/c/02-basic-syntax.html', '/about/']) {
       const { page, problems, status } = await openPage(dark, route);
       const theme = await page.evaluate(() => {
         const body = getComputedStyle(document.body);
@@ -455,6 +546,7 @@ async function main() {
   const required = [
     'index.html', 'about/index.html', 'projects/index.html', 'categories/index.html',
     'reading/index.html', 'logging/index.html', 'dielectric/index.html',
+    'statistics/inference/index.html',
     'archives/index.html', 'tags/index.html', 'search.xml', 'sitemap.xml', 'robots.txt',
     'favicon.ico', 'css/site.css', 'images/avatar.jpg', 'images/og-cover.png',
     'images/logo.svg', 'images/favicon-32x32.png', 'images/apple-touch-icon.png',
@@ -464,6 +556,25 @@ async function main() {
     'images/dielectric/ch01-dipole.svg',
     'images/dielectric/ch01-double-layer.svg',
     'images/dielectric/ch01-conductor.svg',
+    'images/rust/ch01-waiting-overlap.svg',
+    'images/rust/ch02-future-waker-cycle.svg',
+    'images/rust/ch03-runtime-queues.svg',
+    'images/statistics/inference/ch01-01-axioms-chain.svg',
+    'images/statistics/inference/ch01-02-occupancy.svg',
+    'images/statistics/inference/ch01-03-bayes-flow.svg',
+    'images/statistics/inference/ch01-04-cdf-pdf.svg',
+    'images/statistics/inference/ch02-01-transform.svg',
+    'images/statistics/inference/ch02-02-expectation.svg',
+    'images/statistics/inference/ch02-03-mgf.svg',
+    'images/statistics/inference/ch02-04-leibniz.svg',
+    'images/statistics/inference/ch03-01-discrete-map.svg',
+    'images/statistics/inference/ch03-02-continuous-map.svg',
+    'images/statistics/inference/ch03-03-exponential-family.svg',
+    'images/statistics/inference/ch03-04-tail-sum.svg',
+    'images/statistics/inference/ch04-01-joint-slices.svg',
+    'images/statistics/inference/ch04-02-jacobian.svg',
+    'images/statistics/inference/ch04-03-hierarchy-mixture.svg',
+    'images/statistics/inference/ch04-04-jensen.svg',
     'js/site.js', 'lib/hexo-generator-searchdb/dist/search.js',
     'lib/@fortawesome/fontawesome-free/css/all.min.css',
   ];
@@ -617,6 +728,82 @@ async function main() {
   check(dielectricAnchorTargets.length >= 12 && brokenDielectricAnchors.length === 0, `介电测井概念地图与速查表的 ${new Set(dielectricAnchorTargets).size} 个深链均指向笔记内真实锚点（异常：${brokenDielectricAnchors.join(', ')}）`);
   console.log(`  · 校验介电测井理论第一章：${dielectricPosts.length} 篇笔记、系列前后导航、概念深链、后续章节路线与 ${dielectricPosts.reduce((sum, post) => sum + countMatches(read(path.join(PUBLIC, post.permalink)), /class="reading-figure/g), 0)} 幅原创示意图`);
 
+  // ------------------------------------------ statistical inference notes
+  const inferencePosts = posts.filter(post => post.series_key === 'si-ch01-04');
+  const pad2 = n => String(n).padStart(2, '0');
+  check(inferencePosts.length === 16, `统计推断第 1–4 章收录 16 篇系列读书笔记（实际 ${inferencePosts.length}）`);
+  check(inferencePosts.every((post, index) => post.series_order === index + 1 && post.order === index + 1 && post.categories.length === 2 && post.categories[0] === '读书' && post.categories[1] === '统计推断' && post.mathjax && post.series_source && post.series_title === '统计推断 · 第 1–4 章读书笔记' && post.series_hub === '/statistics/inference/' && post.series_nav_label === '统计推断 · 第 1–4 章' && post.series_finish_href === '/statistics/inference/#concept-map'), '16 篇统计推断笔记均归入“读书 / 统计推断”，系列字段、序号、来源页码与 MathJax 标记完整且有序');
+  check(INFERENCE_PERMALINKS.every((permalink, index) => inferencePosts[index]?.permalink === permalink), '统计推断 16 篇笔记的固定链接与章节路线一致');
+  check(inferencePosts.every(post => fs.existsSync(path.join(PUBLIC, post.permalink))), '统计推断 16 篇笔记全部生成成功');
+  for (const [index, post] of inferencePosts.entries()) {
+    const html = read(path.join(PUBLIC, post.permalink));
+    const contextHtml = (html.match(/<nav class="chapter-context"[\s\S]*?<\/nav>/) || [''])[0];
+    const pagerHtml = (html.match(/<aside class="chapter-pager"[\s\S]*?<\/aside>/) || [''])[0];
+    const label = pad2(post.series_order);
+    check(contextHtml.includes('href="/statistics/inference/"') && contextHtml.includes('统计推断 · 第 1–4 章读书笔记') && contextHtml.includes('回到统计推断概念地图') && countMatches(contextHtml, /<li>/g) === 16 && countMatches(contextHtml, /class="is-current" aria-current="page"/g) === 1 && contextHtml.includes(`<b>${label}</b> / 16`), `${post.file}: 顶部系列导航列出 16 篇、使用两位编号并仅标出当前篇`);
+    check(pagerHtml.includes('href="/statistics/inference/#route"') && pagerHtml.includes('全部 16 篇') && pagerHtml.includes('统计推断 · 第 1–4 章'), `${post.file}: 底部导航包含返回统计推断路线图与全章入口`);
+    if (index === 0) {
+      check(pagerHtml.includes('href="/statistics/inference/#route"') && pagerHtml.includes('系列起点') && pagerHtml.includes('回到统计推断阅读路线'), `${post.file}: 第一篇的上一站返回统计推断章节路线图`);
+    } else {
+      check(pagerHtml.includes(`href="/${inferencePosts[index - 1].permalink}" rel="prev"`) && pagerHtml.includes(`上一篇 · ${pad2(post.series_order - 1)}`), `${post.file}: 底部可返回第 ${pad2(post.series_order - 1)} 篇`);
+    }
+    if (index === inferencePosts.length - 1) {
+      check(pagerHtml.includes('href="/statistics/inference/#concept-map"') && pagerHtml.includes('本章读完') && pagerHtml.includes('回到概念地图，把四章连成一张图'), `${post.file}: 最后一篇引导回到概念地图`);
+    } else {
+      check(pagerHtml.includes(`href="/${inferencePosts[index + 1].permalink}" rel="next"`) && pagerHtml.includes(`下一篇 · ${pad2(post.series_order + 1)}`), `${post.file}: 底部可继续阅读第 ${pad2(post.series_order + 1)} 篇`);
+    }
+    check(html.includes('class="chapter-context"') && html.includes('class="chapter-pager"') && countMatches(html, /class="reading-figure/g) === countMatches(post.content, /class="reading-figure/g) && countMatches(html, /class="reading-figure/g) >= 1, `${post.file}: 系列导航与至少一幅原创示意图进入最终 HTML`);
+    const htmlBody = html.slice(html.indexOf('<div class="post-body'), html.indexOf('<footer class="post-footer">'));
+    check(!/\*\*/.test(htmlBody) && !/HJRMATHPLACEHOLDER/.test(html), `${post.file}: 正文无未渲染的加粗标记或公式占位符`);
+  }
+  const inferenceHub = read(path.join(PUBLIC, 'statistics/inference/index.html'));
+  check(countMatches(inferenceHub, /class="chapter-lesson"/g) === 16, '统计推断章节导读实际渲染 16 张阅读路线卡');
+  check(countMatches(inferenceHub, /class="si-chapter-head"/g) === 4 && countMatches(inferenceHub, /class="chapter-chain__step /g) === 5 && countMatches(inferenceHub, /class="atlas-card /g) === 4 && countMatches(inferenceHub, /class="glossary-card"/g) === 12 && countMatches(inferenceHub, /class="si-next__card"/g) === 4, '统计推断章节导读包含四章分组、5 步概率链、4 张概念地图卡、12 张速查卡与 4 个下一程预告');
+  check(inferenceHub.includes('CHAPTER 01–04') && inferenceHub.includes('第 1–4 章') && inferenceHub.includes('16 篇连续笔记') && inferenceHub.includes('书页 1 在 PDF 第 28 页'), '统计推断章节导读标出章节范围、篇数与原书 PDF 页码定位说明');
+  check(INFERENCE_PERMALINKS.every(permalink => inferenceHub.includes(`href="/${permalink}"`)), '统计推断章节导读的 16 张路线卡链接全部指向对应读书笔记');
+  check(inferenceHub.includes('href="/reading/"') && inferenceHub.includes('返回读书 PART') && inferenceHub.includes('>读书</a>'), '统计推断章节导读的面包屑、底部入口与读书 PART 双向互通');
+  const inferenceAnchorTargets = [...inferenceHub.matchAll(/href="(\/statistics\/inference\/ch\d\d-[^"#]+\.html#[^"]+)"/g)].map(match => decodeEntities(match[1]));
+  const brokenInferenceAnchors = [...new Set(inferenceAnchorTargets)].filter(target => {
+    const [pathname, id] = target.split('#');
+    const targetFile = path.join(PUBLIC, pathname.slice(1));
+    return !fs.existsSync(targetFile) || !read(targetFile).includes(`id="${id}"`);
+  });
+  check(inferenceAnchorTargets.length >= 12 && brokenInferenceAnchors.length === 0, `统计推断概念地图与速查表的 ${new Set(inferenceAnchorTargets).size} 个深链均指向笔记内真实锚点（异常：${brokenInferenceAnchors.join(', ')}）`);
+  console.log(`  · 校验统计推断第 1–4 章：${inferencePosts.length} 篇笔记、四章分组、系列前后导航、概念深链与 ${inferencePosts.reduce((sum, post) => sum + countMatches(read(path.join(PUBLIC, post.permalink)), /class="reading-figure/g), 0)} 幅原创示意图`);
+
+  // ------------------------------------------------------- Rust async notes
+  const rustPosts = posts.filter(post => post.series_key === 'async-rust-ch01-03');
+  check(rustPosts.length === 3, `Rust 异步编程板块收录 3 篇系列笔记（实际 ${rustPosts.length}）`);
+  check(rustPosts.every((post, index) => post.series_order === index + 1 && post.order === index + 1 && post.categories.length === 2 && post.categories[0] === 'Rust 语言' && post.categories[1] === '异步编程' && post.section_group === 'async' && post.series_category === '异步编程' && post.series_hub === '/rust/' && post.series_title === 'Async Rust · 异步编程' && post.series_source && post.tags.includes('Rust') && post.tags.includes('异步编程')), '3 篇 Rust 笔记均归入“Rust 语言 / 异步编程”，系列字段、板块归属、标签与来源页码完整且有序');
+  check(RUST_PERMALINKS.every((permalink, index) => rustPosts[index]?.permalink === permalink), 'Rust 异步编程 3 篇笔记的固定链接与学习路线一致');
+  check(rustPosts.every(post => fs.existsSync(path.join(PUBLIC, post.permalink))), 'Rust 异步编程 3 篇笔记全部生成成功');
+  for (const [index, post] of rustPosts.entries()) {
+    const html = read(path.join(PUBLIC, post.permalink));
+    const contextHtml = (html.match(/<nav class="chapter-context"[\s\S]*?<\/nav>/) || [''])[0];
+    const pagerHtml = (html.match(/<aside class="chapter-pager"[\s\S]*?<\/aside>/) || [''])[0];
+    check(contextHtml.includes('href="/rust/"') && contextHtml.includes('Async Rust · 异步编程') && contextHtml.includes('回到异步编程板块') && countMatches(contextHtml, /<li>/g) === 3 && countMatches(contextHtml, /class="is-current" aria-current="page"/g) === 1 && contextHtml.includes(`<b>0${post.series_order}</b> / 3`), `${post.file}: 顶部系列导航指向 Rust 专栏、列出三篇且仅标出当前篇`);
+    check(pagerHtml.includes('href="/rust/#async-programming"') && pagerHtml.includes('全部 3 篇') && pagerHtml.includes('ASYNC RUST · 异步编程'), `${post.file}: 底部导航包含返回异步编程板块与全系列入口`);
+    if (index === 0) {
+      check(pagerHtml.includes('href="/rust/#async-programming"') && pagerHtml.includes('系列起点') && pagerHtml.includes('回到异步编程板块'), `${post.file}: 第一篇的上一站返回异步编程板块`);
+    } else {
+      check(pagerHtml.includes(`href="/${rustPosts[index - 1].permalink}" rel="prev"`), `${post.file}: 底部可返回 Rust 第 0${index} 篇`);
+    }
+    if (index === rustPosts.length - 1) {
+      check(pagerHtml.includes('href="/rust/#async-programming"') && pagerHtml.includes('本章读完') && pagerHtml.includes('把三章连成一张图'), `${post.file}: 最后一篇引导回到异步编程板块并收束三章`);
+    } else {
+      check(pagerHtml.includes(`href="/${rustPosts[index + 1].permalink}" rel="next"`), `${post.file}: 底部可继续阅读 Rust 第 0${index + 2} 篇`);
+    }
+    check(html.includes('class="chapter-context"') && html.includes('class="chapter-pager"') && countMatches(html, /class="reading-figure/g) === countMatches(post.content, /class="reading-figure/g) && countMatches(html, /class="reading-figure/g) === 1, `${post.file}: 系列导航与原创示意图进入最终 HTML`);
+    const htmlBody = html.slice(html.indexOf('<div class="post-body'), html.indexOf('<footer class="post-footer">'));
+    check(!/\*\*/.test(htmlBody), `${post.file}: 正文无未渲染的 Markdown 加粗标记`);
+  }
+  const rustHub = read(path.join(PUBLIC, 'rust/index.html'));
+  check(rustHub.includes('docs-wrap--grouped') && countMatches(rustHub, /class="docs-module"/g) === 1 && rustHub.includes('id="async-programming"') && rustHub.includes('<h3>异步编程</h3>'), 'Rust 专栏页包含独立的「异步编程」学习板块');
+  check(rustHub.includes('3 篇系列笔记') && rustHub.includes('1 个学习板块') && rustHub.includes('按学习路线编排') && countMatches(rustHub, /class="lesson-item"/g) === 3, 'Rust 专栏页统计三篇笔记、一个板块并按学习路线列出全部文章');
+  check(rustHub.includes('docs-module__trail') && rustHub.includes('I/O 并发') && rustHub.includes('Future 与 Waker') && rustHub.includes('自建任务队列') && rustHub.includes('《Async Rust》'), '异步编程板块展示三步学习路线与原书来源');
+  check(RUST_PERMALINKS.every(permalink => rustHub.includes(`href="/${permalink}"`)), '异步编程板块的三张路线卡链接全部指向对应 Rust 笔记');
+  console.log(`  · 校验 Rust 语言专栏：1 个异步编程板块、${rustPosts.length} 篇系列笔记、系列导航与 ${rustPosts.reduce((sum, post) => sum + countMatches(read(path.join(PUBLIC, post.permalink)), /class="reading-figure/g), 0)} 幅原创示意图`);
+
   // ---------------------------------------------------------- columns/pages
   const sectionPages = walk(path.join(ROOT, 'source'), '.md')
     .filter(file => !file.startsWith('_posts/'))
@@ -640,21 +827,21 @@ async function main() {
   const columns = read(path.join(PUBLIC, 'categories/index.html'));
   const readingPage = read(path.join(PUBLIC, 'reading/index.html'));
   check(countMatches(columns, /class="track-card"/g) === EXPECTED_SECTIONS, `专栏总览保留 ${EXPECTED_SECTIONS} 个技术方向入口`);
-  check(columns.includes(`<strong>${EXPECTED_SECTIONS}</strong> 个技术专栏`) && columns.includes('<strong>2</strong> 本在读'), '专栏总览统计技术专栏与 2 本在读数目正确');
+  check(columns.includes(`<strong>${EXPECTED_SECTIONS}</strong> 个技术专栏`) && columns.includes('<strong>3</strong> 本在读'), '专栏总览统计技术专栏与 3 本在读数目正确');
   const columnsReadingPart = (columns.match(/<section class="reading-part"[\s\S]*?<\/section>/) || [''])[0];
-  check(columnsReadingPart.includes('读书 PART') && columnsReadingPart.includes('感应测井原理') && columnsReadingPart.includes('介电测井理论') && columnsReadingPart.includes('href="/logging/"') && columnsReadingPart.includes('href="/dielectric/"') && countMatches(columnsReadingPart, /class="reading-card"/g) === 2, '专栏总览的独立「读书 PART」展示《感应测井原理》与《介电测井理论》并链接各自章节导读');
-  check(countMatches(columnsReadingPart, /7 篇笔记/g) === 2 && countMatches(columnsReadingPart, /第一章已整理/g) === 2 && columnsReadingPart.includes('PRINCIPLES OF') && columnsReadingPart.includes('DIELECTRIC') && columnsReadingPart.includes('--book-accent: #d97706'), '两张读书卡片分别按分类动态显示 7 篇笔记并保留底本与配色信息');
-  check(countMatches(readingPage, /class="reading-card"/g) === 2 && readingPage.includes('href="/logging/"') && readingPage.includes('href="/dielectric/"') && countMatches(readingPage, /class="reading-method__grid"[\s\S]*?<\/section>/g) === 1 && readingPage.includes('正在读的书'), '读书 PART 独立页面提供两本书的书架、读书方法与章节导读入口');
+  check(columnsReadingPart.includes('读书 PART') && columnsReadingPart.includes('感应测井原理') && columnsReadingPart.includes('介电测井理论') && columnsReadingPart.includes('统计推断') && columnsReadingPart.includes('href="/logging/"') && columnsReadingPart.includes('href="/dielectric/"') && columnsReadingPart.includes('href="/statistics/inference/"') && countMatches(columnsReadingPart, /class="reading-card"/g) === 3, '专栏总览的独立「读书 PART」展示《感应测井原理》《介电测井理论》《统计推断》并链接各自章节导读');
+  check(countMatches(columnsReadingPart, /7 篇笔记/g) === 2 && countMatches(columnsReadingPart, /16 篇笔记/g) === 1 && countMatches(columnsReadingPart, /第一章已整理/g) === 2 && countMatches(columnsReadingPart, /第 1–4 章已整理/g) === 1 && columnsReadingPart.includes('PRINCIPLES OF') && columnsReadingPart.includes('DIELECTRIC') && columnsReadingPart.includes('STATISTICAL') && columnsReadingPart.includes('SECOND EDITION') && columnsReadingPart.includes('--book-accent: #d97706') && columnsReadingPart.includes('--book-accent: #7c3aed'), '三张读书卡片分别按分类动态显示 7/7/16 篇笔记并保留底本与配色信息');
+  check(countMatches(readingPage, /class="reading-card"/g) === 3 && readingPage.includes('href="/logging/"') && readingPage.includes('href="/dielectric/"') && readingPage.includes('href="/statistics/inference/"') && countMatches(readingPage, /class="reading-method__grid"[\s\S]*?<\/section>/g) === 1 && readingPage.includes('正在读的书'), '读书 PART 独立页面提供三本书的书架、读书方法与章节导读入口');
   const readingMethod = (readingPage.match(/<section class="reading-method"[\s\S]*?<\/section>/) || [''])[0];
   check(countMatches(readingMethod, /<article>/g) === 3 && readingMethod.includes('对照原书') && readingMethod.includes('重建直觉') && readingMethod.includes('沿地图回看'), '读书 PART 页面展示三层用法说明');
-  check(!/<a class="track-card" href="\/(?:logging|dielectric)\//.test(columns), '专栏总览不把读书笔记列为与技术方向并列的专栏卡片');
+  check(!/<a class="track-card" href="\/(?:logging|dielectric|statistics\/inference)\//.test(columns), '专栏总览不把读书笔记列为与技术方向并列的专栏卡片');
 
   // ---------------------------------------------------------------- homepage
   const home = read(path.join(PUBLIC, 'index.html'));
   check(countMatches(home, /class="track-card"/g) === EXPECTED_SECTIONS, `首页展示 ${EXPECTED_SECTIONS} 个专栏入口`);
-  check(!/<a class="track-card" href="\/(?:logging|dielectric)\//.test(home), '首页技术专栏区不把读书笔记当作技术专栏');
+  check(!/<a class="track-card" href="\/(?:logging|dielectric|statistics\/inference)\//.test(home), '首页技术专栏区不把读书笔记当作技术专栏');
   check(home.includes('href="/reading/"') && /<a href="\/reading\/"[^>]*>[\s\S]{0,160}读书<\/a>/.test(home), '首页导航新增「读书」入口指向读书 PART');
-  check(new RegExp(`<dt>${EXPECTED_SECTIONS}<\\/dt>\\s*<dd>个技术专栏<\\/dd>`).test(home) && /<span class="site-state-item-count">9<\/span>\s*<span class="site-state-item-name">/.test(home), '首页与侧栏统计仍为 9 个技术专栏（两级分类不重复计数）');
+  check(new RegExp(`<dt>${EXPECTED_SECTIONS}<\\/dt>\\s*<dd>个技术专栏<\\/dd>`).test(home) && new RegExp(`<span class="site-state-item-count">${EXPECTED_SECTIONS}<\\/span>\\s*<span class="site-state-item-name">`).test(home), `首页与侧栏统计为 ${EXPECTED_SECTIONS} 个技术专栏（两级分类不重复计数）`);
   check(countMatches(home, /class="project-card"/g) === 3, '首页展示 3 个精选开源项目');
   check(countMatches(home, /class="recent-card"/g) === 4, '首页展示 4 篇最近更新');
   check(home.includes(`<dt>${posts.length}</dt>`) && home.includes('在代码与地层之间') && home.includes('id="tracks"'), '首页统计与 Hero 文案正确');
@@ -694,7 +881,7 @@ async function main() {
   check(searchEntries.every(entry => /<url>\/(?!\/)[^<]+<\/url>/.test(entry[1])), '搜索索引全部为单斜杠站内 URL');
   const searchTargets = searchEntries.map(entry => decodeEntities((entry[1].match(/<url>([^<]+)<\/url>/) || [])[1] || ''));
   check(searchTargets.every(url => fs.existsSync(path.join(PUBLIC, url.replace(/^\/+/, '')))), '搜索索引中的每篇文章目标均存在');
-  check(searchEntries.some(entry => entry[1].includes('测井')) && searchEntries.some(entry => entry[1].includes('介电测井')) && searchEntries.some(entry => entry[1].includes('双电层')) && searchEntries.some(entry => entry[1].includes('半监督学习')), '搜索索引包含感应测井、介电测井（含双电层）与半监督学习全文');
+  check(searchEntries.some(entry => entry[1].includes('测井')) && searchEntries.some(entry => entry[1].includes('介电测井')) && searchEntries.some(entry => entry[1].includes('双电层')) && searchEntries.some(entry => entry[1].includes('半监督学习')) && searchEntries.some(entry => entry[1].includes('Waker')) && searchEntries.some(entry => entry[1].includes('任务窃取')) && searchEntries.some(entry => entry[1].includes('σ-域')) && searchEntries.some(entry => entry[1].includes('Jensen')), '搜索索引包含感应测井、介电测井（含双电层）、半监督学习、Rust 异步编程与统计推断全文');
   check(read(path.join(PUBLIC, 'robots.txt')).includes('https://andre-hjr.github.io/sitemap.xml'), 'robots.txt 指向站点地图');
   const sitemap = read(path.join(PUBLIC, 'sitemap.xml'));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -706,7 +893,7 @@ async function main() {
   });
   check(badLocs.length === 0, `站点地图所有地址均有对应静态文件（异常 ${badLocs.length}）`);
   check(posts.every(post => locs.includes(`https://andre-hjr.github.io/${post.permalink}`)), '每篇文章均被站点地图收录');
-  for (const loc of ['https://andre-hjr.github.io/', 'https://andre-hjr.github.io/about/index.html', 'https://andre-hjr.github.io/projects/index.html', 'https://andre-hjr.github.io/reading/index.html', 'https://andre-hjr.github.io/dielectric/index.html']) {
+  for (const loc of ['https://andre-hjr.github.io/', 'https://andre-hjr.github.io/about/index.html', 'https://andre-hjr.github.io/projects/index.html', 'https://andre-hjr.github.io/reading/index.html', 'https://andre-hjr.github.io/dielectric/index.html', 'https://andre-hjr.github.io/rust/index.html', 'https://andre-hjr.github.io/statistics/inference/index.html']) {
     check(locs.includes(loc), `站点地图包含关键页面：${loc}`);
   }
 

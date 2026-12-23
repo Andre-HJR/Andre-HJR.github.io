@@ -1,0 +1,246 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title }} | {{ title }}{% endblock %}
+{% block class %}page posts-expand logging-page inference-page{% endblock %}
+
+{% block content %}
+{%- set book = site.data.inference.chapters %}
+{%- set category = site.categories.findOne({name: "统计推断"}) %}
+{%- set lessons = category.posts.sort('order').toArray() if category else [] %}
+
+<div class="chapter-wrap">
+  <header class="chapter-hero">
+    <div class="chapter-hero__grid" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--one" aria-hidden="true"></div>
+    <div class="chapter-hero__orb chapter-hero__orb--two" aria-hidden="true"></div>
+
+    <nav class="docs-breadcrumb chapter-breadcrumb" aria-label="面包屑导航">
+      <a href="{{ url_for('/') }}">首页</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/categories/') }}">技术专栏</a>
+      <i class="fa fa-angle-right"></i>
+      <a href="{{ url_for('/reading/') }}">读书</a>
+      <i class="fa fa-angle-right"></i>
+      <span>统计推断</span>
+    </nav>
+
+    <div class="chapter-hero__main">
+      <div class="chapter-hero__copy">
+        <p class="chapter-hero__eyebrow">{{ book.hero_eyebrow }} <span>/</span> CHAPTER {{ book.number }}</p>
+        <h1>{{ book.hero_title }}<span>{{ book.chapter_title }}</span></h1>
+        <p class="chapter-hero__lead">{{ page.description }}</p>
+        <div class="chapter-hero__actions">
+          {%- if lessons.length %}
+          <a class="chapter-btn chapter-btn--primary" href="{{ url_for(lessons[0].path) }}">
+            <i class="fa fa-book-open"></i> 从第一篇开始
+          </a>
+          {%- endif %}
+          <a class="chapter-btn chapter-btn--ghost" href="#concept-map">
+            <i class="fa fa-map"></i> 查看概念地图
+          </a>
+        </div>
+      </div>
+
+      <aside class="chapter-book" aria-label="阅读底本与范围">
+        <div class="chapter-book__top">
+          <span class="chapter-book__mark">SI</span>
+          <span class="chapter-book__label">阅读底本 / SOURCE</span>
+        </div>
+        <p class="chapter-book__title">{{ book.source_title }}</p>
+        <p class="chapter-book__authors">{{ book.source_authors }}</p>
+        <p class="chapter-book__publisher">{{ book.source_publisher }}</p>
+        <div class="chapter-book__scope">
+          <span><small>范围</small>{{ book.source_scope }}</span>
+          <span><small>整理</small>{{ lessons.length }} 篇中文读书笔记</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="chapter-hero__meta">
+      <span><i class="fa fa-layer-group"></i>{{ lessons.length }} 篇连续笔记 · 四章</span>
+      <span><i class="fa fa-clock"></i>{{ book.reading_time }}读完</span>
+      <span><i class="fa fa-compass"></i>路线图 · 概念图 · 速查表</span>
+    </div>
+  </header>
+
+  <section class="chapter-thread" aria-labelledby="thread-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>THE LOGICAL THREAD</p>
+        <h2 id="thread-title">先记住这条概率链</h2>
+      </div>
+      <p class="chapter-section-head__note">第 1–4 章不是四块知识，而是同一套对象的四次升级。</p>
+    </div>
+    <ol class="chapter-chain">
+      {%- for step in book.chain %}
+      <li class="chapter-chain__step chapter-chain__step--{{ step.tone }}">
+        <span class="chapter-chain__index">{{ loop.index }}</span>
+        <strong>{{ step.title }}</strong>
+        <span class="chapter-chain__formula">{{ step.formula }}</span>
+        <small>{{ step.note }}</small>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="chapter-thread__foot">
+      <i class="fa fa-lightbulb"></i>
+      <span>从<strong>样本空间</strong>出发，先选好<strong>σ-域</strong>再放上概率测度；<strong>随机变量</strong>把事件拉回实数轴，<strong>分布函数与密度</strong>记录累积的概率，<strong>期望、变换与矩母函数</strong>把分布压缩成可计算的数字。第 3 章把零散分布收进几个家族，第 4 章再把一条轴扩展成联合分布与条件分布。</span>
+    </p>
+  </section>
+
+  <section class="chapter-route" id="route" aria-labelledby="route-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>READING ROUTE</p>
+        <h2 id="route-title">十六站，沿着概率的链条走一遍</h2>
+      </div>
+      <p class="chapter-section-head__note">每篇都标出对应的原书小节与页码，可单独查阅，也可按顺序阅读。</p>
+    </div>
+
+    <div class="chapter-route__grid">
+      {%- for lesson in lessons %}
+        {%- set meta = book.routes[loop.index0] %}
+        {%- if meta.chapter_start %}
+        <div class="si-chapter-head" style="--chapter-accent: {{ meta.accent }};">
+          <div class="si-chapter-head__label">
+            <span>CHAPTER {{ meta.chapter_no }} · {{ meta.chapter_en }}</span>
+            <small>{{ meta.chapter_pages }}</small>
+          </div>
+          <h3>{{ meta.chapter_title }}</h3>
+          <p>{{ meta.chapter_intro }}</p>
+        </div>
+        {%- endif %}
+        <a class="chapter-lesson" href="{{ url_for(lesson.path) }}" style="--lesson-accent: {{ meta.accent }};">
+          <div class="chapter-lesson__top">
+            <span class="chapter-lesson__num">{{ meta.stage }}</span>
+            <span class="chapter-lesson__source">{{ meta.section }} · {{ meta.pages }}</span>
+            <span class="chapter-lesson__strand">{{ meta.strand }}</span>
+          </div>
+          <h3>{{ lesson.title }}</h3>
+          <p class="chapter-lesson__question">{{ meta.question }}</p>
+          <ul class="chapter-lesson__topics" aria-label="本篇关键词">
+            {%- for topic in meta.topics %}
+            <li>{{ topic }}</li>
+            {%- endfor %}
+          </ul>
+          <span class="chapter-lesson__more">阅读这一篇 <i class="fa fa-arrow-right"></i></span>
+        </a>
+      {%- endfor %}
+    </div>
+
+    <div class="chapter-reading-tip">
+      <span class="chapter-reading-tip__icon"><i class="fa fa-route"></i></span>
+      <div>
+        <strong>第一次读，可以走两条线</strong>
+        {%- for note in book.notes %}
+        <p><b>{{ note.label }}：</b>{{ note.text }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-atlas" id="concept-map" aria-labelledby="atlas-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT ATLAS</p>
+        <h2 id="atlas-title">概念地图：四个视角，一张网</h2>
+      </div>
+      <p class="chapter-section-head__note">点击任一概念回到对应小节，把公式重新放回它的概率语境。</p>
+    </div>
+
+    <div class="atlas-grid">
+      {%- for view in book.atlas %}
+      <article class="atlas-card atlas-card--{{ view.accentClass }}">
+        <div class="atlas-card__head">
+          <span class="atlas-card__tag">{{ view.tag }}</span>
+          <span class="atlas-card__num">{{ view.num }}</span>
+        </div>
+        <h3>{{ view.title }}</h3>
+        <p>{{ view.body }}</p>
+        <div class="atlas-card__links">
+          {%- for link in view.links %}
+          <a href="{{ url_for(link.href) }}"><span>{{ link.label }}</span><i class="fa fa-long-arrow-alt-right"></i><b>{{ link.text }}</b></a>
+          {%- endfor %}
+        </div>
+        <div class="atlas-card__eq">
+          {%- for formula in view.formulas %}<code>{{ formula }}</code>{% endfor %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="atlas-bridge">
+      {%- for item in book.bridge.before %}
+      <span>{{ item }}</span><i class="fa fa-plus"></i>
+      {%- endfor %}
+      <i class="fa fa-long-arrow-alt-right"></i>
+      <strong>{{ book.bridge.after }}</strong>
+    </div>
+  </section>
+
+  <section class="chapter-glossary" id="glossary" aria-labelledby="glossary-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>CONCEPT CHECK</p>
+        <h2 id="glossary-title">概念速查：十二个关键词</h2>
+      </div>
+      <p class="chapter-section-head__note">每张卡片都链接到笔记里的定义与推导，方便读第二遍时回查。</p>
+    </div>
+
+    <div class="glossary-grid">
+      {%- for item in book.glossary %}
+      <a class="glossary-card" href="{{ url_for(item.href) }}">
+        <span class="glossary-card__ref">{{ item.ref }}</span>
+        <span class="glossary-card__term">{{ item.term }}</span>
+        <code class="glossary-card__formula">{{ item.formula }}</code>
+        <p>{{ item.definition }}</p>
+        <span class="glossary-card__more">查看笔记 <i class="fa fa-arrow-up"></i></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="chapter-thread si-next" id="next" aria-labelledby="next-title">
+    <div class="chapter-section-head">
+      <div>
+        <p class="chapter-kicker"><span></span>NEXT ON THE SHELF</p>
+        <h2 id="next-title">读完这四章，下一程才是统计推断</h2>
+      </div>
+      <p class="chapter-section-head__note">第 1–4 章打的是概率地基；从第 5 章起，样本、估计与检验才正式登场。</p>
+    </div>
+    <ol class="si-next__grid">
+      {%- for item in book.next %}
+      <li class="si-next__card">
+        <span class="si-next__num">CH. {{ item.num }}</span>
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.note }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="chapter-thread__foot">
+      <i class="fa fa-bookmark"></i>
+      <span>本专栏目前整理到<strong>第 4 章</strong>。后续会沿原书继续补上抽样分布、数据简化、点估计与假设检验，让这张概率地图真正长成推断的地图。</span>
+    </p>
+  </section>
+
+  <footer class="chapter-foot">
+    <div class="chapter-foot__note">
+      <span class="chapter-foot__mark"><i class="fa fa-book-open"></i></span>
+      <div>
+        <strong>底本与说明</strong>
+        <p>{{ book.source_authors }}, <cite>{{ book.source_title }}</cite>, {{ book.source_publisher }}。本系列是原创中文读书笔记，不是原书译文；公式与符号按原书约定重新整理，插图均为本站重绘的示意图，不取自原书。</p>
+        <p class="si-pdf-note">{{ book.pdf_note }}</p>
+      </div>
+    </div>
+    <div class="chapter-foot__links">
+      <a href="{{ url_for('/reading/') }}"><i class="fa fa-book-open"></i> 返回读书 PART</a>
+      <a href="{{ url_for('/categories/') }}"><i class="fa fa-th-large"></i> 浏览全部专栏</a>
+      <a href="#route"><i class="fa fa-arrow-up"></i> 回到阅读路线</a>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+  {{ sidebar_template.render(false) }}
+{% endblock %}

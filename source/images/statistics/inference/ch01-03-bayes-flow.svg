@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="fig-title">
+<title id="fig-title">Bayes 公式：先验 × 似然 → 归一化 → 后验</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="420" rx="24" fill="url(#bg)"/>
+<rect width="900" height="420" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="419" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">Bayes 公式：先验 × 似然 → 归一化 → 后验</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">把“假设与证据同时发生”的联合概率按证据的总概率重新归一化</text>
+<rect x="57" y="100" width="186" height="205" rx="14" fill="#60a5fa" fill-opacity=".08" stroke="#60a5fa" stroke-opacity=".5"/>
+<text x="73" y="128" fill="#f8fafc" font-size="14" font-weight="700">先验</text>
+<text x="73" y="149.0" fill="#93c5fd" font-size="22">P(Bⱼ)</text>
+<text x="73" y="180.0" fill="#cbd5e1" font-size="12">看到数据前的信念</text>
+<text x="73" y="201.0" fill="#94a3b8" font-size="11.5">B₁,…,Bₖ 构成划分</text>
+<line x1="243" y1="200" x2="257" y2="200" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="257" y="100" width="186" height="205" rx="14" fill="#c4b5fd" fill-opacity=".08" stroke="#c4b5fd" stroke-opacity=".5"/>
+<text x="273" y="128" fill="#f8fafc" font-size="14" font-weight="700">联合 = 先验 × 似然</text>
+<text x="273" y="149.0" fill="#ddd6fe" font-size="16">P(A|Bⱼ) · P(Bⱼ)</text>
+<text x="273" y="174.0" fill="#cbd5e1" font-size="12">假设与证据同时出现</text>
+<text x="273" y="195.0" fill="#94a3b8" font-size="11.5">P(A∩Bⱼ)</text>
+<line x1="443" y1="200" x2="457" y2="200" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="457" y="100" width="186" height="205" rx="14" fill="#fbbf24" fill-opacity=".08" stroke="#fbbf24" stroke-opacity=".5"/>
+<text x="473" y="128" fill="#f8fafc" font-size="14" font-weight="700">归一化</text>
+<text x="473" y="149.0" fill="#fde68a" font-size="22">÷ P(A)</text>
+<text x="473" y="180.0" fill="#cbd5e1" font-size="11.5">P(A)=ΣᵢP(A|Bᵢ)P(Bᵢ)</text>
+<text x="473" y="200.5" fill="#94a3b8" font-size="11.5">让后验加起来等于 1</text>
+<line x1="643" y1="200" x2="657" y2="200" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="657" y="100" width="186" height="205" rx="14" fill="#5eead4" fill-opacity=".08" stroke="#5eead4" stroke-opacity=".5"/>
+<text x="673" y="128" fill="#f8fafc" font-size="14" font-weight="700">后验</text>
+<text x="673" y="149.0" fill="#99f6e4" font-size="22">P(Bⱼ|A)</text>
+<text x="673" y="180.0" fill="#cbd5e1" font-size="12">看到证据后的更新</text>
+<text x="673" y="201.0" fill="#94a3b8" font-size="11.5">还可作为下一轮先验</text>
+<rect x="38" y="322" width="824" height="42" rx="12" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+<text x="450" y="348" text-anchor="middle" fill="#dbeafe" font-size="13.5">P(Bⱼ|A) = P(A|Bⱼ)P(Bⱼ) / Σᵢ P(A|Bᵢ)P(Bᵢ)</text>
+  <rect x="38" y="362" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="384" text-anchor="middle" fill="#b6d7d0" font-size="13">第 7 章的 Bayes 推断是同一结构：π(θ|x) ∝ f(x|θ) π(θ)</text>
+</g>
+</svg>

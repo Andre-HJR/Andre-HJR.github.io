@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="fig-title">
+<title id="fig-title">连续分布族：Gamma 是母机，正态 + 独立 + 比值生出 t 与 F</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="480" rx="24" fill="url(#bg)"/>
+<rect width="900" height="480" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="479" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">连续分布族：Gamma 是母机，正态 + 独立 + 比值生出 t 与 F</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">指数与 χ² 是 Gamma 的特例；Z² 得 χ²；Z 除以独立 √(χ²/ν) 得 t；两个独立 χ² 之比得 F；Gamma 之比得 Beta</text>
+<rect x="55" y="96" width="220" height="62" rx="14" fill="#fbbf24" fill-opacity=".09" stroke="#fbbf24" stroke-opacity=".55"/><text x="165.0" y="123" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Gamma(α,β)</text><text x="165.0" y="143" text-anchor="middle" fill="#94a3b8" font-size="11.5">连续分布的母机</text>
+<rect x="340" y="96" width="220" height="62" rx="14" fill="#38bdf8" fill-opacity=".09" stroke="#38bdf8" stroke-opacity=".55"/><text x="450.0" y="123" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Chi-square χ²_ν</text><text x="450.0" y="143" text-anchor="middle" fill="#94a3b8" font-size="11.5">= Gamma(ν/2, 2)</text>
+<rect x="640" y="150" width="205" height="62" rx="14" fill="#c4b5fd" fill-opacity=".09" stroke="#c4b5fd" stroke-opacity=".55"/><text x="742.5" y="177" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">t_ν</text><text x="742.5" y="197" text-anchor="middle" fill="#94a3b8" font-size="11.5">Z / √(V/ν)</text>
+<rect x="640" y="300" width="205" height="62" rx="14" fill="#fb7185" fill-opacity=".09" stroke="#fb7185" stroke-opacity=".55"/><text x="742.5" y="327" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">F_{ν₁,ν₂}</text><text x="742.5" y="347" text-anchor="middle" fill="#94a3b8" font-size="11.5">(V₁/ν₁)/(V₂/ν₂)</text>
+<rect x="55" y="214" width="220" height="62" rx="14" fill="#60a5fa" fill-opacity=".09" stroke="#60a5fa" stroke-opacity=".55"/><text x="165.0" y="241" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Normal N(0,1)</text><text x="165.0" y="261" text-anchor="middle" fill="#94a3b8" font-size="11.5">标准正态</text>
+<rect x="55" y="332" width="220" height="62" rx="14" fill="#5eead4" fill-opacity=".09" stroke="#5eead4" stroke-opacity=".55"/><text x="165.0" y="359" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Exponential(β)</text><text x="165.0" y="379" text-anchor="middle" fill="#94a3b8" font-size="11.5">= Gamma(1, β)</text>
+<rect x="340" y="332" width="220" height="62" rx="14" fill="#fda4af" fill-opacity=".09" stroke="#fda4af" stroke-opacity=".55"/><text x="450.0" y="359" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Beta(α,β)</text><text x="450.0" y="379" text-anchor="middle" fill="#94a3b8" font-size="11.5">X/(X+Y)</text>
+<line x1="275" y1="127" x2="340" y2="127" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="307" y="118" text-anchor="middle" fill="#cbd5e1" font-size="10">α=ν/2, β=2</text>
+<line x1="275" y1="245" x2="600" y2="245" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M600 245 V181 H640" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="500" y="238" fill="#cbd5e1" font-size="11">Z</text>
+<line x1="560" y1="127" x2="640" y2="170" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="592" y="136" fill="#cbd5e1" font-size="10.5">√(V/ν)</text>
+<line x1="742" y1="212" x2="742" y2="300" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="752" y="262" fill="#cbd5e1" font-size="11">t_ν² = F_{1,ν}</text>
+<path d="M450 158 V331 H640" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="460" y="300" fill="#cbd5e1" font-size="10.5">V₂/ν₂</text>
+<path d="M275 140 H300 V363 H340" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="306" y="300" fill="#cbd5e1" font-size="10.5">X/(X+Y)</text>
+<text x="640" y="390" fill="#94a3b8" font-size="11">构造中的随机变量相互独立</text>
+  <rect x="38" y="422" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="444" text-anchor="middle" fill="#b6d7d0" font-size="13">记住“怎么来的”比背密度公式更省力；构造里的随机变量必须相互独立</text>
+</g>
+</svg>

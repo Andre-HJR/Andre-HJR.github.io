@@ -2,20 +2,23 @@
 {%- set seriesLessons = seriesCategory.posts.sort('order').toArray() if seriesCategory else [] %}
 {%- set seriesHub = post.series_hub or '/logging/' %}
 {%- set seriesLabel = post.series_title or '感应测井原理 · 第一章读书笔记' %}
+{%- set seriesHubCta = post.series_hub_cta or '本章概念地图' %}
+{%- set postLabel = ('0' ~ post.series_order) if post.series_order < 10 else post.series_order %}
 <nav class="chapter-context" aria-label="{{ seriesLabel }}系列导航">
   <a class="chapter-context__hub" href="{{ url_for(seriesHub) }}">
     <span class="chapter-context__icon"><i class="fa fa-compass"></i></span>
     <span class="chapter-context__copy">
       <small>{{ seriesLabel }}</small>
-      <strong>本章概念地图</strong>
+      <strong>{{ seriesHubCta }}</strong>
     </span>
   </a>
   <div class="chapter-context__progress">
-    <span class="chapter-context__label">本篇 <b>0{{ post.series_order }}</b> / {{ seriesLessons.length }}</span>
+    <span class="chapter-context__label">本篇 <b>{{ postLabel }}</b> / {{ seriesLessons.length }}</span>
     <ol class="chapter-context__steps" aria-label="本章各篇">
       {%- for item in seriesLessons %}
+      {%- set itemLabel = ('0' ~ item.series_order) if item.series_order < 10 else item.series_order %}
       <li>
-        <a href="{{ url_for(item.path) }}"{% if item.path == post.path %} class="is-current" aria-current="page"{% endif %} title="0{{ item.series_order }} · {{ item.title }}">0{{ item.series_order }}</a>
+        <a href="{{ url_for(item.path) }}"{% if item.path == post.path %} class="is-current" aria-current="page"{% endif %} title="{{ itemLabel }} · {{ item.title }}">{{ itemLabel }}</a>
       </li>
       {%- endfor %}
     </ol>

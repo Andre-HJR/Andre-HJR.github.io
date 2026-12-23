@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="fig-title">
+<title id="fig-title">指数族：同一个模板装下二项、泊松、Gamma 与正态</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="420" rx="24" fill="url(#bg)"/>
+<rect width="900" height="420" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="419" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">指数族：同一个模板装下二项、泊松、Gamma 与正态</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">把参数与数据的交叉项写成 Σ wᵢ(θ)tᵢ(x)：w 是自然参数，t 是充分统计量</text>
+<rect x="38" y="92" width="824" height="58" rx="14" fill="#60a5fa" fill-opacity=".08" stroke="#60a5fa" stroke-opacity=".45"/>
+<text x="450" y="129" text-anchor="middle" fill="#dbeafe" font-size="22" font-weight="700">f(x|θ) = h(x) · c(θ) · exp{ Σᵢ wᵢ(θ) tᵢ(x) }</text>
+<text x="450" y="172" text-anchor="middle" fill="#fbbf24" font-size="12">支撑集 {x : h(x) &gt; 0} 不依赖 θ；否则不是指数族（如 U(0,θ)）</text>
+<text x="60" y="204" fill="#93c5fd" font-size="12" font-weight="600">分布</text>
+<text x="270" y="204" fill="#93c5fd" font-size="12" font-weight="600">w(θ)（自然参数 η）</text>
+<text x="600" y="204" fill="#93c5fd" font-size="12" font-weight="600">t(x)（充分统计量）</text>
+<rect x="50" y="213" width="800" height="23" rx="5" fill="#ffffff" fill-opacity=".035"/>
+<text x="60" y="230" fill="#e2e8f0" font-size="12.5">Bernoulli(p)</text>
+<text x="270" y="230" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = log(p/(1−p))</text>
+<text x="600" y="230" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+<text x="60" y="254" fill="#e2e8f0" font-size="12.5">Binomial(n,p)</text>
+<text x="270" y="254" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = log(p/(1−p))</text>
+<text x="600" y="254" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+<rect x="50" y="261" width="800" height="23" rx="5" fill="#ffffff" fill-opacity=".035"/>
+<text x="60" y="278" fill="#e2e8f0" font-size="12.5">Poisson(λ)</text>
+<text x="270" y="278" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = log λ</text>
+<text x="600" y="278" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+<text x="60" y="302" fill="#e2e8f0" font-size="12.5">Exponential(β)</text>
+<text x="270" y="302" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = −1/β</text>
+<text x="600" y="302" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+<rect x="50" y="309" width="800" height="23" rx="5" fill="#ffffff" fill-opacity=".035"/>
+<text x="60" y="326" fill="#e2e8f0" font-size="12.5">Gamma(α,β)，α 已知</text>
+<text x="270" y="326" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = −1/β</text>
+<text x="600" y="326" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+<text x="60" y="350" fill="#e2e8f0" font-size="12.5">Normal(μ,σ²)，σ² 已知</text>
+<text x="270" y="350" fill="#fde68a" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">η = μ/σ²</text>
+<text x="600" y="350" fill="#99f6e4" font-size="12.5" font-family="Consolas, 'Cascadia Code', monospace">t(x) = x</text>
+  <rect x="38" y="362" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="384" text-anchor="middle" fill="#b6d7d0" font-size="13">指数族三件套：h(x)c(θ) 归一化；w(θ) 自然参数；t(x) 充分统计量 —— 第 6 章的主角</text>
+</g>
+</svg>

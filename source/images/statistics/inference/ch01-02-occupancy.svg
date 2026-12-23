@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="fig-title">
+<title id="fig-title">把 n 个球放进 N 个盒子：四种占位模型</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="460" rx="24" fill="url(#bg)"/>
+<rect width="900" height="460" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="459" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">把 n 个球放进 N 个盒子：四种占位模型</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">同样是“占位”，球与盒是否可辨、是否允许空盒，决定了四个不同的计数</text>
+<rect x="38" y="94" width="404" height="120" rx="14" fill="#60a5fa" fill-opacity=".08" stroke="#60a5fa" stroke-opacity=".5"/>
+<text x="54" y="122" fill="#f8fafc" font-size="14.5" font-weight="700">① 球可辨 · 盒可辨</text>
+<text x="54" y="143.0" fill="#93c5fd" font-size="22">Nⁿ</text>
+<text x="54" y="174.0" fill="#cbd5e1" font-size="12.5">每个球独立选一个盒</text>
+<text x="54" y="195.5" fill="#94a3b8" font-size="11.5">即函数 f:{1,…,n} → {1,…,N}</text>
+<rect x="458" y="94" width="404" height="120" rx="14" fill="#38bdf8" fill-opacity=".08" stroke="#38bdf8" stroke-opacity=".5"/>
+<text x="474" y="122" fill="#f8fafc" font-size="14.5" font-weight="700">② 球不可辨 · 盒可辨</text>
+<text x="474" y="143.0" fill="#7dd3fc" font-size="21">C(N+n−1, n)</text>
+<text x="474" y="173.0" fill="#cbd5e1" font-size="12.5">非负整数解 x₁+⋯+x_N = n</text>
+<text x="474" y="194.5" fill="#94a3b8" font-size="11.5">隔板法：n 个球与 N−1 条隔板</text>
+<rect x="38" y="226" width="404" height="120" rx="14" fill="#fbbf24" fill-opacity=".08" stroke="#fbbf24" stroke-opacity=".5"/>
+<text x="54" y="254" fill="#f8fafc" font-size="14.5" font-weight="700">③ 球可辨 · 每盒至少一个</text>
+<text x="54" y="275.0" fill="#fde68a" font-size="22">N! · S(n,N)</text>
+<text x="54" y="306.0" fill="#cbd5e1" font-size="12.5">先把球分成 N 个非空组，再分配</text>
+<text x="54" y="327.5" fill="#94a3b8" font-size="11.5">S(n,N)：第二类 Stirling 数</text>
+<rect x="458" y="226" width="404" height="120" rx="14" fill="#5eead4" fill-opacity=".08" stroke="#5eead4" stroke-opacity=".5"/>
+<text x="474" y="254" fill="#f8fafc" font-size="14.5" font-weight="700">④ 球不可辨 · 每盒至少一个</text>
+<text x="474" y="275.0" fill="#99f6e4" font-size="22">C(n−1, N−1)</text>
+<text x="474" y="306.0" fill="#cbd5e1" font-size="12.5">正整数解 x₁+⋯+x_N = n</text>
+<text x="474" y="327.5" fill="#94a3b8" font-size="11.5">此时必须 n ≥ N</text>
+<text x="450" y="382" text-anchor="middle" fill="#dbeafe" font-size="14">等可能概型：P(A) = |A| / |S| —— 先问球是否可辨、盒是否为空，再数数</text>
+  <rect x="38" y="402" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="424" text-anchor="middle" fill="#b6d7d0" font-size="13">占位模型的四个计数 —— 二项、多项、超几何与泊松的计数源头</text>
+</g>
+</svg>

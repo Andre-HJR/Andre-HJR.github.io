@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="fig-title">
+<title id="fig-title">Logistic 分布：分布函数与密度是一体两面</title>
+<!-- Original schematic created for HJR 技术笔记. -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071e25"/><stop offset="1" stop-color="#102e2c"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99f6e4" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  <marker id="arrow-pink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+</defs>
+<rect width="900" height="390" rx="24" fill="url(#bg)"/>
+<rect width="900" height="390" rx="24" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="899" height="389" rx="24" fill="none" stroke="#99f6e4" stroke-opacity=".14"/>
+<g font-family="'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <text x="48" y="48" fill="#f1f5f9" font-size="23" font-weight="700">Logistic 分布：分布函数与密度是一体两面</text>
+  <text x="48" y="76" fill="#94a3b8" font-size="14">累积曲线的高度差，等于密度曲线下的面积；F(b) − F(a) = ∫ₐᵇ f(x)dx</text>
+<path d="M80.0,299.5 L82.9,299.5 L85.9,299.4 L88.8,299.4 L91.7,299.3 L94.7,299.2 L97.6,299.2 L100.5,299.1 L103.5,299.0 L106.4,298.9 L109.3,298.7 L112.3,298.6 L115.2,298.5 L118.1,298.3 L121.1,298.1 L124.0,297.9 L126.9,297.7 L129.9,297.5 L132.8,297.2 L135.7,296.9 L138.7,296.6 L141.6,296.3 L144.5,295.9 L147.5,295.5 L150.4,295.0 L153.3,294.5 L156.3,293.9 L159.2,293.3 L162.1,292.6 L165.1,291.9 L168.0,291.1 L170.9,290.2 L173.9,289.2 L176.8,288.2 L179.7,287.0 L182.7,285.7 L185.6,284.4 L188.5,282.9 L191.5,281.2 L194.4,279.5 L197.3,277.6 L200.3,275.5 L203.2,273.3 L206.1,271.0 L209.1,268.4 L212.0,265.7 L214.9,262.8 L217.9,259.7 L220.8,256.5 L223.7,253.0 L226.7,249.4 L229.6,245.7 L232.5,241.7 L235.5,237.6 L238.4,233.4 L241.3,229.0 L244.3,224.6 L247.2,220.0 L250.1,215.4 L253.1,210.7 L256.0,206.0 L258.9,201.3 L261.9,196.6 L264.8,192.0 L267.7,187.4 L270.7,183.0 L273.6,178.6 L276.5,174.4 L279.5,170.3 L282.4,166.3 L285.3,162.6 L288.3,159.0 L291.2,155.5 L294.1,152.3 L297.1,149.2 L300.0,146.3 L302.9,143.6 L305.9,141.0 L308.8,138.7 L311.7,136.5 L314.7,134.4 L317.6,132.5 L320.5,130.8 L323.5,129.1 L326.4,127.6 L329.3,126.3 L332.3,125.0 L335.2,123.8 L338.1,122.8 L341.1,121.8 L344.0,120.9 L346.9,120.1 L349.9,119.4 L352.8,118.7 L355.7,118.1 L358.7,117.5 L361.6,117.0 L364.5,116.5 L367.5,116.1 L370.4,115.7 L373.3,115.4 L376.3,115.1 L379.2,114.8 L382.1,114.5 L385.1,114.3 L388.0,114.1 L390.9,113.9 L393.9,113.7 L396.8,113.5 L399.7,113.4 L402.7,113.3 L405.6,113.1 L408.5,113.0 L411.5,112.9 L414.4,112.8 L417.3,112.8 L420.3,112.7 L423.2,112.6 L426.1,112.6 L429.1,112.5 L432.0,112.5" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<line x1="80" y1="300" x2="438" y2="300" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<line x1="256.0" y1="308" x2="256.0" y2="108" stroke="#94a3b8" stroke-opacity=".35" stroke-width="1.1"/>
+<line x1="80" y1="206.0" x2="432" y2="206.0" stroke="#94a3b8" stroke-opacity=".35" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="138.7" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">-4</text>
+<text x="256.0" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">0</text>
+<text x="373.3" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">4</text>
+<text x="70" y="304.0" text-anchor="end" fill="#94a3b8" font-size="11">0</text>
+<text x="70" y="210.0" text-anchor="end" fill="#94a3b8" font-size="11">0.5</text>
+<text x="70" y="116.0" text-anchor="end" fill="#94a3b8" font-size="11">1</text>
+<text x="91.7" y="104" fill="#93c5fd" font-size="13" font-weight="600">CDF  F(x) = 1/(1+e⁻ˣ)</text>
+<polygon points="702.7,300 702.7,123.3 703.4,124.4 704.1,125.5 704.9,126.7 705.6,128.0 706.3,129.2 707.1,130.5 707.8,131.9 708.5,133.3 709.3,134.7 710.0,136.1 710.7,137.6 711.5,139.1 712.2,140.7 712.9,142.3 713.7,143.8 714.4,145.5 715.1,147.1 715.9,148.8 716.6,150.4 717.3,152.1 718.1,153.9 718.8,155.6 719.5,157.3 720.3,159.1 721.0,160.9 721.7,162.6 722.5,164.4 723.2,166.2 723.9,168.0 724.7,169.8 725.4,171.6 726.1,173.4 726.9,175.2 727.6,177.1 728.3,178.9 729.1,180.7 729.8,182.5 730.5,184.3 731.3,186.1 732.0,187.8 732.7,189.6 733.5,191.4 734.2,193.1 734.9,194.9 735.7,196.6 736.4,198.4 737.1,200.1 737.9,201.8 738.6,203.5 739.3,205.2 740.1,206.8 740.8,208.5 741.5,210.1 742.3,211.7 743.0,213.3 743.7,214.9 744.5,216.5 745.2,218.0 745.9,219.5 746.7,221.0 746.7,300" fill="#5eead4" fill-opacity=".3"/>
+<path d="M512.0,298.1 L514.9,298.0 L517.9,297.7 L520.8,297.5 L523.7,297.2 L526.7,297.0 L529.6,296.6 L532.5,296.3 L535.5,295.9 L538.4,295.5 L541.3,295.0 L544.3,294.5 L547.2,293.9 L550.1,293.3 L553.1,292.6 L556.0,291.8 L558.9,291.0 L561.9,290.1 L564.8,289.1 L567.7,287.9 L570.7,286.7 L573.6,285.4 L576.5,283.9 L579.5,282.3 L582.4,280.5 L585.3,278.6 L588.3,276.5 L591.2,274.2 L594.1,271.7 L597.1,269.0 L600.0,266.0 L602.9,262.8 L605.9,259.4 L608.8,255.6 L611.7,251.6 L614.7,247.3 L617.6,242.7 L620.5,237.7 L623.5,232.5 L626.4,226.9 L629.3,221.0 L632.3,214.9 L635.2,208.5 L638.1,201.8 L641.1,194.9 L644.0,187.8 L646.9,180.7 L649.9,173.4 L652.8,166.2 L655.7,159.1 L658.7,152.1 L661.6,145.5 L664.5,139.1 L667.5,133.3 L670.4,128.0 L673.3,123.3 L676.3,119.3 L679.2,116.2 L682.1,113.9 L685.1,112.5 L688.0,112.0 L690.9,112.5 L693.9,113.9 L696.8,116.2 L699.7,119.3 L702.7,123.3 L705.6,128.0 L708.5,133.3 L711.5,139.1 L714.4,145.5 L717.3,152.1 L720.3,159.1 L723.2,166.2 L726.1,173.4 L729.1,180.7 L732.0,187.8 L734.9,194.9 L737.9,201.8 L740.8,208.5 L743.7,214.9 L746.7,221.0 L749.6,226.9 L752.5,232.5 L755.5,237.7 L758.4,242.7 L761.3,247.3 L764.3,251.6 L767.2,255.6 L770.1,259.4 L773.1,262.8 L776.0,266.0 L778.9,269.0 L781.9,271.7 L784.8,274.2 L787.7,276.5 L790.7,278.6 L793.6,280.5 L796.5,282.3 L799.5,283.9 L802.4,285.4 L805.3,286.7 L808.3,287.9 L811.2,289.1 L814.1,290.1 L817.1,291.0 L820.0,291.8 L822.9,292.6 L825.9,293.3 L828.8,293.9 L831.7,294.5 L834.7,295.0 L837.6,295.5 L840.5,295.9 L843.5,296.3 L846.4,296.6 L849.3,297.0 L852.3,297.2 L855.2,297.5 L858.1,297.7 L861.1,298.0 L864.0,298.1" fill="none" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+<line x1="512" y1="300" x2="870" y2="300" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="570.7" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">-4</text>
+<text x="688.0" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">0</text>
+<text x="805.3" y="324" text-anchor="middle" fill="#94a3b8" font-size="11">4</text>
+<text x="502" y="304" text-anchor="end" fill="#94a3b8" font-size="11">0</text>
+<text x="502" y="116.0" text-anchor="end" fill="#94a3b8" font-size="11">0.25</text>
+<text x="516" y="104" fill="#fda4af" font-size="13" font-weight="600">PDF  f(x) = e⁻ˣ/(1+e⁻ˣ)²</text>
+<text x="704.1" y="221.0" fill="#d1fae5" font-size="12">P(a&lt;X≤b)</text>
+<text x="726.1" y="236.1" fill="#94a3b8" font-size="11">= F(b) − F(a)</text>
+  <rect x="38" y="332" width="824" height="34" rx="10" fill="#0f2d2c" stroke="#5eead4" stroke-opacity=".18"/>
+  <text x="450" y="354" text-anchor="middle" fill="#b6d7d0" font-size="13">CDF 给出区间概率 F(b)−F(a)；对 F 求导得到密度 —— 但密度的值本身不是概率</text>
+</g>
+</svg>
